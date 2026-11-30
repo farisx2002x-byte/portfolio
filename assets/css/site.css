@@ -1852,3 +1852,7 @@ a.lv-chip:hover { transform: translateY(-1px); border-color: var(--accent); colo
 @media (min-width: 1100px) { .now-grid { grid-template-columns: repeat(3, 1fr); } .card.now h3 { font-size: 17px; } }
 .changelog li a { white-space: normal; line-height: 1.5; }
 @media (max-width: 720px) { .changelog { margin-bottom: 64px; } .changelog li { grid-template-columns: 1fr; gap: 2px; } }
+
+/* شعار ORE X طويل (علامة + اسم) فيحتاج صندوقاً أعلى */
+.card.now[data-org="orex"] .now-logo { height: 168px; padding: 10px 24px; }
+@media (max-width: 560px) { .card.now[data-org="orex"] .now-logo { height: 150px; } }
