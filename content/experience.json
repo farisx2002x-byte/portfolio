@@ -29,7 +29,8 @@
    "ar": "شركة حافل للنقل",
    "en": "Hafil Transport"
   },
-  "since": "2026-06"
+  "since": "2026-06",
+  "url": "https://www.hafil.com.sa/ar"
  },
  {
   "id": "orex",
@@ -96,7 +97,8 @@
   "orgShort": {
    "ar": "شركة حلول المعلومات الجوية",
    "en": "Air Information Solutions UAV"
-  }
+  },
+  "url": "https://www.aisuav.com.sa"
  },
  {
   "id": "hafil-coop",
