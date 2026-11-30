@@ -1,0 +1,48 @@
+[
+ {
+  "date": "2026-11-30",
+  "ar": "انضمام ORE X (ذراع التعدين في حلول المعلومات الجوية) إلى «أعمل الآن مع» — ثلاث جهات بالتوازي مع الدراسة.",
+  "en": "ORE X (AISUAV's mining arm) added to “Working now with” — three organisations alongside study.",
+  "ids": [
+   "orex"
+  ],
+  "href": "#now",
+  "short": {
+   "ar": "انضمام ORE X",
+   "en": "ORE X joined"
+  }
+ },
+ {
+  "date": "2026-11-13",
+  "ar": "الأرشيف المرئي (أشرطة VHS وتلفزيون قديم)، خدمة الذكاء الاصطناعي الثامنة، وزخارف أرشيفية في كل الأقسام.",
+  "en": "Video archive (VHS tapes + CRT), eighth AI service, archival ornaments across sections.",
+  "ids": [],
+  "href": "#tapes",
+  "short": {
+   "ar": "الأرشيف المرئي",
+   "en": "Video archive"
+  }
+ },
+ {
+  "date": "2026-11-07",
+  "ar": "النسختان PDF للسيرة الذاتية (عربي/إنجليزي) داخل صفحة السيرة، والرابط /cv اختصار مباشر.",
+  "en": "Arabic/English CV PDFs inside the CV page; /cv as a direct shortcut.",
+  "ids": [],
+  "href": "cv.html",
+  "short": {
+   "ar": "السيرة PDF عربي/إنجليزي",
+   "en": "CV PDFs AR/EN"
+  }
+ },
+ {
+  "date": "2026-10-23",
+  "ar": "إطلاق النسخة العامة من نموذج الملاءمة على faris-alasmari.vercel.app.",
+  "en": "Public launch of the suitability model at faris-alasmari.vercel.app.",
+  "ids": [],
+  "href": "#model",
+  "short": {
+   "ar": "إطلاق الموقع",
+   "en": "Site launch"
+  }
+ }
+]

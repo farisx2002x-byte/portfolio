@@ -20,4 +20,6 @@ const walk = (d) => { if (d.endsWith("/vendor")) return; for (const f of readdir
   else if (ext === ".css") { const code = readFileSync(p, "utf8"); const r = transformSync(code, { loader: "css", minify: true, legalComments: "none", charset: "utf8" }); writeFileSync(p, BANNER + r.code); css++; }
   else if (ext === ".html") { let code = readFileSync(p, "utf8"); code = code.replace(/<!--(?!\[if)[\s\S]*?-->/g, ""); writeFileSync(p, code); html++; } } };
 walk(OUT);
+// ختم تاريخ البناء في meta.json حتى يعكس التذييل آخر نشر فعلي
+{ const mp = join(OUT, "content", "meta.json"); if (existsSync(mp)) { const m = JSON.parse(readFileSync(mp, "utf8")); const now = new Date().toISOString(); m.lastSync = now; m.build = now; writeFileSync(mp, JSON.stringify(m)); } }
 console.log(`dist ready: ${js} js, ${css} css, ${html} html minified`);

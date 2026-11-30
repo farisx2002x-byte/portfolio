@@ -24,7 +24,7 @@ export const UI = {
     cat: { planning: "تخطيط", transport: "نقل", gis: "GIS", "urban-design": "تصميم حضري", regional: "إقليمي", geomatics: "جيوماتكس", digital: "رقمي", heritage: "تراث", design: "تصميم", sustainability: "استدامة" },
     type: { graduation: "مقرر التخرج URP477", course: "مشروع مقرر", personal: "مشروع شخصي", freelance: "عمل حر", competition: "مسابقة" },
     status: { completed: "مكتمل", "in-progress": "قيد التنفيذ" },
-    now_kicker: "02 · الآن", drive_kicker: "03 · ما يحرّكني", drive_h: "شغف <em>بسيط</em> وطموح واضح.", drive_lead: "بلا مبالغة: لماذا اخترت التخطيط، كيف أتعلم، وكيف أفيد.", drive_why: "لماذا التخطيط؟", drive_learn: "كيف أتعلم", drive_give: "كيف أفيد", drive_next: "الخطوات التالية", now_h: "أعمل الآن <em>مع</em>", now_lead: "عملان مستمران إلى جانب الدراسة، والعدّاد يحسب المدة من بداية كل عقد إلى اليوم.", about_kicker: "02 · المحلل", about_h: "مخطط يفكر بالخرائط <em>ويكتب الكود</em>.", languages: "اللغات", highlights: "أرقام",
+    now_kicker: "02 · الآن", drive_kicker: "03 · ما يحرّكني", drive_h: "شغف <em>بسيط</em> وطموح واضح.", drive_lead: "بلا مبالغة: لماذا اخترت التخطيط، كيف أتعلم، وكيف أفيد.", drive_why: "لماذا التخطيط؟", drive_learn: "كيف أتعلم", drive_give: "كيف أفيد", drive_next: "الخطوات التالية", now_h: "أعمل الآن <em>مع</em>", now_lead: "ثلاث جهات أعمل معها بالتوازي مع الدراسة، والعدّاد يحسب المدة من بداية كل عقد إلى اليوم.", about_kicker: "02 · المحلل", about_h: "مخطط يفكر بالخرائط <em>ويكتب الكود</em>.", languages: "اللغات", highlights: "أرقام",
     skills_kicker: "03 · المعايير", skills_h: "المهارات، <em>والدليل خلفها</em>.", skills_lead: "كل مهارة معيار في النموذج. اضغط الدليل لترى المشاريع والشهادات التي تثبتها.",
     core: "أساسي", primary: "التخصص الأساسي", primary_chip: "التخطيط · تخصصي الأساسي", addition: "إضافة مكمّلة", support: "مساند", tools_h: "الأدوات", evidence_projects: "مشروع", evidence_certs: "شهادة", evidence_exp: "خبرة", level: "المستوى",
     certs_kicker: "05 · التحقق", certs_h: "الشهادات <em>كمصادر تحقق</em>.", cert_cat: { honors: "تكريم", volunteer: "تطوع", gis: "GIS", planning: "تخطيط", software: "برمجيات", language: "لغة", professional: "مهني", other: "أخرى" },
@@ -64,7 +64,7 @@ export const UI = {
     cat: { planning: "Planning", transport: "Transport", gis: "GIS", "urban-design": "Urban design", regional: "Regional", geomatics: "Geomatics", digital: "Digital", heritage: "Heritage", design: "Design", sustainability: "Sustainability" },
     type: { graduation: "Graduation course URP477", course: "Course project", personal: "Personal project", freelance: "Freelance", competition: "Competition" },
     status: { completed: "Completed", "in-progress": "In progress" },
-    now_kicker: "02 · Now", drive_kicker: "03 · What drives me", drive_h: "A simple <em>passion</em>, a clear ambition.", drive_lead: "No exaggeration: why planning, how I learn, and how I give back.", drive_why: "Why planning?", drive_learn: "How I learn", drive_give: "How I give back", drive_next: "Next steps", now_h: "Currently working <em>with</em>", now_lead: "Two ongoing roles alongside my studies; the counter measures each from its start to today.", about_kicker: "02 · The analyst", about_h: "A planner who thinks in maps <em>and writes code</em>.", languages: "Languages", highlights: "Numbers",
+    now_kicker: "02 · Now", drive_kicker: "03 · What drives me", drive_h: "A simple <em>passion</em>, a clear ambition.", drive_lead: "No exaggeration: why planning, how I learn, and how I give back.", drive_why: "Why planning?", drive_learn: "How I learn", drive_give: "How I give back", drive_next: "Next steps", now_h: "Currently working <em>with</em>", now_lead: "Three organisations I work with alongside my studies; the counter measures each from its start to today.", about_kicker: "02 · The analyst", about_h: "A planner who thinks in maps <em>and writes code</em>.", languages: "Languages", highlights: "Numbers",
     skills_kicker: "03 · Criteria", skills_h: "Skills, <em>and the evidence behind them</em>.", skills_lead: "Every skill is a criterion in the model. Open the evidence to see the projects and certificates that back it.",
     core: "core", primary: "Primary field", primary_chip: "Planning · my primary field", addition: "Complementary", support: "support", tools_h: "Tools", evidence_projects: "project(s)", evidence_certs: "certificate(s)", evidence_exp: "experience", level: "level",
     certs_kicker: "05 · Verification", certs_h: "Certificates <em>as verification sources</em>.", cert_cat: { honors: "Honours", volunteer: "Volunteering", gis: "GIS", planning: "Planning", software: "Software", language: "Language", professional: "Professional", other: "Other" },
@@ -140,7 +140,7 @@ export function setLang(lang, rerender = true) {
 }
 
 /* ── تحميل المحتوى ── */
-const FILES = ["site", "profile", "projects", "posters", "certificates", "skills", "experience", "education", "services", "testimonials", "gis", "datasets", "stats", "notes", "meta", "videos"];
+const FILES = ["site", "profile", "projects", "posters", "certificates", "skills", "experience", "education", "services", "testimonials", "gis", "datasets", "stats", "notes", "meta", "videos", "changelog"];
 export async function loadContent() {
   if (state.content) return state.content;
   const b = base();
@@ -149,7 +149,7 @@ export async function loadContent() {
     try { const r = await fetch(`${b}content/${f}.json`, { cache: "no-cache" }); out[f] = r.ok ? await r.json() : null; } catch { out[f] = null; }
   }));
   // قيم افتراضية آمنة
-  out.site ??= {}; out.profile ??= {}; out.videos = Array.isArray(out.videos) ? out.videos : []; out.projects = (out.projects || []).filter((p) => p && p.id && p.title).sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+  out.site ??= {}; out.profile ??= {}; out.videos = Array.isArray(out.videos) ? out.videos : []; out.changelog = Array.isArray(out.changelog) ? out.changelog : []; out.projects = (out.projects || []).filter((p) => p && p.id && p.title).sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
   out.posters = (out.posters || []).filter((x) => x && x.id && x.title);
   out.certificates = (out.certificates || []).filter((c) => c && c.id && c.title).sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
   out.skills ??= { groups: [], tools: [] }; out.skills.groups ??= []; out.skills.tools ??= [];
@@ -219,9 +219,14 @@ export function renderFooter() {
   const upd = c.meta?.lastSync ? new Date(c.meta.lastSync) : null;
   f.innerHTML = `<div class="wrap"><div class="fblock">
     <div><small>${t("owner").toUpperCase()}</small><b>${esc(name)}</b></div>
-    <div><small>${t("last_update").toUpperCase()}</small><b class="updated">${upd ? upd.toISOString().slice(0, 10) : "—"}</b></div>
+    <div><small>${t("last_update").toUpperCase()}</small><b class="updated" title="${esc(c.meta?.build || "")}">${upd ? upd.toISOString().slice(0, 10) : "—"}</b></div>
     <div><small>${t("rev").toUpperCase()}</small><b>© ${new Date().getFullYear()}</b></div>
-    <div><small>NAV</small><b><a href="#top">↑ ${esc(t("nav"))}</a></b></div></div></div>`;
+    <div><small>NAV</small><b><a href="#top">↑ ${esc(t("nav"))}</a></b></div></div>${changelogHtml(c)}</div>`;
+}
+/* سجل التحديثات في التذييل: آخر ثلاث إضافات، حتى يرى الزائر أن الموقع حيّ */
+function changelogHtml(c) {
+  const items = (c.changelog || []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 3); if (!items.length) return "";
+  return `<details class="changelog"><summary><span class="live"><i></i>${esc(state.lang === "ar" ? "سجل التحديثات" : "Changelog")}</span><span class="mono">${esc(items[0].date)}</span></summary><ol>${items.map((x) => `<li><span class="mono">${esc(x.date)}</span><a href="${esc(x.href || "#top")}">${esc(L(x))}</a></li>`).join("")}</ol></details>`;
 }
 export function renderFab() {
   const c = state.content; const wa = c.profile.contact?.whatsapp; if (!wa) return;

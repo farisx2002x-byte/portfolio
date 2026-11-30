@@ -32,6 +32,40 @@
   "since": "2026-06"
  },
  {
+  "id": "orex",
+  "role": {
+   "ar": "مصور جوي وفني جيوماتكس — مشاريع الاستكشاف التعديني",
+   "en": "Aerial photographer & geomatics technician — mining-exploration projects"
+  },
+  "org": {
+   "ar": "ORE X — ذراع التعدين في شركة حلول المعلومات الجوية",
+   "en": "ORE X — mining arm of Aerial Information Solutions (AISUAV)"
+  },
+  "type": "job",
+  "start": "2025",
+  "end": "present",
+  "location": {
+   "ar": "جدة",
+   "en": "Jeddah"
+  },
+  "summary": {
+   "ar": "مشاريع استكشاف تعديني ومسوحات جيوفيزيائية في الدرع العربي: مسح مغناطيسي بالطائرات المسيّرة، تصوير جوي فوتوغرامتري، ونماذج ارتفاع رقمية وقواعد بيانات GIS سحابية — إلى جانب الدراسة.",
+   "en": "Mining-exploration and geophysical survey projects in the Arabian Shield: drone magnetic surveys, photogrammetric aerial imaging, digital elevation models and cloud-GIS exploration databases — alongside study."
+  },
+  "skills": [
+   "drones",
+   "photogrammetry",
+   "gnss",
+   "arcgis-pro"
+  ],
+  "logo": "media/orgs/orex.png",
+  "orgShort": {
+   "ar": "ORE X · الاستكشاف التعديني",
+   "en": "ORE X · Mining exploration"
+  },
+  "url": "https://aismining.odoo.com/ar"
+ },
+ {
   "id": "aisuav",
   "role": {
    "ar": "مصور جوي وفني جيوماتكس",

@@ -1823,3 +1823,32 @@ body.ob-open { overflow: hidden; }
   .is-narrow .sgroup.folded ul { max-height: 0; margin-top: 0; opacity: 0; }
   .is-narrow .sgroup .fold-btn { display: none; } .is-narrow .sgroup:not(.folded) .fold-btn { display: inline-flex; }
 }
+
+/* ── نبض الموقع (live.js): شريط حيّ في البطل، شارات جديد، سجل التحديثات ── */
+.lv { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
+.lv-chip { display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px; border-radius: 99px; border: 1px solid var(--line); background: color-mix(in srgb, var(--panel) 80%, transparent); font-size: 12.5px; color: var(--muted); text-decoration: none; line-height: 1.2; transition: transform .25s var(--ease), border-color .25s, background .25s; }
+a.lv-chip:hover { transform: translateY(-1px); border-color: var(--accent); color: var(--fg); }
+.lv-chip b { font-weight: 600; color: var(--fg); font-size: 12px; }
+.lv-chip small { color: var(--dim); font-size: 11px; }
+.lv-chip .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-2) 60%, transparent); animation: lvPulse 2.2s ease-out infinite; }
+@keyframes lvPulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-2) 55%, transparent); } 70% { box-shadow: 0 0 0 7px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+.lv-new b { color: var(--accent); } .lv-new { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.lv-spot b { color: var(--accent-2); }
+.lv-chip span { max-width: 46vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 720px) { .lv { gap: 6px; } .lv-chip { padding: 5px 9px; font-size: 11.5px; } .lv-chip span { max-width: 52vw; } }
+.new-badge { position: absolute; top: 10px; inset-inline-start: 10px; z-index: 3; font: 600 10.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #0b1512; background: var(--accent); padding: 5px 8px; border-radius: 6px; box-shadow: 0 6px 16px -6px rgba(0,0,0,.6); animation: badgeIn .6s var(--ease) both; }
+@keyframes badgeIn { from { transform: translateY(-6px) scale(.8); opacity: 0; } to { transform: none; opacity: 1; } }
+.pcard, .card.now { position: relative; }
+.new-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-inline-start: 5px; vertical-align: super; box-shadow: 0 0 8px var(--accent); }
+.now-url { font-size: 13px; margin-inline-start: 6px; color: var(--accent); text-decoration: none; opacity: .8; } .now-url:hover { opacity: 1; }
+.changelog { margin-top: 18px; border-top: 1px dashed var(--line); padding-top: 12px; color: var(--muted); font-size: 13px; }
+.changelog summary { cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; list-style: none; }
+.changelog summary::-webkit-details-marker { display: none; }
+.changelog ol { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.changelog li { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: baseline; }
+.changelog li .mono { font-size: 11px; color: var(--dim); }
+.changelog li a { color: var(--fg); text-decoration: none; } .changelog li a:hover { color: var(--accent); }
+
+@media (min-width: 1100px) { .now-grid { grid-template-columns: repeat(3, 1fr); } .card.now h3 { font-size: 17px; } }
+.changelog li a { white-space: normal; line-height: 1.5; }
+@media (max-width: 720px) { .changelog { margin-bottom: 64px; } .changelog li { grid-template-columns: 1fr; gap: 2px; } }
