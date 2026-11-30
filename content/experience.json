@@ -42,7 +42,7 @@
    "en": "ORE X — mining arm of Aerial Information Solutions (AISUAV)"
   },
   "type": "job",
-  "start": "2025",
+  "start": "2026-01",
   "end": "present",
   "location": {
    "ar": "جدة",
@@ -58,7 +58,7 @@
    "gnss",
    "arcgis-pro"
   ],
-  "logo": "media/orgs/orex.png",
+  "logo": "media/orgs/orex-wordmark.png",
   "orgShort": {
    "ar": "ORE X · الاستكشاف التعديني",
    "en": "ORE X · Mining exploration"
