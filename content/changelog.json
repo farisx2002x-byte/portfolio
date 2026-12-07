@@ -1,7 +1,7 @@
 [
  {
   "date": "2026-12-07",
-  "ar": "سبعة مشاريع جديدة بعروضها الكاملة (دوار الجمل، النقد الهيكلي، الحرازات، ممشى الحرازات، معايير المدارس، SDG 13 و15، ملف ORE X)، واكتمال مشروع أبحر، وثمانية أشرطة جديدة في الأرشيف المرئي.",
+  "ar": "سبعة مشاريع جديدة بعروضها الكاملة (دوار الجمل، النقد الهيكلي، الحرازات، ممشى الحرازات، معايير المدارس، SDG 13 و15، ملف ORE X)، واكتمال مشروع أبحر، وبوستر ORE X في اللوحات، وثمانية أشرطة جديدة في الأرشيف المرئي.",
   "en": "Seven new projects with full decks (Camel roundabout, structural critique, Al-Harazat, Harazat walkway, school standards, SDG 13 & 15, ORE X profile), the Obhur project completed, and eight new tapes in the video archive.",
   "short": {
    "ar": "7 مشاريع و8 أشرطة",
@@ -15,7 +15,8 @@
    "urp321-school-standards",
    "sdg13-15-climate-land",
    "orex-office-profile",
-   "lynch-waterfront"
+   "lynch-waterfront",
+   "poster-orex-office"
   ],
   "href": "#model"
  },

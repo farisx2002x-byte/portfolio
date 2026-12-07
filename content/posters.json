@@ -1,5 +1,19 @@
 [
  {
+  "id": "poster-orex-office",
+  "title": {
+   "ar": "بوستر الملف التعريفي المهني: ORE X للاستكشاف التعديني",
+   "en": "Professional office profile poster: ORE X Mining Exploration"
+  },
+  "kind": "poster",
+  "size": "A1",
+  "course": "URP300 · مهارات سوق العمل",
+  "project": "orex-office-profile",
+  "image": "media/posters/poster-orex-office.webp",
+  "publishable": true,
+  "pdf": "request"
+ },
+ {
   "id": "poster-jamea-studio",
   "title": {
    "ar": "لوحة استديو 2025: حي الجامعة — وحدة محلية",
