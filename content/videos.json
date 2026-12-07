@@ -13,5 +13,125 @@
    "ar": "فيلم تعريفي بالعمران وإنجازات الكلية عُرض في جناح الجامعة بمهرجان المدينة المنورة الدولي للعمارة. إعداد: فارس الأسمري وعمر باخشوين (عمل مشترك).",
    "en": "A short film on urbanism and the faculty's achievements, shown at the KAU booth at the Madinah International Architecture Festival. Prepared with Omar Bakhashwain (joint work)."
   }
+ },
+ {
+  "id": "urban-october-2025-teaser",
+  "title": {
+   "ar": "أكتوبر الحضري 2025 — الإعلان التشويقي",
+   "en": "Urban October 2025 — teaser"
+  },
+  "year": "2025",
+  "kind": "promo",
+  "src": "media/videos/urban-october-2025-teaser.mp4",
+  "poster": "media/videos/urban-october-2025-teaser-poster.jpg",
+  "note": {
+   "ar": "إعلان تشويقي لفعاليات شهر أكتوبر الحضري في كلية العمارة والتخطيط. عمل ضمن فريق KAUPT.",
+   "en": "Teaser for the Faculty's Urban October month. Made with the KAUPT team."
+  }
+ },
+ {
+  "id": "urban-october-2025-closing",
+  "title": {
+   "ar": "الحفل الختامي — أكتوبر الحضري 2025",
+   "en": "Closing ceremony — Urban October 2025"
+  },
+  "year": "2025",
+  "kind": "event",
+  "src": "media/videos/urban-october-2025-closing.mp4",
+  "poster": "media/videos/urban-october-2025-closing-poster.jpg",
+  "note": {
+   "ar": "تغطية الحفل الختامي لشهر أكتوبر الحضري ويوم المدن العالمي 2025 وتكريم الفائزين. عمل ضمن فريق KAUPT.",
+   "en": "Coverage of the Urban October / World Cities Day 2025 closing ceremony and awards. Made with the KAUPT team."
+  }
+ },
+ {
+  "id": "national-day-95-kaupt",
+  "title": {
+   "ar": "اليوم الوطني 95 — فريق KAUPT",
+   "en": "Saudi National Day 95 — KAUPT"
+  },
+  "year": "2025",
+  "kind": "event",
+  "src": "media/videos/national-day-95-kaupt.mp4",
+  "poster": "media/videos/national-day-95-kaupt-poster.jpg",
+  "note": {
+   "ar": "فيديو اليوم الوطني «عزنا بطبعنا» من فريق قسم التخطيط الحضري والإقليمي KAUPT.",
+   "en": "National Day film (“Pride is in our nature”) by the planning department's KAUPT team."
+  }
+ },
+ {
+  "id": "abaq-almadi-jeddah",
+  "title": {
+   "ar": "عبق الماضي — جدة من الجو",
+   "en": "Scent of the Past — Jeddah from above"
+  },
+  "year": "2026",
+  "kind": "doc",
+  "src": "media/videos/abaq-almadi-jeddah.mp4",
+  "poster": "media/videos/abaq-almadi-jeddah-poster.jpg",
+  "note": {
+   "ar": "فيلم قصير بلقطات جوية لمعالم جدة ودواراتها القديمة، منها دوار الجمل. تصوير جوي ومونتاج.",
+   "en": "A short aerial film of Jeddah's older landmarks and roundabouts, including the Camel roundabout. Aerial photography and editing."
+  }
+ },
+ {
+  "id": "kau-postgrad-forum",
+  "title": {
+   "ar": "ملتقى الدراسات العليا — جامعة الملك عبدالعزيز",
+   "en": "KAU Postgraduate Studies Forum"
+  },
+  "year": "2026",
+  "kind": "event",
+  "src": "media/videos/kau-postgrad-forum.mp4",
+  "poster": "media/videos/kau-postgrad-forum-poster.jpg",
+  "note": {
+   "ar": "تغطية مصوّرة لملتقى الدراسات العليا بالجامعة.",
+   "en": "Video coverage of the university's postgraduate studies forum."
+  }
+ },
+ {
+  "id": "urp300-labour-market-video",
+  "title": {
+   "ar": "مهارات سوق العمل — فيديو المقرر",
+   "en": "Labour-market skills — course video"
+  },
+  "year": "2026",
+  "kind": "edu",
+  "src": "media/videos/urp300-labour-market-video.mp4",
+  "poster": "media/videos/urp300-labour-market-video-poster.jpg",
+  "note": {
+   "ar": "مقطع قصير لمقرر مهارات سوق العمل URP300 صُوّر في معرض «أبعاد عمرانية».",
+   "en": "A short piece for the URP300 labour-market skills course, filmed at the “Urban Dimensions” exhibition."
+  }
+ },
+ {
+  "id": "kaupt-neighbourhood-3d",
+  "title": {
+   "ar": "إظهار ثلاثي الأبعاد لمخطط حي — أكتوبر الحضري",
+   "en": "3D flythrough of a neighbourhood plan — Urban October"
+  },
+  "year": "2025",
+  "kind": "aerial",
+  "src": "media/videos/kaupt-neighbourhood-3d.mp4",
+  "poster": "media/videos/kaupt-neighbourhood-3d-poster.jpg",
+  "note": {
+   "ar": "جولة ثلاثية الأبعاد في مخطط حي سكني ضمن أعمال فريق KAUPT لشهر أكتوبر الحضري.",
+   "en": "A 3D flythrough of a residential neighbourhood plan, part of KAUPT's Urban October work."
+  }
+ },
+ {
+  "id": "photogrammetry-3d-model",
+  "title": {
+   "ar": "نموذج فوتوغرامتري ثلاثي الأبعاد لموقع تراثي",
+   "en": "Photogrammetric 3D model of a heritage site"
+  },
+  "year": "2025",
+  "kind": "aerial",
+  "src": "media/videos/photogrammetry-3d-model.mp4",
+  "poster": "media/videos/photogrammetry-3d-model-poster.jpg",
+  "note": {
+   "ar": "نموذج ثلاثي الأبعاد مبني من تصوير جوي بالطائرة المسيّرة (فوتوغرامتري) لموقع تراثي.",
+   "en": "A 3D model built from drone imagery (photogrammetry) of a heritage site."
+  }
  }
 ]

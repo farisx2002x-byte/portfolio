@@ -39,7 +39,7 @@ export function initLive(c) {
   (c.changelog || []).forEach((x) => { if (daysAgo(x.date) <= NEW_DAYS) (x.ids || []).forEach((id) => fresh.add(id)); });
   (c.projects || []).forEach((p) => { if (p.added && daysAgo(p.added) <= NEW_DAYS && p.added > "2026-10-23") fresh.add(p.id); });
   const tag = AR() ? "جديد" : "New";
-  $$("[data-p]").forEach((el) => { if (fresh.has(el.dataset.p) && !el.querySelector(".new-badge")) el.insertAdjacentHTML("afterbegin", `<span class="new-badge">${tag}</span>`); });
+  $$(".pcard[data-p], .poster[data-p]").forEach((el) => { if (fresh.has(el.dataset.p) && !el.querySelector(".new-badge")) el.insertAdjacentHTML("afterbegin", `<span class="new-badge">${tag}</span>`); });
   $$(".card.now").forEach((el, i) => { const id = (c.experience || []).filter((e) => e.end === "present" && (e.type === "job" || e.type === "freelance") && e.start)[i]?.id; if (id && fresh.has(id) && !el.querySelector(".new-badge")) el.insertAdjacentHTML("afterbegin", `<span class="new-badge">${tag}</span>`); });
   // تمييز رابط القسم في القائمة إن كان فيه جديد
   if (fresh.size && !$(".nav .new-dot")) { const a = $('.nav a[href="#now"], .topbar a[href="#now"]'); if (a) a.insertAdjacentHTML("beforeend", `<i class="new-dot" aria-hidden="true"></i>`); }

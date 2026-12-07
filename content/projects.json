@@ -1,7 +1,1577 @@
 [
  {
-  "id": "al-jamea-local-unit",
+  "id": "camel-roundabout",
   "order": 1,
+  "featured": true,
+  "added": "2026-12-07",
+  "title": {
+   "ar": "معالجة الاختناق المروري في دوار الجمل",
+   "en": "Relieving congestion at Jeddah's Camel Roundabout"
+  },
+  "summary": {
+   "ar": "محاكاة مرورية دقيقة لدوار الجمل شمال جدة في ذروة الصباح عبر خمس مناطق 1×1 كم في PTV Vissim: تشخيص الطوابير وأسبابها، واختبار خمسة حلول تحافظ على الدوار والمعلم، واختيار الحل المدمج.",
+   "en": "Microsimulation of the Camel Roundabout in north Jeddah at the morning peak across five 1×1 km zones in PTV Vissim: diagnosing queues and their causes, testing five roundabout-preserving solutions and selecting a combined free-flow scheme."
+  },
+  "categories": [
+   "transport",
+   "planning"
+  ],
+  "type": "course",
+  "course": "مقرر النقل · محاكاة مرورية دقيقة · 2026",
+  "year": 2026,
+  "status": "completed",
+  "role": {
+   "ar": "عمل فردي: بناء النموذج والمحاكاة وتقييم البدائل",
+   "en": "Individual: model building, simulation and alternatives appraisal"
+  },
+  "tools": [
+   "PTV Vissim",
+   "SUMO",
+   "Python",
+   "OpenStreetMap"
+  ],
+  "skills": [
+   "transport-planning",
+   "network-analysis",
+   "arcgis-pro",
+   "presentations"
+  ],
+  "metrics": [
+   {
+    "value": "F → A",
+    "label": {
+     "ar": "مستوى خدمة الدوار قبل وبعد",
+     "en": "roundabout LOS before/after"
+    }
+   },
+   {
+    "value": "53.2 → 8.5 ث",
+    "label": {
+     "ar": "تأخير المركبة في الدوار",
+     "en": "delay per vehicle"
+    }
+   },
+   {
+    "value": "337 → 63 م",
+    "label": {
+     "ar": "أقصى طابور على طريق الملك عبدالعزيز",
+     "en": "max queue on King Abdulaziz Rd"
+    }
+   },
+   {
+    "value": "72%",
+    "label": {
+     "ar": "من حركة الدوار من مدخل واحد",
+     "en": "of traffic from one approach"
+    }
+   }
+  ],
+  "cover": "media/projects/camel-roundabout/cover.webp",
+  "gallery": [],
+  "slides": [
+   {
+    "src": "media/projects/camel-roundabout/slides/slide-01.webp",
+    "caption": {
+     "ar": "الشريحة 1",
+     "en": "Slide 1"
+    }
+   },
+   {
+    "src": "media/projects/camel-roundabout/slides/slide-02.webp",
+    "caption": {
+     "ar": "الشريحة 2",
+     "en": "Slide 2"
+    }
+   },
+   {
+    "src": "media/projects/camel-roundabout/slides/slide-03.webp",
+    "caption": {
+     "ar": "الشريحة 3",
+     "en": "Slide 3"
+    }
+   },
+   {
+    "src": "media/projects/camel-roundabout/slides/slide-04.webp",
+    "caption": {
+     "ar": "الشريحة 4",
+     "en": "Slide 4"
+    }
+   },
+   {
+    "src": "media/projects/camel-roundabout/slides/slide-05.webp",
+    "caption": {
+     "ar": "الشريحة 5",
+     "en": "Slide 5"
+    }
+   },
+   {
+    "src": "media/projects/camel-roundabout/slides/slide-06.webp",
+    "caption": {
+     "ar": "الشريحة 6",
+     "en": "Slide 6"
+    }
+   },
+   {
+    "src": "media/projects/camel-roundabout/slides/slide-07.webp",
+    "caption": {
+     "ar": "الشريحة 7",
+     "en": "Slide 7"
+    }
+   },
+   {
+    "src": "media/projects/camel-roundabout/slides/slide-08.webp",
+    "caption": {
+     "ar": "الشريحة 8",
+     "en": "Slide 8"
+    }
+   },
+   {
+    "src": "media/projects/camel-roundabout/slides/slide-09.webp",
+    "caption": {
+     "ar": "الشريحة 9",
+     "en": "Slide 9"
+    }
+   },
+   {
+    "src": "media/projects/camel-roundabout/slides/slide-10.webp",
+    "caption": {
+     "ar": "الشريحة 10",
+     "en": "Slide 10"
+    }
+   },
+   {
+    "src": "media/projects/camel-roundabout/slides/slide-11.webp",
+    "caption": {
+     "ar": "الشريحة 11",
+     "en": "Slide 11"
+    }
+   },
+   {
+    "src": "media/projects/camel-roundabout/slides/slide-12.webp",
+    "caption": {
+     "ar": "الشريحة 12",
+     "en": "Slide 12"
+    }
+   },
+   {
+    "src": "media/projects/camel-roundabout/slides/slide-13.webp",
+    "caption": {
+     "ar": "الشريحة 13",
+     "en": "Slide 13"
+    }
+   },
+   {
+    "src": "media/projects/camel-roundabout/slides/slide-14.webp",
+    "caption": {
+     "ar": "الشريحة 14",
+     "en": "Slide 14"
+    }
+   },
+   {
+    "src": "media/projects/camel-roundabout/slides/slide-15.webp",
+    "caption": {
+     "ar": "الشريحة 15",
+     "en": "Slide 15"
+    }
+   },
+   {
+    "src": "media/projects/camel-roundabout/slides/slide-16.webp",
+    "caption": {
+     "ar": "الشريحة 16",
+     "en": "Slide 16"
+    }
+   },
+   {
+    "src": "media/projects/camel-roundabout/slides/slide-17.webp",
+    "caption": {
+     "ar": "الشريحة 17",
+     "en": "Slide 17"
+    }
+   },
+   {
+    "src": "media/projects/camel-roundabout/slides/slide-18.webp",
+    "caption": {
+     "ar": "الشريحة 18",
+     "en": "Slide 18"
+    }
+   },
+   {
+    "src": "media/projects/camel-roundabout/slides/slide-19.webp",
+    "caption": {
+     "ar": "الشريحة 19",
+     "en": "Slide 19"
+    }
+   },
+   {
+    "src": "media/projects/camel-roundabout/slides/slide-20.webp",
+    "caption": {
+     "ar": "الشريحة 20",
+     "en": "Slide 20"
+    }
+   }
+  ],
+  "files": [],
+  "links": [],
+  "fullDeck": {
+   "onRequest": true,
+   "pages": 20
+  },
+  "location": {
+   "name": {
+    "ar": "دوار الجمل، شمال جدة",
+    "en": "Camel Roundabout, north Jeddah"
+   },
+   "lat": 21.615,
+   "lon": 39.108
+  }
+ },
+ {
+  "id": "urp361-structural-critique",
+  "order": 2,
+  "featured": true,
+  "added": "2026-12-07",
+  "title": {
+   "ar": "النقد الهيكلي لجنوب شرق جدة داخل حلقة الطرق السريعة",
+   "en": "Structural critique of south-east Jeddah inside the expressway ring"
+  },
+  "summary": {
+   "ar": "نقد هيكلي لمنطقة 75.7 كم² جنوب شرق جدة: أربعة أنماط تخطيطية، تدرج هرمي مختل، شوارع مقاسة من 25,834 قطعة، واختناق على المداخل؛ ثم ثلاثة بدائل لإعادة الهيكلة بمقياس 5×5 كم مقارنة بستة معايير.",
+   "en": "Structural critique of a 75.7 km² area in south-east Jeddah: four street-pattern types, a broken road hierarchy, street widths measured from 25,834 parcels and entrance congestion; then three restructuring alternatives at the 5×5 km scale compared on six criteria."
+  },
+  "categories": [
+   "planning",
+   "urban-design",
+   "gis",
+   "transport"
+  ],
+  "type": "course",
+  "course": "URP361 · الهيكل الحضري والمستوطنات البشرية · 2026",
+  "year": 2026,
+  "status": "completed",
+  "role": {
+   "ar": "عمل فردي: التحليل المكاني والتشخيص والبدائل",
+   "en": "Individual: spatial analysis, diagnosis and alternatives"
+  },
+  "tools": [
+   "ArcGIS Pro",
+   "OpenStreetMap",
+   "Microsoft Buildings"
+  ],
+  "skills": [
+   "arcgis-pro",
+   "network-analysis",
+   "land-use",
+   "report-writing",
+   "urban-design",
+   "transport-planning"
+  ],
+  "metrics": [
+   {
+    "value": "75.7 كم²",
+    "label": {
+     "ar": "مساحة منطقة الدراسة",
+     "en": "study area"
+    }
+   },
+   {
+    "value": "843 كم",
+    "label": {
+     "ar": "طول شبكة الشوارع المحللة",
+     "en": "street network analysed"
+    }
+   },
+   {
+    "value": "410",
+    "label": {
+     "ar": "خللاً في التدرج الهرمي",
+     "en": "hierarchy violations"
+    }
+   },
+   {
+    "value": "3",
+    "label": {
+     "ar": "بدائل لإعادة الهيكلة",
+     "en": "restructuring alternatives"
+    }
+   }
+  ],
+  "cover": "media/projects/urp361-structural-critique/cover.webp",
+  "gallery": [],
+  "slides": [
+   {
+    "src": "media/projects/urp361-structural-critique/slides/slide-01.webp",
+    "caption": {
+     "ar": "الشريحة 1",
+     "en": "Slide 1"
+    }
+   },
+   {
+    "src": "media/projects/urp361-structural-critique/slides/slide-02.webp",
+    "caption": {
+     "ar": "الشريحة 2",
+     "en": "Slide 2"
+    }
+   },
+   {
+    "src": "media/projects/urp361-structural-critique/slides/slide-03.webp",
+    "caption": {
+     "ar": "الشريحة 3",
+     "en": "Slide 3"
+    }
+   },
+   {
+    "src": "media/projects/urp361-structural-critique/slides/slide-04.webp",
+    "caption": {
+     "ar": "الشريحة 4",
+     "en": "Slide 4"
+    }
+   },
+   {
+    "src": "media/projects/urp361-structural-critique/slides/slide-05.webp",
+    "caption": {
+     "ar": "الشريحة 5",
+     "en": "Slide 5"
+    }
+   },
+   {
+    "src": "media/projects/urp361-structural-critique/slides/slide-06.webp",
+    "caption": {
+     "ar": "الشريحة 6",
+     "en": "Slide 6"
+    }
+   },
+   {
+    "src": "media/projects/urp361-structural-critique/slides/slide-07.webp",
+    "caption": {
+     "ar": "الشريحة 7",
+     "en": "Slide 7"
+    }
+   },
+   {
+    "src": "media/projects/urp361-structural-critique/slides/slide-08.webp",
+    "caption": {
+     "ar": "الشريحة 8",
+     "en": "Slide 8"
+    }
+   },
+   {
+    "src": "media/projects/urp361-structural-critique/slides/slide-09.webp",
+    "caption": {
+     "ar": "الشريحة 9",
+     "en": "Slide 9"
+    }
+   },
+   {
+    "src": "media/projects/urp361-structural-critique/slides/slide-10.webp",
+    "caption": {
+     "ar": "الشريحة 10",
+     "en": "Slide 10"
+    }
+   },
+   {
+    "src": "media/projects/urp361-structural-critique/slides/slide-11.webp",
+    "caption": {
+     "ar": "الشريحة 11",
+     "en": "Slide 11"
+    }
+   },
+   {
+    "src": "media/projects/urp361-structural-critique/slides/slide-12.webp",
+    "caption": {
+     "ar": "الشريحة 12",
+     "en": "Slide 12"
+    }
+   },
+   {
+    "src": "media/projects/urp361-structural-critique/slides/slide-13.webp",
+    "caption": {
+     "ar": "الشريحة 13",
+     "en": "Slide 13"
+    }
+   },
+   {
+    "src": "media/projects/urp361-structural-critique/slides/slide-14.webp",
+    "caption": {
+     "ar": "الشريحة 14",
+     "en": "Slide 14"
+    }
+   },
+   {
+    "src": "media/projects/urp361-structural-critique/slides/slide-15.webp",
+    "caption": {
+     "ar": "الشريحة 15",
+     "en": "Slide 15"
+    }
+   },
+   {
+    "src": "media/projects/urp361-structural-critique/slides/slide-16.webp",
+    "caption": {
+     "ar": "الشريحة 16",
+     "en": "Slide 16"
+    }
+   },
+   {
+    "src": "media/projects/urp361-structural-critique/slides/slide-17.webp",
+    "caption": {
+     "ar": "الشريحة 17",
+     "en": "Slide 17"
+    }
+   },
+   {
+    "src": "media/projects/urp361-structural-critique/slides/slide-18.webp",
+    "caption": {
+     "ar": "الشريحة 18",
+     "en": "Slide 18"
+    }
+   },
+   {
+    "src": "media/projects/urp361-structural-critique/slides/slide-19.webp",
+    "caption": {
+     "ar": "الشريحة 19",
+     "en": "Slide 19"
+    }
+   },
+   {
+    "src": "media/projects/urp361-structural-critique/slides/slide-20.webp",
+    "caption": {
+     "ar": "الشريحة 20",
+     "en": "Slide 20"
+    }
+   },
+   {
+    "src": "media/projects/urp361-structural-critique/slides/slide-21.webp",
+    "caption": {
+     "ar": "الشريحة 21",
+     "en": "Slide 21"
+    }
+   },
+   {
+    "src": "media/projects/urp361-structural-critique/slides/slide-22.webp",
+    "caption": {
+     "ar": "الشريحة 22",
+     "en": "Slide 22"
+    }
+   },
+   {
+    "src": "media/projects/urp361-structural-critique/slides/slide-23.webp",
+    "caption": {
+     "ar": "الشريحة 23",
+     "en": "Slide 23"
+    }
+   }
+  ],
+  "files": [],
+  "links": [],
+  "fullDeck": {
+   "onRequest": true,
+   "pages": 23
+  },
+  "location": {
+   "name": {
+    "ar": "جنوب شرق جدة",
+    "en": "South-east Jeddah"
+   },
+   "lat": 21.4,
+   "lon": 39.24
+  }
+ },
+ {
+  "id": "harazat-urp462",
+  "order": 3,
+  "featured": true,
+  "added": "2026-12-07",
+  "title": {
+   "ar": "الحرازات: البنية التحتية على ثلاثة مقاييس",
+   "en": "Al-Harazat: infrastructure at three scales"
+  },
+  "summary": {
+   "ar": "دراسة استدامة لحي الحرازات تتتبع الماء والسيل والكهرباء من جدة إلى الحي إلى الشارع: مسح بالدرون متعدد الأطياف، نموذج سطح، استخراج بقع تجمع المطر، مقطع قناة السيل، ومصفوفة أولويات أثر/جهد.",
+   "en": "Sustainability study of Al-Harazat tracing water, flood and power from city to district to street: multispectral drone survey, surface model, rain-ponding detection, flood-channel section and an impact-vs-effort priority matrix."
+  },
+  "categories": [
+   "sustainability",
+   "geomatics",
+   "gis",
+   "planning"
+  ],
+  "type": "course",
+  "course": "URP462 · التنمية المستدامة · 2026",
+  "year": 2026,
+  "status": "completed",
+  "role": {
+   "ar": "عمل فردي: الطيران والتصوير بالدرون والمعالجة والتحليل المكاني والإخراج",
+   "en": "Individual: drone flights, processing, spatial analysis and presentation"
+  },
+  "tools": [
+   "DJI Mavic 3 Multispectral",
+   "Agisoft Metashape",
+   "Python",
+   "GeoPandas",
+   "Rasterio",
+   "Figma"
+  ],
+  "skills": [
+   "field-survey",
+   "terrain-analysis",
+   "arcgis-pro",
+   "presentations",
+   "drones",
+   "photogrammetry"
+  ],
+  "metrics": [
+   {
+    "value": "87.5 هكتار",
+    "label": {
+     "ar": "مساحة المسح بالدرون",
+     "en": "drone survey coverage"
+    }
+   },
+   {
+    "value": "7 سم",
+    "label": {
+     "ar": "دقة البكسل الأرضية",
+     "en": "ground pixel size"
+    }
+   },
+   {
+    "value": "128",
+    "label": {
+     "ar": "بقعة تجمع مطر في الشوارع",
+     "en": "street ponding spots"
+    }
+   },
+   {
+    "value": "39.4 كم²",
+    "label": {
+     "ar": "حوض تصريف يصب في الحي",
+     "en": "catchment draining into the district"
+    }
+   }
+  ],
+  "cover": "media/projects/harazat-urp462/cover.webp",
+  "gallery": [],
+  "slides": [
+   {
+    "src": "media/projects/harazat-urp462/slides/slide-01.webp",
+    "caption": {
+     "ar": "الشريحة 1",
+     "en": "Slide 1"
+    }
+   },
+   {
+    "src": "media/projects/harazat-urp462/slides/slide-02.webp",
+    "caption": {
+     "ar": "الشريحة 2",
+     "en": "Slide 2"
+    }
+   },
+   {
+    "src": "media/projects/harazat-urp462/slides/slide-03.webp",
+    "caption": {
+     "ar": "الشريحة 3",
+     "en": "Slide 3"
+    }
+   },
+   {
+    "src": "media/projects/harazat-urp462/slides/slide-04.webp",
+    "caption": {
+     "ar": "الشريحة 4",
+     "en": "Slide 4"
+    }
+   },
+   {
+    "src": "media/projects/harazat-urp462/slides/slide-05.webp",
+    "caption": {
+     "ar": "الشريحة 5",
+     "en": "Slide 5"
+    }
+   },
+   {
+    "src": "media/projects/harazat-urp462/slides/slide-06.webp",
+    "caption": {
+     "ar": "الشريحة 6",
+     "en": "Slide 6"
+    }
+   },
+   {
+    "src": "media/projects/harazat-urp462/slides/slide-07.webp",
+    "caption": {
+     "ar": "الشريحة 7",
+     "en": "Slide 7"
+    }
+   },
+   {
+    "src": "media/projects/harazat-urp462/slides/slide-08.webp",
+    "caption": {
+     "ar": "الشريحة 8",
+     "en": "Slide 8"
+    }
+   },
+   {
+    "src": "media/projects/harazat-urp462/slides/slide-09.webp",
+    "caption": {
+     "ar": "الشريحة 9",
+     "en": "Slide 9"
+    }
+   },
+   {
+    "src": "media/projects/harazat-urp462/slides/slide-10.webp",
+    "caption": {
+     "ar": "الشريحة 10",
+     "en": "Slide 10"
+    }
+   },
+   {
+    "src": "media/projects/harazat-urp462/slides/slide-11.webp",
+    "caption": {
+     "ar": "الشريحة 11",
+     "en": "Slide 11"
+    }
+   },
+   {
+    "src": "media/projects/harazat-urp462/slides/slide-12.webp",
+    "caption": {
+     "ar": "الشريحة 12",
+     "en": "Slide 12"
+    }
+   },
+   {
+    "src": "media/projects/harazat-urp462/slides/slide-13.webp",
+    "caption": {
+     "ar": "الشريحة 13",
+     "en": "Slide 13"
+    }
+   },
+   {
+    "src": "media/projects/harazat-urp462/slides/slide-14.webp",
+    "caption": {
+     "ar": "الشريحة 14",
+     "en": "Slide 14"
+    }
+   },
+   {
+    "src": "media/projects/harazat-urp462/slides/slide-15.webp",
+    "caption": {
+     "ar": "الشريحة 15",
+     "en": "Slide 15"
+    }
+   },
+   {
+    "src": "media/projects/harazat-urp462/slides/slide-16.webp",
+    "caption": {
+     "ar": "الشريحة 16",
+     "en": "Slide 16"
+    }
+   },
+   {
+    "src": "media/projects/harazat-urp462/slides/slide-17.webp",
+    "caption": {
+     "ar": "الشريحة 17",
+     "en": "Slide 17"
+    }
+   },
+   {
+    "src": "media/projects/harazat-urp462/slides/slide-18.webp",
+    "caption": {
+     "ar": "الشريحة 18",
+     "en": "Slide 18"
+    }
+   },
+   {
+    "src": "media/projects/harazat-urp462/slides/slide-19.webp",
+    "caption": {
+     "ar": "الشريحة 19",
+     "en": "Slide 19"
+    }
+   }
+  ],
+  "files": [],
+  "links": [],
+  "fullDeck": {
+   "onRequest": true,
+   "pages": 19
+  },
+  "location": {
+   "name": {
+    "ar": "حي الحرازات، جدة",
+    "en": "Al-Harazat district, Jeddah"
+   },
+   "lat": 21.504,
+   "lon": 39.354
+  }
+ },
+ {
+  "id": "harazat-walkway",
+  "order": 4,
+  "featured": false,
+  "added": "2026-12-07",
+  "title": {
+   "ar": "ممشى الحرازات: قراءة حضرية 2024 / 2026",
+   "en": "Al-Harazat walkway: an urban reading, 2024 vs 2026"
+  },
+  "summary": {
+   "ar": "دراسة ميدانية لممشى الحرازات بطول 1.1 كم تقارن زيارة 2024 بزيارة 2026 عبر عناصر لينش ومعايير يان جيل الاثني عشر ومؤشر جودة مركب والمؤشر الأممي 11.7.1: ممشى قوي كمسار، ضعيف عند مداخله، وبلا ظل فوق الجلوس.",
+   "en": "Field study of the 1.1 km Al-Harazat walkway comparing 2024 and 2026 visits through Lynch's elements, Gehl's 12 criteria, a composite quality index and SDG indicator 11.7.1: strong as a path, weak at its entrances, with no shade over seating."
+  },
+  "categories": [
+   "urban-design",
+   "sustainability",
+   "planning"
+  ],
+  "type": "course",
+  "course": "التصميم الحضري · دراسة ميدانية · 2026",
+  "year": 2026,
+  "status": "completed",
+  "role": {
+   "ar": "عمل فردي: زيارتان ميدانيتان وتصوير وتحليل وإعداد العرض",
+   "en": "Individual: two field visits, photography, analysis and presentation"
+  },
+  "tools": [
+   "ArcGIS Pro",
+   "Google Maps"
+  ],
+  "skills": [
+   "field-survey",
+   "urban-design",
+   "report-writing",
+   "accessibility"
+  ],
+  "metrics": [
+   {
+    "value": "1,106 م",
+    "label": {
+     "ar": "طول الممشى",
+     "en": "walkway length"
+    }
+   },
+   {
+    "value": "13 → 16 / 25",
+    "label": {
+     "ar": "عناصر لينش 2024 مقابل 2026",
+     "en": "Lynch score 2024 vs 2026"
+    }
+   },
+   {
+    "value": "24 → 25 / 36",
+    "label": {
+     "ar": "معايير يان جيل",
+     "en": "Gehl 12-criteria score"
+    }
+   },
+   {
+    "value": "0%",
+    "label": {
+     "ar": "من المقاعد مظلل",
+     "en": "of seats shaded"
+    }
+   }
+  ],
+  "cover": "media/projects/harazat-walkway/cover.webp",
+  "gallery": [],
+  "slides": [
+   {
+    "src": "media/projects/harazat-walkway/slides/slide-01.webp",
+    "caption": {
+     "ar": "الشريحة 1",
+     "en": "Slide 1"
+    }
+   },
+   {
+    "src": "media/projects/harazat-walkway/slides/slide-02.webp",
+    "caption": {
+     "ar": "الشريحة 2",
+     "en": "Slide 2"
+    }
+   },
+   {
+    "src": "media/projects/harazat-walkway/slides/slide-03.webp",
+    "caption": {
+     "ar": "الشريحة 3",
+     "en": "Slide 3"
+    }
+   },
+   {
+    "src": "media/projects/harazat-walkway/slides/slide-04.webp",
+    "caption": {
+     "ar": "الشريحة 4",
+     "en": "Slide 4"
+    }
+   },
+   {
+    "src": "media/projects/harazat-walkway/slides/slide-05.webp",
+    "caption": {
+     "ar": "الشريحة 5",
+     "en": "Slide 5"
+    }
+   },
+   {
+    "src": "media/projects/harazat-walkway/slides/slide-06.webp",
+    "caption": {
+     "ar": "الشريحة 6",
+     "en": "Slide 6"
+    }
+   },
+   {
+    "src": "media/projects/harazat-walkway/slides/slide-07.webp",
+    "caption": {
+     "ar": "الشريحة 7",
+     "en": "Slide 7"
+    }
+   },
+   {
+    "src": "media/projects/harazat-walkway/slides/slide-08.webp",
+    "caption": {
+     "ar": "الشريحة 8",
+     "en": "Slide 8"
+    }
+   },
+   {
+    "src": "media/projects/harazat-walkway/slides/slide-09.webp",
+    "caption": {
+     "ar": "الشريحة 9",
+     "en": "Slide 9"
+    }
+   },
+   {
+    "src": "media/projects/harazat-walkway/slides/slide-10.webp",
+    "caption": {
+     "ar": "الشريحة 10",
+     "en": "Slide 10"
+    }
+   },
+   {
+    "src": "media/projects/harazat-walkway/slides/slide-11.webp",
+    "caption": {
+     "ar": "الشريحة 11",
+     "en": "Slide 11"
+    }
+   },
+   {
+    "src": "media/projects/harazat-walkway/slides/slide-12.webp",
+    "caption": {
+     "ar": "الشريحة 12",
+     "en": "Slide 12"
+    }
+   },
+   {
+    "src": "media/projects/harazat-walkway/slides/slide-13.webp",
+    "caption": {
+     "ar": "الشريحة 13",
+     "en": "Slide 13"
+    }
+   },
+   {
+    "src": "media/projects/harazat-walkway/slides/slide-14.webp",
+    "caption": {
+     "ar": "الشريحة 14",
+     "en": "Slide 14"
+    }
+   },
+   {
+    "src": "media/projects/harazat-walkway/slides/slide-15.webp",
+    "caption": {
+     "ar": "الشريحة 15",
+     "en": "Slide 15"
+    }
+   },
+   {
+    "src": "media/projects/harazat-walkway/slides/slide-16.webp",
+    "caption": {
+     "ar": "الشريحة 16",
+     "en": "Slide 16"
+    }
+   },
+   {
+    "src": "media/projects/harazat-walkway/slides/slide-17.webp",
+    "caption": {
+     "ar": "الشريحة 17",
+     "en": "Slide 17"
+    }
+   },
+   {
+    "src": "media/projects/harazat-walkway/slides/slide-18.webp",
+    "caption": {
+     "ar": "الشريحة 18",
+     "en": "Slide 18"
+    }
+   },
+   {
+    "src": "media/projects/harazat-walkway/slides/slide-19.webp",
+    "caption": {
+     "ar": "الشريحة 19",
+     "en": "Slide 19"
+    }
+   },
+   {
+    "src": "media/projects/harazat-walkway/slides/slide-20.webp",
+    "caption": {
+     "ar": "الشريحة 20",
+     "en": "Slide 20"
+    }
+   },
+   {
+    "src": "media/projects/harazat-walkway/slides/slide-21.webp",
+    "caption": {
+     "ar": "الشريحة 21",
+     "en": "Slide 21"
+    }
+   },
+   {
+    "src": "media/projects/harazat-walkway/slides/slide-22.webp",
+    "caption": {
+     "ar": "الشريحة 22",
+     "en": "Slide 22"
+    }
+   },
+   {
+    "src": "media/projects/harazat-walkway/slides/slide-23.webp",
+    "caption": {
+     "ar": "الشريحة 23",
+     "en": "Slide 23"
+    }
+   },
+   {
+    "src": "media/projects/harazat-walkway/slides/slide-24.webp",
+    "caption": {
+     "ar": "الشريحة 24",
+     "en": "Slide 24"
+    }
+   },
+   {
+    "src": "media/projects/harazat-walkway/slides/slide-25.webp",
+    "caption": {
+     "ar": "الشريحة 25",
+     "en": "Slide 25"
+    }
+   },
+   {
+    "src": "media/projects/harazat-walkway/slides/slide-26.webp",
+    "caption": {
+     "ar": "الشريحة 26",
+     "en": "Slide 26"
+    }
+   },
+   {
+    "src": "media/projects/harazat-walkway/slides/slide-27.webp",
+    "caption": {
+     "ar": "الشريحة 27",
+     "en": "Slide 27"
+    }
+   },
+   {
+    "src": "media/projects/harazat-walkway/slides/slide-28.webp",
+    "caption": {
+     "ar": "الشريحة 28",
+     "en": "Slide 28"
+    }
+   },
+   {
+    "src": "media/projects/harazat-walkway/slides/slide-29.webp",
+    "caption": {
+     "ar": "الشريحة 29",
+     "en": "Slide 29"
+    }
+   },
+   {
+    "src": "media/projects/harazat-walkway/slides/slide-30.webp",
+    "caption": {
+     "ar": "الشريحة 30",
+     "en": "Slide 30"
+    }
+   },
+   {
+    "src": "media/projects/harazat-walkway/slides/slide-31.webp",
+    "caption": {
+     "ar": "الشريحة 31",
+     "en": "Slide 31"
+    }
+   },
+   {
+    "src": "media/projects/harazat-walkway/slides/slide-32.webp",
+    "caption": {
+     "ar": "الشريحة 32",
+     "en": "Slide 32"
+    }
+   },
+   {
+    "src": "media/projects/harazat-walkway/slides/slide-33.webp",
+    "caption": {
+     "ar": "الشريحة 33",
+     "en": "Slide 33"
+    }
+   }
+  ],
+  "files": [],
+  "links": [],
+  "fullDeck": {
+   "onRequest": true,
+   "pages": 33
+  },
+  "location": {
+   "name": {
+    "ar": "ممشى الحرازات، جدة",
+    "en": "Al-Harazat walkway, Jeddah"
+   },
+   "lat": 21.504,
+   "lon": 39.354
+  }
+ },
+ {
+  "id": "urp321-school-standards",
+  "order": 5,
+  "featured": false,
+  "added": "2026-12-07",
+  "title": {
+   "ar": "معايير المسافة ونطاق الخدمة للمدارس",
+   "en": "School distance standards and catchment areas"
+  },
+  "summary": {
+   "ar": "مراجعة نقدية لضوابط إحداث المدارس ولائحة النقل التعليمي تبيّن غياب أي حد لمسافة البيت عن المدرسة داخل المدن، وتقترح بنداً محدثاً بنطاق خدمة لكل مرحلة يُقاس مشياً على شبكة الشوارع.",
+   "en": "A critical review of school-establishment rules and the school-transport bylaw showing no home-to-school distance standard exists inside cities, proposing an updated clause with per-stage walking catchments measured on the street network."
+  },
+  "categories": [
+   "planning",
+   "transport",
+   "gis"
+  ],
+  "type": "course",
+  "course": "URP321 · تطوير الأراضي الحضرية · 2026",
+  "year": 2026,
+  "status": "completed",
+  "role": {
+   "ar": "عمل فردي: إعداد التقرير والعرض",
+   "en": "Individual: report and presentation"
+  },
+  "tools": [
+   "ArcGIS Pro"
+  ],
+  "skills": [
+   "report-writing",
+   "arcgis-pro",
+   "network-analysis",
+   "land-use"
+  ],
+  "metrics": [
+   {
+    "value": "400–1600 م",
+    "label": {
+     "ar": "نطاق مشي مقترح لكل مرحلة",
+     "en": "proposed walking catchment per stage"
+    }
+   },
+   {
+    "value": "64%",
+    "label": {
+     "ar": "من دائرة 800 م يصلها الطالب مشياً فعلياً",
+     "en": "of an 800 m circle actually walkable"
+    }
+   },
+   {
+    "value": "5",
+    "label": {
+     "ar": "توصيات تنظيمية",
+     "en": "policy recommendations"
+    }
+   }
+  ],
+  "cover": "media/projects/urp321-school-standards/cover.webp",
+  "gallery": [],
+  "slides": [
+   {
+    "src": "media/projects/urp321-school-standards/slides/slide-01.webp",
+    "caption": {
+     "ar": "الشريحة 1",
+     "en": "Slide 1"
+    }
+   },
+   {
+    "src": "media/projects/urp321-school-standards/slides/slide-02.webp",
+    "caption": {
+     "ar": "الشريحة 2",
+     "en": "Slide 2"
+    }
+   },
+   {
+    "src": "media/projects/urp321-school-standards/slides/slide-03.webp",
+    "caption": {
+     "ar": "الشريحة 3",
+     "en": "Slide 3"
+    }
+   },
+   {
+    "src": "media/projects/urp321-school-standards/slides/slide-04.webp",
+    "caption": {
+     "ar": "الشريحة 4",
+     "en": "Slide 4"
+    }
+   },
+   {
+    "src": "media/projects/urp321-school-standards/slides/slide-05.webp",
+    "caption": {
+     "ar": "الشريحة 5",
+     "en": "Slide 5"
+    }
+   },
+   {
+    "src": "media/projects/urp321-school-standards/slides/slide-06.webp",
+    "caption": {
+     "ar": "الشريحة 6",
+     "en": "Slide 6"
+    }
+   },
+   {
+    "src": "media/projects/urp321-school-standards/slides/slide-07.webp",
+    "caption": {
+     "ar": "الشريحة 7",
+     "en": "Slide 7"
+    }
+   },
+   {
+    "src": "media/projects/urp321-school-standards/slides/slide-08.webp",
+    "caption": {
+     "ar": "الشريحة 8",
+     "en": "Slide 8"
+    }
+   },
+   {
+    "src": "media/projects/urp321-school-standards/slides/slide-09.webp",
+    "caption": {
+     "ar": "الشريحة 9",
+     "en": "Slide 9"
+    }
+   },
+   {
+    "src": "media/projects/urp321-school-standards/slides/slide-10.webp",
+    "caption": {
+     "ar": "الشريحة 10",
+     "en": "Slide 10"
+    }
+   },
+   {
+    "src": "media/projects/urp321-school-standards/slides/slide-11.webp",
+    "caption": {
+     "ar": "الشريحة 11",
+     "en": "Slide 11"
+    }
+   },
+   {
+    "src": "media/projects/urp321-school-standards/slides/slide-12.webp",
+    "caption": {
+     "ar": "الشريحة 12",
+     "en": "Slide 12"
+    }
+   },
+   {
+    "src": "media/projects/urp321-school-standards/slides/slide-13.webp",
+    "caption": {
+     "ar": "الشريحة 13",
+     "en": "Slide 13"
+    }
+   },
+   {
+    "src": "media/projects/urp321-school-standards/slides/slide-14.webp",
+    "caption": {
+     "ar": "الشريحة 14",
+     "en": "Slide 14"
+    }
+   },
+   {
+    "src": "media/projects/urp321-school-standards/slides/slide-15.webp",
+    "caption": {
+     "ar": "الشريحة 15",
+     "en": "Slide 15"
+    }
+   },
+   {
+    "src": "media/projects/urp321-school-standards/slides/slide-16.webp",
+    "caption": {
+     "ar": "الشريحة 16",
+     "en": "Slide 16"
+    }
+   },
+   {
+    "src": "media/projects/urp321-school-standards/slides/slide-17.webp",
+    "caption": {
+     "ar": "الشريحة 17",
+     "en": "Slide 17"
+    }
+   },
+   {
+    "src": "media/projects/urp321-school-standards/slides/slide-18.webp",
+    "caption": {
+     "ar": "الشريحة 18",
+     "en": "Slide 18"
+    }
+   }
+  ],
+  "files": [],
+  "links": [],
+  "fullDeck": {
+   "onRequest": true,
+   "pages": 18
+  }
+ },
+ {
+  "id": "sdg13-15-climate-land",
+  "order": 6,
+  "featured": false,
+  "added": "2026-12-07",
+  "title": {
+   "ar": "العمل المناخي والحياة في البر",
+   "en": "Climate action and life on land (SDG 13 & 15)"
+  },
+  "summary": {
+   "ar": "عرض عن الهدفين 13 و15 من أهداف التنمية المستدامة: عشر سنوات من القياس بين تقريري 2016 و2026 عالمياً وفي المملكة، مقارنة المستهدفات بما تحقق، وعشر توصيات عالمية ومحلية.",
+   "en": "A deck on SDG 13 and 15: ten years of measurement between the 2016 and 2026 SDG reports, globally and in Saudi Arabia, comparing targets with delivery, closing with ten global and local recommendations."
+  },
+  "categories": [
+   "sustainability"
+  ],
+  "type": "course",
+  "course": "URP462 · التنمية المستدامة · 2026",
+  "year": 2026,
+  "status": "completed",
+  "role": {
+   "ar": "ضمن فريق من ثلاثة: البحث والتصميم",
+   "en": "Team of three: research and design"
+  },
+  "tools": [
+   "Figma"
+  ],
+  "skills": [
+   "presentations",
+   "report-writing"
+  ],
+  "metrics": [
+   {
+    "value": "15%",
+    "label": {
+     "ar": "فقط من غايات الأهداف على المسار الصحيح",
+     "en": "of SDG targets on track"
+    }
+   },
+   {
+    "value": "10 مليارات",
+    "label": {
+     "ar": "شجرة مستهدفة في المملكة",
+     "en": "trees targeted in KSA"
+    }
+   },
+   {
+    "value": "10",
+    "label": {
+     "ar": "توصيات عالمية ومحلية",
+     "en": "global and local recommendations"
+    }
+   }
+  ],
+  "cover": "media/projects/sdg13-15-climate-land/cover.webp",
+  "gallery": [],
+  "slides": [
+   {
+    "src": "media/projects/sdg13-15-climate-land/slides/slide-01.webp",
+    "caption": {
+     "ar": "الشريحة 1",
+     "en": "Slide 1"
+    }
+   },
+   {
+    "src": "media/projects/sdg13-15-climate-land/slides/slide-02.webp",
+    "caption": {
+     "ar": "الشريحة 2",
+     "en": "Slide 2"
+    }
+   },
+   {
+    "src": "media/projects/sdg13-15-climate-land/slides/slide-03.webp",
+    "caption": {
+     "ar": "الشريحة 3",
+     "en": "Slide 3"
+    }
+   },
+   {
+    "src": "media/projects/sdg13-15-climate-land/slides/slide-04.webp",
+    "caption": {
+     "ar": "الشريحة 4",
+     "en": "Slide 4"
+    }
+   },
+   {
+    "src": "media/projects/sdg13-15-climate-land/slides/slide-05.webp",
+    "caption": {
+     "ar": "الشريحة 5",
+     "en": "Slide 5"
+    }
+   },
+   {
+    "src": "media/projects/sdg13-15-climate-land/slides/slide-06.webp",
+    "caption": {
+     "ar": "الشريحة 6",
+     "en": "Slide 6"
+    }
+   },
+   {
+    "src": "media/projects/sdg13-15-climate-land/slides/slide-07.webp",
+    "caption": {
+     "ar": "الشريحة 7",
+     "en": "Slide 7"
+    }
+   },
+   {
+    "src": "media/projects/sdg13-15-climate-land/slides/slide-08.webp",
+    "caption": {
+     "ar": "الشريحة 8",
+     "en": "Slide 8"
+    }
+   },
+   {
+    "src": "media/projects/sdg13-15-climate-land/slides/slide-09.webp",
+    "caption": {
+     "ar": "الشريحة 9",
+     "en": "Slide 9"
+    }
+   },
+   {
+    "src": "media/projects/sdg13-15-climate-land/slides/slide-10.webp",
+    "caption": {
+     "ar": "الشريحة 10",
+     "en": "Slide 10"
+    }
+   },
+   {
+    "src": "media/projects/sdg13-15-climate-land/slides/slide-11.webp",
+    "caption": {
+     "ar": "الشريحة 11",
+     "en": "Slide 11"
+    }
+   },
+   {
+    "src": "media/projects/sdg13-15-climate-land/slides/slide-12.webp",
+    "caption": {
+     "ar": "الشريحة 12",
+     "en": "Slide 12"
+    }
+   },
+   {
+    "src": "media/projects/sdg13-15-climate-land/slides/slide-13.webp",
+    "caption": {
+     "ar": "الشريحة 13",
+     "en": "Slide 13"
+    }
+   },
+   {
+    "src": "media/projects/sdg13-15-climate-land/slides/slide-14.webp",
+    "caption": {
+     "ar": "الشريحة 14",
+     "en": "Slide 14"
+    }
+   },
+   {
+    "src": "media/projects/sdg13-15-climate-land/slides/slide-15.webp",
+    "caption": {
+     "ar": "الشريحة 15",
+     "en": "Slide 15"
+    }
+   },
+   {
+    "src": "media/projects/sdg13-15-climate-land/slides/slide-16.webp",
+    "caption": {
+     "ar": "الشريحة 16",
+     "en": "Slide 16"
+    }
+   },
+   {
+    "src": "media/projects/sdg13-15-climate-land/slides/slide-17.webp",
+    "caption": {
+     "ar": "الشريحة 17",
+     "en": "Slide 17"
+    }
+   },
+   {
+    "src": "media/projects/sdg13-15-climate-land/slides/slide-18.webp",
+    "caption": {
+     "ar": "الشريحة 18",
+     "en": "Slide 18"
+    }
+   },
+   {
+    "src": "media/projects/sdg13-15-climate-land/slides/slide-19.webp",
+    "caption": {
+     "ar": "الشريحة 19",
+     "en": "Slide 19"
+    }
+   },
+   {
+    "src": "media/projects/sdg13-15-climate-land/slides/slide-20.webp",
+    "caption": {
+     "ar": "الشريحة 20",
+     "en": "Slide 20"
+    }
+   },
+   {
+    "src": "media/projects/sdg13-15-climate-land/slides/slide-21.webp",
+    "caption": {
+     "ar": "الشريحة 21",
+     "en": "Slide 21"
+    }
+   },
+   {
+    "src": "media/projects/sdg13-15-climate-land/slides/slide-22.webp",
+    "caption": {
+     "ar": "الشريحة 22",
+     "en": "Slide 22"
+    }
+   },
+   {
+    "src": "media/projects/sdg13-15-climate-land/slides/slide-23.webp",
+    "caption": {
+     "ar": "الشريحة 23",
+     "en": "Slide 23"
+    }
+   },
+   {
+    "src": "media/projects/sdg13-15-climate-land/slides/slide-24.webp",
+    "caption": {
+     "ar": "الشريحة 24",
+     "en": "Slide 24"
+    }
+   },
+   {
+    "src": "media/projects/sdg13-15-climate-land/slides/slide-25.webp",
+    "caption": {
+     "ar": "الشريحة 25",
+     "en": "Slide 25"
+    }
+   },
+   {
+    "src": "media/projects/sdg13-15-climate-land/slides/slide-26.webp",
+    "caption": {
+     "ar": "الشريحة 26",
+     "en": "Slide 26"
+    }
+   },
+   {
+    "src": "media/projects/sdg13-15-climate-land/slides/slide-27.webp",
+    "caption": {
+     "ar": "الشريحة 27",
+     "en": "Slide 27"
+    }
+   },
+   {
+    "src": "media/projects/sdg13-15-climate-land/slides/slide-28.webp",
+    "caption": {
+     "ar": "الشريحة 28",
+     "en": "Slide 28"
+    }
+   },
+   {
+    "src": "media/projects/sdg13-15-climate-land/slides/slide-29.webp",
+    "caption": {
+     "ar": "الشريحة 29",
+     "en": "Slide 29"
+    }
+   },
+   {
+    "src": "media/projects/sdg13-15-climate-land/slides/slide-30.webp",
+    "caption": {
+     "ar": "الشريحة 30",
+     "en": "Slide 30"
+    }
+   }
+  ],
+  "files": [],
+  "links": [],
+  "fullDeck": {
+   "onRequest": true,
+   "pages": 30
+  },
+  "team": {
+   "ar": "عمل جماعي",
+   "en": "Team project"
+  }
+ },
+ {
+  "id": "orex-office-profile",
+  "order": 7,
+  "featured": false,
+  "added": "2026-12-07",
+  "title": {
+   "ar": "ملف تعريفي مهني: ORE X للاستكشاف التعديني",
+   "en": "Professional office profile: ORE X Mining Exploration"
+  },
+  "summary": {
+   "ar": "بوستر وصفحة تعريفية لمكتب مهني ضمن مقرر مهارات سوق العمل: تاريخ المكتب وتخصصاته وشركاؤه وآلية عمله وممارساته، مع معرض من مخرجات المسح المغناطيسي بالطائرات المسيّرة.",
+   "en": "A poster and one-pager profiling a professional office for the labour-market skills course: history, specialisations, partners, workflow and practices, with a gallery of drone magnetic-survey outputs."
+  },
+  "categories": [
+   "geomatics",
+   "design"
+  ],
+  "type": "course",
+  "course": "URP300 · مهارات سوق العمل · 2026",
+  "year": 2026,
+  "status": "completed",
+  "role": {
+   "ar": "عمل فردي: البحث والتصميم",
+   "en": "Individual: research and design"
+  },
+  "tools": [
+   "Figma",
+   "ArcGIS Pro"
+  ],
+  "skills": [
+   "presentations",
+   "drones",
+   "adobe"
+  ],
+  "metrics": [
+   {
+    "value": "3",
+    "label": {
+     "ar": "ارتفاعات طيران للمسح المغناطيسي",
+     "en": "survey flight heights"
+    }
+   },
+   {
+    "value": "r = 0.96",
+    "label": {
+     "ar": "تكرار النتائج بين خطوط الطيران المستقلة",
+     "en": "repeatability across independent line sets"
+    }
+   }
+  ],
+  "cover": "media/projects/orex-office-profile/cover.webp",
+  "gallery": [
+   {
+    "src": "media/projects/orex-office-profile/poster.webp",
+    "caption": {
+     "ar": "البوستر الكامل",
+     "en": "Full poster"
+    }
+   },
+   {
+    "src": "media/projects/orex-office-profile/one-pager.webp",
+    "caption": {
+     "ar": "الصفحة التعريفية",
+     "en": "One-pager"
+    }
+   }
+  ],
+  "slides": [],
+  "files": [],
+  "links": [
+   {
+    "label": {
+     "ar": "موقع ORE X",
+     "en": "ORE X website"
+    },
+    "href": "https://aismining.odoo.com/ar"
+   }
+  ]
+ },
+ {
+  "id": "al-jamea-local-unit",
+  "order": 8,
   "featured": true,
   "added": "2026-10-23",
   "title": {
@@ -158,8 +1728,583 @@
   }
  },
  {
+  "id": "lynch-waterfront",
+  "order": 9,
+  "featured": true,
+  "added": "2026-12-07",
+  "title": {
+   "ar": "صورة المدينة: الواجهة البحرية بأبحر",
+   "en": "Image of the City: Obhur waterfront"
+  },
+  "summary": {
+   "ar": "تطبيق عناصر لينش الخمسة على ممشى الواجهة البحرية في شرم أبحر: رصد ميداني بـ 351 صورة بموقع GPS و9 مقاطع 360°، قاعدة GIS، تحليل الظل والضوضاء والرؤية، ومصفوفة موزونة مع توصيات لتعزيز الصورة الذهنية.",
+   "en": "Lynch's five elements applied to the Obhur Creek waterfront promenade: a field survey with 351 GPS-tagged photos and nine 360° sections, a GIS base, shade/noise/visibility studies and a weighted legibility matrix with recommendations."
+  },
+  "categories": [
+   "urban-design",
+   "planning"
+  ],
+  "type": "course",
+  "course": "URP438 · تحليل مشروعات التصميم الحضري · 2026",
+  "year": 2026,
+  "status": "completed",
+  "role": {
+   "ar": "ضمن فريق من خمسة: الرصد الميداني والتصوير 360° وقاعدة البيانات الجغرافية",
+   "en": "Team of five: field survey, 360° photography and the GIS base"
+  },
+  "team": {
+   "ar": "عمل جماعي",
+   "en": "Team project"
+  },
+  "tools": [
+   "ArcGIS Pro",
+   "Insta360",
+   "SketchUp",
+   "Blender"
+  ],
+  "skills": [
+   "urban-design",
+   "field-survey",
+   "arcgis-pro",
+   "report-writing",
+   "rendering",
+   "sketchup"
+  ],
+  "metrics": [
+   {
+    "value": "11.86 هكتار",
+    "label": {
+     "ar": "مساحة الموقع",
+     "en": "site area"
+    }
+   },
+   {
+    "value": "2.2 كم",
+    "label": {
+     "ar": "طول الممشى",
+     "en": "promenade length"
+    }
+   },
+   {
+    "value": "351",
+    "label": {
+     "ar": "صورة ميدانية بموقع GPS",
+     "en": "GPS-tagged field photos"
+    }
+   },
+   {
+    "value": "17%",
+    "label": {
+     "ar": "ظل الممشى عصراً صيفاً",
+     "en": "summer afternoon shade"
+    }
+   }
+  ],
+  "gallery": [],
+  "files": [],
+  "links": [],
+  "location": {
+   "name": {
+    "ar": "الواجهة البحرية، شرم أبحر، جدة",
+    "en": "Obhur Creek waterfront, Jeddah"
+   },
+   "lat": 21.72,
+   "lon": 39.1
+  },
+  "cover": "media/projects/lynch-waterfront/cover.webp",
+  "slides": [
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-01.webp",
+    "caption": {
+     "ar": "الشريحة 1",
+     "en": "Slide 1"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-02.webp",
+    "caption": {
+     "ar": "الشريحة 2",
+     "en": "Slide 2"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-03.webp",
+    "caption": {
+     "ar": "الشريحة 3",
+     "en": "Slide 3"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-04.webp",
+    "caption": {
+     "ar": "الشريحة 4",
+     "en": "Slide 4"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-05.webp",
+    "caption": {
+     "ar": "الشريحة 5",
+     "en": "Slide 5"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-06.webp",
+    "caption": {
+     "ar": "الشريحة 6",
+     "en": "Slide 6"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-07.webp",
+    "caption": {
+     "ar": "الشريحة 7",
+     "en": "Slide 7"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-08.webp",
+    "caption": {
+     "ar": "الشريحة 8",
+     "en": "Slide 8"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-09.webp",
+    "caption": {
+     "ar": "الشريحة 9",
+     "en": "Slide 9"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-10.webp",
+    "caption": {
+     "ar": "الشريحة 10",
+     "en": "Slide 10"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-11.webp",
+    "caption": {
+     "ar": "الشريحة 11",
+     "en": "Slide 11"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-12.webp",
+    "caption": {
+     "ar": "الشريحة 12",
+     "en": "Slide 12"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-13.webp",
+    "caption": {
+     "ar": "الشريحة 13",
+     "en": "Slide 13"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-14.webp",
+    "caption": {
+     "ar": "الشريحة 14",
+     "en": "Slide 14"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-15.webp",
+    "caption": {
+     "ar": "الشريحة 15",
+     "en": "Slide 15"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-16.webp",
+    "caption": {
+     "ar": "الشريحة 16",
+     "en": "Slide 16"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-17.webp",
+    "caption": {
+     "ar": "الشريحة 17",
+     "en": "Slide 17"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-18.webp",
+    "caption": {
+     "ar": "الشريحة 18",
+     "en": "Slide 18"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-19.webp",
+    "caption": {
+     "ar": "الشريحة 19",
+     "en": "Slide 19"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-20.webp",
+    "caption": {
+     "ar": "الشريحة 20",
+     "en": "Slide 20"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-21.webp",
+    "caption": {
+     "ar": "الشريحة 21",
+     "en": "Slide 21"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-22.webp",
+    "caption": {
+     "ar": "الشريحة 22",
+     "en": "Slide 22"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-23.webp",
+    "caption": {
+     "ar": "الشريحة 23",
+     "en": "Slide 23"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-24.webp",
+    "caption": {
+     "ar": "الشريحة 24",
+     "en": "Slide 24"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-25.webp",
+    "caption": {
+     "ar": "الشريحة 25",
+     "en": "Slide 25"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-26.webp",
+    "caption": {
+     "ar": "الشريحة 26",
+     "en": "Slide 26"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-27.webp",
+    "caption": {
+     "ar": "الشريحة 27",
+     "en": "Slide 27"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-28.webp",
+    "caption": {
+     "ar": "الشريحة 28",
+     "en": "Slide 28"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-29.webp",
+    "caption": {
+     "ar": "الشريحة 29",
+     "en": "Slide 29"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-30.webp",
+    "caption": {
+     "ar": "الشريحة 30",
+     "en": "Slide 30"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-31.webp",
+    "caption": {
+     "ar": "الشريحة 31",
+     "en": "Slide 31"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-32.webp",
+    "caption": {
+     "ar": "الشريحة 32",
+     "en": "Slide 32"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-33.webp",
+    "caption": {
+     "ar": "الشريحة 33",
+     "en": "Slide 33"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-34.webp",
+    "caption": {
+     "ar": "الشريحة 34",
+     "en": "Slide 34"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-35.webp",
+    "caption": {
+     "ar": "الشريحة 35",
+     "en": "Slide 35"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-36.webp",
+    "caption": {
+     "ar": "الشريحة 36",
+     "en": "Slide 36"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-37.webp",
+    "caption": {
+     "ar": "الشريحة 37",
+     "en": "Slide 37"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-38.webp",
+    "caption": {
+     "ar": "الشريحة 38",
+     "en": "Slide 38"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-39.webp",
+    "caption": {
+     "ar": "الشريحة 39",
+     "en": "Slide 39"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-40.webp",
+    "caption": {
+     "ar": "الشريحة 40",
+     "en": "Slide 40"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-41.webp",
+    "caption": {
+     "ar": "الشريحة 41",
+     "en": "Slide 41"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-42.webp",
+    "caption": {
+     "ar": "الشريحة 42",
+     "en": "Slide 42"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-43.webp",
+    "caption": {
+     "ar": "الشريحة 43",
+     "en": "Slide 43"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-44.webp",
+    "caption": {
+     "ar": "الشريحة 44",
+     "en": "Slide 44"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-45.webp",
+    "caption": {
+     "ar": "الشريحة 45",
+     "en": "Slide 45"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-46.webp",
+    "caption": {
+     "ar": "الشريحة 46",
+     "en": "Slide 46"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-47.webp",
+    "caption": {
+     "ar": "الشريحة 47",
+     "en": "Slide 47"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-48.webp",
+    "caption": {
+     "ar": "الشريحة 48",
+     "en": "Slide 48"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-49.webp",
+    "caption": {
+     "ar": "الشريحة 49",
+     "en": "Slide 49"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-50.webp",
+    "caption": {
+     "ar": "الشريحة 50",
+     "en": "Slide 50"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-51.webp",
+    "caption": {
+     "ar": "الشريحة 51",
+     "en": "Slide 51"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-52.webp",
+    "caption": {
+     "ar": "الشريحة 52",
+     "en": "Slide 52"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-53.webp",
+    "caption": {
+     "ar": "الشريحة 53",
+     "en": "Slide 53"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-54.webp",
+    "caption": {
+     "ar": "الشريحة 54",
+     "en": "Slide 54"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-55.webp",
+    "caption": {
+     "ar": "الشريحة 55",
+     "en": "Slide 55"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-56.webp",
+    "caption": {
+     "ar": "الشريحة 56",
+     "en": "Slide 56"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-57.webp",
+    "caption": {
+     "ar": "الشريحة 57",
+     "en": "Slide 57"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-58.webp",
+    "caption": {
+     "ar": "الشريحة 58",
+     "en": "Slide 58"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-59.webp",
+    "caption": {
+     "ar": "الشريحة 59",
+     "en": "Slide 59"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-60.webp",
+    "caption": {
+     "ar": "الشريحة 60",
+     "en": "Slide 60"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-61.webp",
+    "caption": {
+     "ar": "الشريحة 61",
+     "en": "Slide 61"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-62.webp",
+    "caption": {
+     "ar": "الشريحة 62",
+     "en": "Slide 62"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-63.webp",
+    "caption": {
+     "ar": "الشريحة 63",
+     "en": "Slide 63"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-64.webp",
+    "caption": {
+     "ar": "الشريحة 64",
+     "en": "Slide 64"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-65.webp",
+    "caption": {
+     "ar": "الشريحة 65",
+     "en": "Slide 65"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-66.webp",
+    "caption": {
+     "ar": "الشريحة 66",
+     "en": "Slide 66"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-67.webp",
+    "caption": {
+     "ar": "الشريحة 67",
+     "en": "Slide 67"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-68.webp",
+    "caption": {
+     "ar": "الشريحة 68",
+     "en": "Slide 68"
+    }
+   },
+   {
+    "src": "media/projects/lynch-waterfront/slides/slide-69.webp",
+    "caption": {
+     "ar": "الشريحة 69",
+     "en": "Slide 69"
+    }
+   }
+  ],
+  "fullDeck": {
+   "onRequest": true,
+   "pages": 69
+  }
+ },
+ {
   "id": "urp244-tod-neighbourhood",
-  "order": 2,
+  "order": 10,
   "featured": true,
   "added": "2026-10-23",
   "title": {
@@ -320,7 +2465,7 @@
  },
  {
   "id": "khobar-hackathon",
-  "order": 3,
+  "order": 11,
   "featured": true,
   "added": "2026-10-23",
   "title": {
@@ -473,7 +2618,7 @@
  },
  {
   "id": "ruwais-regeneration",
-  "order": 4,
+  "order": 12,
   "featured": false,
   "added": "2026-10-23",
   "title": {
@@ -654,7 +2799,7 @@
  },
  {
   "id": "fawaz-urban-survey",
-  "order": 5,
+  "order": 13,
   "featured": false,
   "added": "2026-10-23",
   "title": {
@@ -801,7 +2946,7 @@
  },
  {
   "id": "urp244-density-far2",
-  "order": 6,
+  "order": 14,
   "featured": false,
   "added": "2026-10-23",
   "title": {
@@ -924,7 +3069,7 @@
  },
  {
   "id": "urp244-density-far07",
-  "order": 7,
+  "order": 15,
   "featured": false,
   "added": "2026-10-23",
   "title": {
@@ -1047,7 +3192,7 @@
  },
  {
   "id": "asir-architecture-hawra",
-  "order": 8,
+  "order": 16,
   "featured": false,
   "added": "2026-10-23",
   "title": {
@@ -1182,7 +3327,7 @@
  },
  {
   "id": "hawra-poster-a1",
-  "order": 9,
+  "order": 17,
   "featured": false,
   "added": "2026-10-23",
   "title": {
@@ -1314,7 +3459,7 @@
  },
  {
   "id": "jeddah-albalad-poster",
-  "order": 10,
+  "order": 18,
   "featured": false,
   "added": "2026-10-23",
   "title": {
@@ -1443,7 +3588,7 @@
  },
  {
   "id": "geom300-uav-office-profile",
-  "order": 11,
+  "order": 19,
   "featured": false,
   "added": "2026-10-23",
   "title": {
@@ -1552,7 +3697,7 @@
  },
  {
   "id": "residential-water-saving",
-  "order": 12,
+  "order": 20,
   "featured": false,
   "added": "2026-10-23",
   "title": {
@@ -1661,7 +3806,7 @@
  },
  {
   "id": "kau-campus-survey",
-  "order": 13,
+  "order": 21,
   "featured": false,
   "added": "2026-10-23",
   "title": {
@@ -1804,7 +3949,7 @@
  },
  {
   "id": "cad-revit-portfolio",
-  "order": 14,
+  "order": 22,
   "featured": false,
   "added": "2026-10-23",
   "title": {
@@ -1918,7 +4063,7 @@
  },
  {
   "id": "brt-jeddah",
-  "order": 20,
+  "order": 23,
   "featured": true,
   "added": "2026-10-23",
   "title": {
@@ -1968,7 +4113,7 @@
  },
  {
   "id": "smart-school-mobility",
-  "order": 21,
+  "order": 24,
   "featured": true,
   "added": "2026-10-23",
   "title": {
@@ -2018,7 +4163,7 @@
  },
  {
   "id": "madinah-gis",
-  "order": 22,
+  "order": 25,
   "featured": false,
   "added": "2026-10-23",
   "title": {
@@ -2065,7 +4210,7 @@
  },
  {
   "id": "multipolar-development",
-  "order": 23,
+  "order": 26,
   "featured": false,
   "added": "2026-10-23",
   "title": {
@@ -2114,7 +4259,7 @@
  },
  {
   "id": "tabuk-alula-studio",
-  "order": 24,
+  "order": 27,
   "featured": false,
   "added": "2026-10-23",
   "title": {
@@ -2161,59 +4306,8 @@
   "noSummary": true
  },
  {
-  "id": "lynch-waterfront",
-  "order": 25,
-  "featured": false,
-  "added": "2026-10-23",
-  "title": {
-   "ar": "صورة المدينة: الواجهة البحرية في جدة",
-   "en": "Image of the City: Jeddah waterfront"
-  },
-  "summary": {
-   "ar": "تطبيق عناصر كيفن لينش الخمسة على الواجهة البحرية مع تصوير الممشى بكاميرا 360°.",
-   "en": "Applying Kevin Lynch's five elements to the waterfront, with 360° photography of the promenade."
-  },
-  "categories": [
-   "urban-design",
-   "planning"
-  ],
-  "type": "course",
-  "course": "",
-  "year": 2026,
-  "status": "in-progress",
-  "role": {
-   "ar": "ضمن فريق",
-   "en": "Team member"
-  },
-  "team": {
-   "ar": "عمل جماعي",
-   "en": "Team project"
-  },
-  "tools": [
-   "Insta360",
-   "ArcGIS Pro"
-  ],
-  "skills": [
-   "urban-design",
-   "field-survey"
-  ],
-  "metrics": [],
-  "gallery": [],
-  "files": [],
-  "links": [],
-  "location": {
-   "name": {
-    "ar": "الواجهة البحرية، جدة",
-    "en": "Jeddah waterfront"
-   },
-   "lat": 21.6,
-   "lon": 39.1
-  },
-  "noSummary": true
- },
- {
   "id": "jeddah-removals",
-  "order": 26,
+  "order": 28,
   "featured": false,
   "added": "2026-10-23",
   "title": {
@@ -2261,7 +4355,7 @@
  },
  {
   "id": "taxi-rank-priority",
-  "order": 27,
+  "order": 29,
   "featured": false,
   "added": "2026-10-23",
   "title": {
@@ -2309,7 +4403,7 @@
  },
  {
   "id": "transport-toolbox",
-  "order": 28,
+  "order": 30,
   "featured": false,
   "added": "2026-10-23",
   "title": {
@@ -2350,7 +4444,7 @@
  },
  {
   "id": "urp233-building-survey",
-  "order": 29,
+  "order": 31,
   "featured": false,
   "added": "2026-10-23",
   "title": {

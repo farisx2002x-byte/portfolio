@@ -1,6 +1,26 @@
 [
  {
   "date": "2026-12-07",
+  "ar": "سبعة مشاريع جديدة بعروضها الكاملة (دوار الجمل، النقد الهيكلي، الحرازات، ممشى الحرازات، معايير المدارس، SDG 13 و15، ملف ORE X)، واكتمال مشروع أبحر، وثمانية أشرطة جديدة في الأرشيف المرئي.",
+  "en": "Seven new projects with full decks (Camel roundabout, structural critique, Al-Harazat, Harazat walkway, school standards, SDG 13 & 15, ORE X profile), the Obhur project completed, and eight new tapes in the video archive.",
+  "short": {
+   "ar": "7 مشاريع و8 أشرطة",
+   "en": "7 projects, 8 tapes"
+  },
+  "ids": [
+   "camel-roundabout",
+   "urp361-structural-critique",
+   "harazat-urp462",
+   "harazat-walkway",
+   "urp321-school-standards",
+   "sdg13-15-climate-land",
+   "orex-office-profile",
+   "lynch-waterfront"
+  ],
+  "href": "#model"
+ },
+ {
+  "date": "2026-12-07",
   "ar": "أول شريط حقيقي في الأرشيف المرئي: فيلم كلية العمارة والتخطيط لمهرجان المدينة الدولي للعمارة 2026.",
   "en": "First real tape in the video archive: the Faculty of Architecture & Planning film for MIAF 2026.",
   "short": {
