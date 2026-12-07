@@ -1,9 +1,17 @@
 [
  {
-  "id": "sample-tape",
-  "title": {"ar": "شريط تجريبي: أرسل فيديوهاتك ليحل محله", "en": "Sample tape: send your videos to replace it"},
+  "id": "kau-fap-miaf-2026",
+  "title": {
+   "ar": "فيلم كلية العمارة والتخطيط — مهرجان المدينة الدولي للعمارة 2026",
+   "en": "KAU Faculty of Architecture & Planning — MIAF 2026 film"
+  },
   "year": "2026",
   "kind": "promo",
-  "demo": true
+  "src": "media/videos/kau-fap-miaf-2026.mp4",
+  "poster": "media/videos/kau-fap-miaf-2026-poster.jpg",
+  "note": {
+   "ar": "فيلم تعريفي بالعمران وإنجازات الكلية عُرض في جناح الجامعة بمهرجان المدينة المنورة الدولي للعمارة. إعداد: فارس الأسمري وعمر باخشوين (عمل مشترك).",
+   "en": "A short film on urbanism and the faculty's achievements, shown at the KAU booth at the Madinah International Architecture Festival. Prepared with Omar Bakhashwain (joint work)."
+  }
  }
 ]

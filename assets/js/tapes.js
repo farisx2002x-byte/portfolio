@@ -34,6 +34,7 @@ export function tapesHtml(videos) {
           <div class="tv-side"><span class="knob k1"></span><span class="knob k2"></span><span class="speaker">${Array.from({ length: 6 }, () => "<i></i>").join("")}</span><span class="led" id="tv-led"></span></div></div>
         <div class="vcr"><div class="slot" id="vcr-slot"><i class="flap"></i></div><button type="button" class="eject" id="tv-eject" hidden>⏏ ${esc(s("eject"))}</button><span class="vcr-txt mono" id="vcr-txt">VHS · HQ</span></div>
         <div class="tv-feet"><i></i><i></i></div></div>
+      <p class="tv-note" id="tv-note" hidden></p>
       <div class="tape-hint"><i></i>${esc(s("hint"))}</div>
       <div class="rack" id="tape-rack"><div class="rack-shelf"></div>${vids.map(tape).join("")}</div>
     </div></section>`;
@@ -49,11 +50,11 @@ export function initTapes(videos) {
     flying = id; room.classList.add("loading");
     const r0 = el.getBoundingClientRect(), r1 = slot.getBoundingClientRect(); const dx = (r1.left + r1.width / 2) - (r0.left + r0.width / 2), dy = (r1.top + r1.height / 2) - (r0.top + r0.height / 2);
     el.classList.add("flying"); el.style.setProperty("--dx", dx + "px"); el.style.setProperty("--dy", dy + "px");
-    const after = () => { el.classList.add("in-vcr"); el.classList.remove("flying", "pulled"); slot.classList.add("busy"); tv.classList.add("on"); led.classList.add("on"); txt.textContent = "PLAY ▶"; osd.textContent = `▶ ${L(v.title)}${v.year ? ` · ${v.year}` : ""}`;
+    const note = $("#tv-note", room); const after = () => { el.classList.add("in-vcr"); if (note) { const n = v.note && has(v.note) ? L(v.note) : ""; note.textContent = n; note.hidden = !n; } el.classList.remove("flying", "pulled"); slot.classList.add("busy"); tv.classList.add("on"); led.classList.add("on"); txt.textContent = "PLAY ▶"; osd.textContent = `▶ ${L(v.title)}${v.year ? ` · ${v.year}` : ""}`;
       setTimeout(() => { media.innerHTML = embedOf(v); tv.classList.add("playing"); room.classList.remove("loading"); eject.hidden = false; flying = null; loaded = id; pulled = null; }, reduce ? 50 : 900); };
     if (reduce) after(); else setTimeout(after, 700);
   };
-  const doEject = () => { if (!loaded) return; const el = tapes.find((t) => t.dataset.tape === loaded); media.innerHTML = ""; tv.classList.remove("playing"); osd.textContent = ""; txt.textContent = "STOP ■"; slot.classList.remove("busy"); eject.hidden = true;
+  const doEject = () => { if (!loaded) return; const note = $("#tv-note", room); if (note) { note.hidden = true; note.textContent = ""; } const el = tapes.find((t) => t.dataset.tape === loaded); media.innerHTML = ""; tv.classList.remove("playing"); osd.textContent = ""; txt.textContent = "STOP ■"; slot.classList.remove("busy"); eject.hidden = true;
     if (el) { el.classList.add("ejecting"); setTimeout(() => { el.classList.remove("in-vcr", "ejecting"); el.style.removeProperty("--dx"); el.style.removeProperty("--dy"); }, reduce ? 0 : 600); }
     setTimeout(() => { tv.classList.remove("on"); led.classList.remove("on"); txt.textContent = "VHS · HQ"; }, reduce ? 0 : 1200); loaded = null; };
   tapes.forEach((t) => t.addEventListener("click", () => { const id = t.dataset.tape; if (loaded === id) { doEject(); return; } if (loaded) doEject(); if (pulled === id) { insert(id); } else setPulled(id); }));
