@@ -10,7 +10,7 @@ root.classList.add("js");
 export const UI = {
   ar: {
     nav_model: "النموذج", nav_atlas: "الخريطة", on_map: "اعرضه على الخريطة", cert_list_view: "كل الشهادات كقائمة", lib_kicker: "00 · المكتبة", lib_h: "مكتبة <em>الأعمال</em>.", nav_library: "المكتبة", atlas_kicker: "00 · الأطلس", atlas_h: "خريطة <em>المشاريع</em>.", nav_about: "عني", nav_projects: "المشاريع", nav_skills: "المهارات", nav_certs: "الشهادات",
-    nav_exp: "الخبرات", nav_gis: "مختبر GIS", nav_services: "الخدمات", nav_contact: "تواصل", nav_tools: "أدوات", nav_cv: "السيرة الذاتية", nav_notes: "الدفتر",
+    nav_exp: "الخبرات", nav_gis: "مختبر GIS", nav_services: "الخدمات", nav_contact: "تواصل", nav_tools: "أدوات", nav_cv: "السيرة الذاتية", nav_print: "اطبع البورتفوليو", print_hint: "نسخة مختصرة A4 من كل شيء", nav_notes: "الدفتر",
     theme: "تبديل الوضع الداكن والفاتح", lang: "EN", skip: "تخطّ إلى المحتوى",
     hero_kicker: "نموذج ملاءمة · Weighted Overlay", ask: "ماذا تبحث عنه؟", custom: "أحدد الأوزان بنفسي",
     available: "متاح لمشاريع جديدة", unavailable: "مشغول حالياً",
@@ -50,7 +50,7 @@ export const UI = {
   },
   en: {
     nav_model: "Model", nav_atlas: "Map", on_map: "Show on the map", cert_list_view: "All certificates as a list", lib_kicker: "00 · Library", lib_h: "The <em>library</em>.", nav_library: "Library", atlas_kicker: "00 · Atlas", atlas_h: "The project <em>atlas</em>.", nav_about: "About", nav_projects: "Projects", nav_skills: "Skills", nav_certs: "Certificates",
-    nav_exp: "Experience", nav_gis: "GIS Lab", nav_services: "Services", nav_contact: "Contact", nav_tools: "Tools", nav_cv: "CV", nav_notes: "Notes",
+    nav_exp: "Experience", nav_gis: "GIS Lab", nav_services: "Services", nav_contact: "Contact", nav_tools: "Tools", nav_cv: "CV", nav_print: "Print portfolio", print_hint: "Condensed A4 edition of everything", nav_notes: "Notes",
     theme: "Toggle dark / light mode", lang: "ع", skip: "Skip to content",
     hero_kicker: "Suitability model · Weighted Overlay", ask: "What are you looking for?", custom: "Set my own weights",
     available: "Available for new projects", unavailable: "Currently busy",
@@ -191,7 +191,7 @@ export function renderNav(active = "") {
   if (c.certificates.length) add("certificates", t("nav_certs"), `${b}index.html#certificates`);
   if (c.gis.length && secs.includes("gis")) add("gis", t("nav_gis"), `${b}index.html#gis`);
   if (c.services.length) add("services", t("nav_services"), `${b}index.html#services`);
-  if (c.site.showTools) add("tools", t("nav_tools"), `${b}tools.html`); add("cv", t("nav_cv"), `${b}cv.html`);
+  if (c.site.showTools) add("tools", t("nav_tools"), `${b}tools.html`); add("cv", t("nav_cv"), `${b}cv.html`); add("print", t("nav_print"), `${b}print.html`);
   const host = $("#nav-host"); if (!host) return;
   host.innerHTML = `<div class="wrap"><nav class="nav" aria-label="${state.lang === "ar" ? "القائمة الرئيسية" : "Main navigation"}">
     <a class="brand" href="${b}index.html"><img class="mark" src="${b}media/logo.svg" alt="" width="38" height="38" decoding="async"><span><strong>${esc(name)}</strong>${title ? `<small>${esc(title)}</small>` : ""}</span></a>
@@ -221,6 +221,7 @@ export function renderFooter() {
     <div><small>${t("owner").toUpperCase()}</small><b>${esc(name)}</b></div>
     <div><small>${t("last_update").toUpperCase()}</small><b class="updated" title="${esc(c.meta?.build || "")}">${upd ? upd.toISOString().slice(0, 10) : "—"}</b></div>
     <div><small>${t("rev").toUpperCase()}</small><b>© ${new Date().getFullYear()}</b></div>
+    <div><small>PRINT</small><b><a href="${base()}print.html" title="${esc(t("print_hint"))}">🖨 ${esc(t("nav_print"))}</a></b></div>
     <div><small>NAV</small><b><a href="#top">↑ ${esc(t("nav"))}</a></b></div></div>${changelogHtml(c)}</div>`;
 }
 /* سجل التحديثات في التذييل: آخر ثلاث إضافات، حتى يرى الزائر أن الموقع حيّ */
@@ -311,6 +312,7 @@ export function setMeta(title, desc, image) {
 /* ── تهيئة مشتركة لكل صفحة ── */
 export async function boot(activeNav) {
   const c = await loadContent();
+  if (!window.__printKey) { window.__printKey = true; addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === "p" && !document.body.classList.contains("print-page") && !$(".cv")) { e.preventDefault(); location.href = `${base()}print.html?auto`; } }); }
   initLang(c.site.defaultLang || "ar");
   initTheme(); initAnalytics(); import("./fx.js").then((m) => m.initContourGround());
   renderNav(activeNav); renderFooter(); renderFab();

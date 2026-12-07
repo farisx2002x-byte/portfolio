@@ -51,6 +51,10 @@
     {
       "source": "/cv",
       "destination": "/cv.html"
+    },
+    {
+      "source": "/print",
+      "destination": "/print.html"
     }
   ]
 }

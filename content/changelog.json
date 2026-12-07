@@ -1,6 +1,19 @@
 [
  {
   "date": "2026-12-07",
+  "ar": "أُضيف مشروع ممر الملك عبدالعزيز بأبحر: محاكاة SUMO للممر بين دوار الجمل ودوار الرضاعة، 22 شريحة وعرض تفاعلي بالمحاكاة الحية.",
+  "en": "Added the King Abdulaziz corridor (Obhur) project: SUMO microsimulation between the Camel and Al-Radaa roundabouts, 22 slides plus an interactive live-simulation deck.",
+  "short": {
+   "ar": "مشروع ممر أبحر",
+   "en": "Obhur corridor project"
+  },
+  "ids": [
+   "kaz-corridor-abhur"
+  ],
+  "href": "#projects"
+ },
+ {
+  "date": "2026-12-07",
   "ar": "أُعيد تصميم التلفزيون في الأرشيف المرئي (إطار كروم، شاشة محدّبة، رقم القناة، توهج عند التشغيل)، وأُضيف تحته شريط فيلم متحرك بكل لقطات الفيديوهات — أي لقطة تشغّل شريطها مباشرة.",
   "en": "The TV in the video archive was restyled (chrome bezel, curved screen, channel digits, glow while playing), and a moving filmstrip of every video poster now runs under it — click any frame to play its tape.",
   "short": {

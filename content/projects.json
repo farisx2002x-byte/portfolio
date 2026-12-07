@@ -1,5 +1,252 @@
 [
  {
+  "id": "kaz-corridor-abhur",
+  "order": 1,
+  "featured": true,
+  "added": "2026-12-07",
+  "title": {
+   "ar": "ممر الملك عبدالعزيز بأبحر: محاكاة الممر بين دوار الجمل ودوار الرضاعة",
+   "en": "King Abdulaziz corridor, Obhur: corridor microsimulation between the Camel and Al-Radaa roundabouts"
+  },
+  "summary": {
+   "ar": "محاكاة SUMO لساعة ذروة الصباح على 8.5 كم من الضفة الشرقية لشرم أبحر: شبكة 5,800 وصلة مقطوعة من نموذج جدة و39 ألف رحلة. التشخيص أن الطابور يبدأ عند مدخلي الدوارين لا في منتصف الطريق، واختُبرت ثلاثة بدائل بمحاكاة قبل وبعد؛ الحل الموصى به رابطان حران عند الدوارين مع إبقاء الحلقتين والمعلمين كما هما: 35% حركة أكثر بتأخير أقل 13%.",
+   "en": "SUMO morning-peak microsimulation of 8.5 km along the east bank of Obhur creek: a 5,800-link network cut from the Jeddah model with 39k trips. Diagnosis: queues start at the two roundabout entries, not mid-corridor. Three alternatives were tested before/after; the recommended scheme adds free-flow links at both roundabouts while keeping both rings and landmarks untouched: 35% more traffic served with 13% less delay."
+  },
+  "categories": [
+   "transport",
+   "planning"
+  ],
+  "type": "course",
+  "course": "مقرر النقل · محاكاة مرورية دقيقة (SUMO) · 2026",
+  "year": 2026,
+  "status": "completed",
+  "role": {
+   "ar": "عمل فردي: بناء الشبكة والطلب، المحاكاة، تصميم البدائل، والعرض التفاعلي",
+   "en": "Individual: network and demand build, simulation, alternative design and the interactive deck"
+  },
+  "tools": [
+   "SUMO",
+   "OpenStreetMap",
+   "Python",
+   "HTML/JS"
+  ],
+  "skills": [
+   "transport-planning",
+   "network-analysis",
+   "automation",
+   "presentations"
+  ],
+  "metrics": [
+   {
+    "value": "+35%",
+    "label": {
+     "ar": "حركة أكثر يمررها الممر",
+     "en": "more traffic served"
+    }
+   },
+   {
+    "value": "−13%",
+    "label": {
+     "ar": "تأخير أقل داخل الممر",
+     "en": "less delay in the corridor"
+    }
+   },
+   {
+    "value": "16 → 22 كم/س",
+    "label": {
+     "ar": "سرعة مدخل دوار الرضاعة",
+     "en": "Al-Radaa entry speed"
+    }
+   },
+   {
+    "value": "13 → 24 كم/س",
+    "label": {
+     "ar": "سرعة مدخل دوار الجمل",
+     "en": "Camel entry speed"
+    }
+   }
+  ],
+  "cover": "media/projects/kaz-corridor-abhur/cover.webp",
+  "slides": [
+   {
+    "src": "media/projects/kaz-corridor-abhur/slides/slide-01.webp",
+    "caption": {
+     "ar": "الغلاف: الممر بين دوار الجمل ودوار الرضاعة",
+     "en": ""
+    }
+   },
+   {
+    "src": "media/projects/kaz-corridor-abhur/slides/slide-02.webp",
+    "caption": {
+     "ar": "محتوى العرض",
+     "en": ""
+    }
+   },
+   {
+    "src": "media/projects/kaz-corridor-abhur/slides/slide-03.webp",
+    "caption": {
+     "ar": "01 الدراسة والتشخيص",
+     "en": ""
+    }
+   },
+   {
+    "src": "media/projects/kaz-corridor-abhur/slides/slide-04.webp",
+    "caption": {
+     "ar": "المنهجية: من شبكة المدينة إلى قرار على الطريق",
+     "en": ""
+    }
+   },
+   {
+    "src": "media/projects/kaz-corridor-abhur/slides/slide-05.webp",
+    "caption": {
+     "ar": "منطقة الدراسة: الضفة الشرقية للشرم، 8.5 كم",
+     "en": ""
+    }
+   },
+   {
+    "src": "media/projects/kaz-corridor-abhur/slides/slide-06.webp",
+    "caption": {
+     "ar": "الوضع الحالي: الطابور يبدأ عند الدوارين",
+     "en": ""
+    }
+   },
+   {
+    "src": "media/projects/kaz-corridor-abhur/slides/slide-07.webp",
+    "caption": {
+     "ar": "كيف يتكون الطابور عند مدخل الدوار",
+     "en": ""
+    }
+   },
+   {
+    "src": "media/projects/kaz-corridor-abhur/slides/slide-08.webp",
+    "caption": {
+     "ar": "أكبر الحركات عند الدوارين انعطاف يمين",
+     "en": ""
+    }
+   },
+   {
+    "src": "media/projects/kaz-corridor-abhur/slides/slide-09.webp",
+    "caption": {
+     "ar": "التشخيص: هبوطان حادان في السرعة عند المدخلين",
+     "en": ""
+    }
+   },
+   {
+    "src": "media/projects/kaz-corridor-abhur/slides/slide-10.webp",
+    "caption": {
+     "ar": "02 البدائل",
+     "en": ""
+    }
+   },
+   {
+    "src": "media/projects/kaz-corridor-abhur/slides/slide-11.webp",
+    "caption": {
+     "ar": "البديل 1: رابط حر عند دوار الرضاعة",
+     "en": ""
+    }
+   },
+   {
+    "src": "media/projects/kaz-corridor-abhur/slides/slide-12.webp",
+    "caption": {
+     "ar": "البديل 2: رابطان حران عند دوار الجمل",
+     "en": ""
+    }
+   },
+   {
+    "src": "media/projects/kaz-corridor-abhur/slides/slide-13.webp",
+    "caption": {
+     "ar": "البديل 3: توسعة الممر وطريق الخدمة",
+     "en": ""
+    }
+   },
+   {
+    "src": "media/projects/kaz-corridor-abhur/slides/slide-14.webp",
+    "caption": {
+     "ar": "03 المقارنة والتوصية",
+     "en": ""
+    }
+   },
+   {
+    "src": "media/projects/kaz-corridor-abhur/slides/slide-15.webp",
+    "caption": {
+     "ar": "الحل الموصى به: الرابطان معاً والحلقتان كما هما",
+     "en": ""
+    }
+   },
+   {
+    "src": "media/projects/kaz-corridor-abhur/slides/slide-16.webp",
+    "caption": {
+     "ar": "الرابطان فوق الصورة الجوية",
+     "en": ""
+    }
+   },
+   {
+    "src": "media/projects/kaz-corridor-abhur/slides/slide-17.webp",
+    "caption": {
+     "ar": "بالأرقام: قبل وبعد الحل الموصى به",
+     "en": ""
+    }
+   },
+   {
+    "src": "media/projects/kaz-corridor-abhur/slides/slide-18.webp",
+    "caption": {
+     "ar": "الطابور عبر ساعة الذروة",
+     "en": ""
+    }
+   },
+   {
+    "src": "media/projects/kaz-corridor-abhur/slides/slide-19.webp",
+    "caption": {
+     "ar": "مقارنة تفاعلية بين البدائل",
+     "en": ""
+    }
+   },
+   {
+    "src": "media/projects/kaz-corridor-abhur/slides/slide-20.webp",
+    "caption": {
+     "ar": "جدول المؤشرات: 35% حركة أكثر بتأخير أقل 13%",
+     "en": ""
+    }
+   },
+   {
+    "src": "media/projects/kaz-corridor-abhur/slides/slide-21.webp",
+    "caption": {
+     "ar": "مراحل التنفيذ",
+     "en": ""
+    }
+   },
+   {
+    "src": "media/projects/kaz-corridor-abhur/slides/slide-22.webp",
+    "caption": {
+     "ar": "الخاتمة",
+     "en": ""
+    }
+   }
+  ],
+  "files": [],
+  "links": [
+   {
+    "label": {
+     "ar": "افتح العرض التفاعلي (محاكاة حية)",
+     "en": "Open the interactive deck (live simulation)"
+    },
+    "href": "files/decks/kaz-corridor-abhur.html"
+   }
+  ],
+  "fullDeck": {
+   "onRequest": false,
+   "pages": 22
+  },
+  "location": {
+   "name": {
+    "ar": "ممر الملك عبدالعزيز، أبحر الشمالية — جدة",
+    "en": "King Abdulaziz corridor, North Obhur, Jeddah"
+   },
+   "lat": 21.68,
+   "lon": 39.11
+  }
+ },
+ {
   "id": "camel-roundabout",
   "order": 1,
   "featured": true,
