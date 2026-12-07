@@ -116,3 +116,10 @@ body.print-page, body.print-page::before, body.print-page::after { background-im
 .phead { padding-bottom: 4mm; } .phead .tag { margin-top: 2mm; font-size: 10.5pt; }
 .pitem p { -webkit-line-clamp: 1; } .pnow div { padding: 1.8mm 2.5mm; } .pnums div { padding: 1.6mm 2.5mm; } .pbio { -webkit-line-clamp: 3; }
 .page { gap: 0; } .ph2 { margin: 5mm 0 2mm; } .pnums { margin-top: 4mm; } .pbio { margin-top: 3.5mm; } .pitem p { -webkit-line-clamp: 2; }
+/* ضبط مع خط IBM Plex الفعلي: الصفحة الأولى يجب ألا تتجاوز A4 */
+.phead h1 { font-size: 22pt; } .phead .tag { font-size: 10pt; } .phead .c { font-size: 8.5pt; line-height: 1.6; } .phead .c canvas { width: 20mm; height: 20mm; }
+.pnums b { font-size: 13pt; } .pnums span { font-size: 8pt; }
+.pbio { font-size: 9pt; -webkit-line-clamp: 3; }
+.pnow div { padding: 1.6mm 2.2mm; gap: .6mm; } .pnow img { height: 8mm; } .pnow b { font-size: 9pt; } .pnow span { font-size: 8pt; }
+.pitem { padding: 1.1mm 0; } .pitem b { font-size: 9.8pt; } .pitem .o { font-size: 8.8pt; } .pitem p { font-size: 8.4pt; -webkit-line-clamp: 1; }
+.ph2 { margin: 4mm 0 1.5mm; font-size: 12pt; }

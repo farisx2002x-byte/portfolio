@@ -3,10 +3,10 @@
 import { loadContent, initLang, state, t, L, has, esc, $, $$, fmtDate, drawQR, setMeta } from "./core.js";
 
 const UI = {
-  ar: { title: "البورتفوليو المختصر", kicker: "نسخة للطباعة", print: "اطبع / احفظ PDF", back: "العودة إلى الموقع", lang: "English", hint: "تُطبع على ورق A4 · الألوان والصور مضمّنة", pages: "صفحة", toc: "محتويات هذه النسخة",
+  ar: { title: "البورتفوليو المختصر", kicker: "نسخة للطباعة", print: "اطبع / احفظ PDF", back: "العودة إلى الموقع", lang: "English", hint: "تُطبع على ورق A4 · الألوان والصور مضمّنة", pages: "صفحة", toc: "محتويات هذه النسخة", ready: "نزّل النسخة الجاهزة PDF",
     now: "أعمل الآن مع", exp: "الخبرات", edu: "التعليم", projects: "المشاريع", allp: "كل المشاريع", posters: "البوسترات واللوحات", videos: "الأعمال المرئية", skills: "المهارات", tools: "الأدوات", certs: "الشهادات والتكريمات", langs: "اللغات", services: "الخدمات", contact: "تواصل",
     projects_n: "مشروعاً", posters_n: "بوستراً ولوحة", videos_n: "عملاً مرئياً", certs_n: "شهادة وتكريماً", orgs_n: "جهات أعمل معها", team: "عمل جماعي", individual: "فردي", ongoing: "مستمر", present: "حتى الآن", site: "الموقع الكامل", printed: "طُبعت في", of: "من", web: "النسخة التفاعلية مع كل الشرائح والفيديوهات والخرائط على", full: "الكاملة", from: "من", level: "المستوى" },
-  en: { title: "Condensed portfolio", kicker: "Print edition", print: "Print / Save PDF", back: "Back to the site", lang: "العربية", hint: "Prints on A4 · colours and images included", pages: "pages", toc: "In this edition",
+  en: { title: "Condensed portfolio", kicker: "Print edition", print: "Print / Save PDF", back: "Back to the site", lang: "العربية", hint: "Prints on A4 · colours and images included", pages: "pages", toc: "In this edition", ready: "Download the ready PDF",
     now: "Currently working with", exp: "Experience", edu: "Education", projects: "Projects", allp: "All projects", posters: "Posters & boards", videos: "Video works", skills: "Skills", tools: "Tools", certs: "Certificates & honours", langs: "Languages", services: "Services", contact: "Contact",
     projects_n: "projects", posters_n: "posters & boards", videos_n: "video works", certs_n: "certificates & honours", orgs_n: "organisations", team: "team work", individual: "individual", ongoing: "ongoing", present: "present", site: "Full site", printed: "Printed", of: "of", web: "The interactive version with every slide, video and map lives at", full: "full", from: "from", level: "level" },
 };
@@ -95,7 +95,7 @@ function render() {
   const total = parts.length;
   $("#app").innerHTML = parts.map((html, i) => page(html + foot(i + 1, total))).join("");
   const date = new Date().toLocaleDateString(state.lang === "ar" ? "ar-SA-u-nu-latn" : "en-GB", { year: "numeric", month: "long", day: "numeric" });
-  $("#ptoolbar").innerHTML = `<a class="btn btn-ghost btn-sm" href="index.html">← ${esc(u.back)}</a><button class="btn btn-ghost btn-sm" type="button" id="plang">${esc(u.lang)}</button><span class="sp"></span><small>${esc(u.hint)} · ${total} ${esc(u.pages)} · ${esc(u.printed)} ${esc(date)}</small><button class="btn btn-primary btn-sm" type="button" id="pprint">🖨 ${esc(u.print)} <kbd>Ctrl+P</kbd></button>`;
+  $("#ptoolbar").innerHTML = `<a class="btn btn-ghost btn-sm" href="index.html">← ${esc(u.back)}</a><button class="btn btn-ghost btn-sm" type="button" id="plang">${esc(u.lang)}</button><span class="sp"></span><small>${esc(u.hint)} · ${total} ${esc(u.pages)} · ${esc(u.printed)} ${esc(date)}</small><a class="btn btn-ghost btn-sm" href="files/cv/Faris-AlAsmari-Portfolio-AR.pdf" download>⤓ ${esc(u.ready)}</a><button class="btn btn-primary btn-sm" type="button" id="pprint">🖨 ${esc(u.print)} <kbd>Ctrl+P</kbd></button>`;
   $("#pprint").onclick = () => print();
   $("#plang").onclick = () => { const n = state.lang === "ar" ? "en" : "ar"; try { localStorage.setItem("fa-lang", n); } catch {} state.lang = n; document.documentElement.lang = n; document.documentElement.dir = n === "en" ? "ltr" : "rtl"; render(); };
   const q = $("#pqr"); if (q) drawQR(q, siteUrl()).then((ok) => { if (!ok) q.remove(); });
