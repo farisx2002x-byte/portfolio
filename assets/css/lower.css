@@ -153,3 +153,4 @@ body, #app { background: transparent; }
 [data-cat] .btn-primary { background: var(--fg); border-color: var(--fg); color: var(--bg); } [data-cat] .btn-primary:hover { background: color-mix(in srgb, var(--accent-2) 82%, var(--fg)); color: var(--on-accent-2); }
 
 .atlas-card.list .pop-k { padding-inline-end: 30px; min-height: 20px; }
+[dir="rtl"] .atlas-card .pop-k.mono { direction: rtl; unicode-bidi: plaintext; text-align: right; }
