@@ -1,5 +1,21 @@
 [
  {
+  "id": "boards-wajh",
+  "title": {
+   "ar": "لوحات المخطط الهيكلي لمحافظة الوجه (فريق)",
+   "en": "Al Wajh structure plan boards (team)"
+  },
+  "kind": "board",
+  "size": "",
+  "course": "URP355",
+  "project": "multipolar-development",
+  "image": "media/posters/boards-wajh.webp",
+  "publishable": true,
+  "pdf": "request",
+  "w": 1600,
+  "h": 1433
+ },
+ {
   "id": "poster-orex-office",
   "title": {
    "ar": "بوستر الملف التعريفي المهني: ORE X للاستكشاف التعديني",
@@ -11,7 +27,45 @@
   "project": "orex-office-profile",
   "image": "media/posters/poster-orex-office.webp",
   "publishable": true,
-  "pdf": "request"
+  "pdf": "request",
+  "w": 1400,
+  "h": 2545
+ },
+ {
+  "id": "mural-kau-miaf",
+  "title": {
+   "ar": "جدارية معالم جامعة الملك عبدالعزيز",
+   "en": "KAU landmarks mural"
+  },
+  "kind": "mural",
+  "size": "",
+  "course": "جناح الجامعة · مهرجان المدينة المنورة الدولي للعمارة 2026",
+  "image": "media/posters/mural-kau-miaf.webp",
+  "publishable": true,
+  "note": {
+   "ar": "تصميم الجدارية المحيطة بشاشة جناح الجامعة في المهرجان.",
+   "en": "Wall mural designed around the screen of the university's festival booth."
+  },
+  "w": 2000,
+  "h": 989
+ },
+ {
+  "id": "poster-spa-join",
+  "title": {
+   "ar": "انضم إلى مجتمع الجمعية السعودية للمخططين العمرانيين",
+   "en": "Join the Saudi Planners Association"
+  },
+  "kind": "poster",
+  "size": "",
+  "course": "الجمعية السعودية للمخططين العمرانيين · 2026",
+  "image": "media/posters/poster-spa-join.webp",
+  "publishable": true,
+  "note": {
+   "ar": "بوستر تسجيل يجمع نموذج العضوية وحسابات الجمعية في رموز QR.",
+   "en": "A sign-up poster linking the membership form and channels through QR codes."
+  },
+  "w": 1700,
+  "h": 3091
  },
  {
   "id": "poster-jamea-studio",
@@ -26,7 +80,9 @@
   "image": "media/posters/poster-jamea-studio.webp",
   "publishable": true,
   "driveId": "1DABxDOjnhQeGNpagoYAv2nDuT6IjZyIb",
-  "pdf": "request"
+  "pdf": "request",
+  "w": 1500,
+  "h": 3001
  },
  {
   "id": "poster-hawra-a1",
@@ -41,7 +97,9 @@
   "image": "media/posters/poster-hawra-a1.webp",
   "publishable": true,
   "driveId": "1-qbX9mf2sBFiqSgQ2h0J17mSDjPIGC6C",
-  "pdf": "request"
+  "pdf": "request",
+  "w": 1600,
+  "h": 2265
  },
  {
   "id": "posters-asir-hawra",
@@ -56,7 +114,9 @@
   "image": "media/posters/posters-asir-hawra.webp",
   "publishable": true,
   "driveId": "1wS8pnQDw-5NLtOQYAnXie02Gl4IA0GRN",
-  "pdf": "request"
+  "pdf": "request",
+  "w": 1600,
+  "h": 2909
  },
  {
   "id": "poster-uav-office",
@@ -71,7 +131,9 @@
   "image": "media/posters/poster-uav-office.webp",
   "publishable": true,
   "driveId": "1qhdFKB0HfnwXOK9q9QxDmRLV8GtzpbnZ",
-  "pdf": "request"
+  "pdf": "request",
+  "w": 1600,
+  "h": 2909
  },
  {
   "id": "board-far2",
@@ -86,7 +148,9 @@
   "image": "media/posters/board-far2.webp",
   "publishable": true,
   "driveId": "1SPXTUAtGg7whA8Mjyl_5lQ2krz4s2ykA",
-  "pdf": "request"
+  "pdf": "request",
+  "w": 641,
+  "h": 910
  },
  {
   "id": "board-far07",
@@ -101,7 +165,9 @@
   "image": "media/posters/board-far07.webp",
   "publishable": true,
   "driveId": "1ffARI4wx5JyDSQFlvq0ONiMlqNfXXa_5",
-  "pdf": "request"
+  "pdf": "request",
+  "w": 641,
+  "h": 910
  },
  {
   "id": "poster-albalad",
@@ -116,7 +182,9 @@
   "image": "media/posters/poster-albalad.webp",
   "publishable": true,
   "driveId": "1-feGhLce3iu9Da8gtJa6NHTuNUp3Iwr_",
-  "pdf": "request"
+  "pdf": "request",
+  "w": 1488,
+  "h": 1053
  },
  {
   "id": "boards-urp111",
@@ -131,7 +199,9 @@
   "image": "media/posters/boards-urp111.webp",
   "publishable": true,
   "driveId": "1X19pW1L3yroKnYKyuj7EwlnigZEBiCv5",
-  "pdf": "request"
+  "pdf": "request",
+  "w": 1600,
+  "h": 1500
  },
  {
   "id": "boards-ruwais",
@@ -146,7 +216,9 @@
   "image": "media/posters/boards-ruwais.webp",
   "publishable": true,
   "driveId": "1d4QR_cEADlfsRIuhlG0wy7eVdE1LL50j",
-  "pdf": "request"
+  "pdf": "request",
+  "w": 1600,
+  "h": 2736
  },
  {
   "id": "boards-tod",
@@ -161,6 +233,8 @@
   "image": "media/posters/boards-tod.webp",
   "publishable": true,
   "pdf": "request",
-  "driveId": "1i3TNAu9aoyv9Sd2mYrhrzYDrdp6IkLQG"
+  "driveId": "1i3TNAu9aoyv9Sd2mYrhrzYDrdp6IkLQG",
+  "w": 1600,
+  "h": 1373
  }
 ]

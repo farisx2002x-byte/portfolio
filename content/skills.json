@@ -297,8 +297,17 @@
    "level": null
   },
   {
+   "name": "ArcGIS Online"
+  },
+  {
    "name": "ArcPy / Python",
    "level": null
+  },
+  {
+   "name": "SUMO"
+  },
+  {
+   "name": "PTV Vissim"
   },
   {
    "name": "AutoCAD",
@@ -307,6 +316,9 @@
   {
    "name": "Revit",
    "level": null
+  },
+  {
+   "name": "SketchUp"
   },
   {
    "name": "Lumion",

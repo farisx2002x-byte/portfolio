@@ -15,7 +15,7 @@ function render() {
   const app = $("#app"); const G = state.graph;
   const id = new URLSearchParams(location.search).get("id"); p = G.projects[id];
   if (!p) { app.innerHTML = `<section class="wrap"><div class="empty">${esc(t("not_found"))}</div><p style="text-align:center;margin-top:16px"><a class="btn btn-ghost" href="index.html#projects">${esc(t("back"))}</a></p></section>`; return; }
-  const list = c.projects; const i = list.findIndex((x) => x.id === p.id); const prev = list[(i - 1 + list.length) % list.length], next = list[(i + 1) % list.length];
+  const list = p.posterOnly ? c.works.filter((x) => x.posterOnly) : c.projects; const i = list.findIndex((x) => x.id === p.id); const prev = list[(i - 1 + list.length) % list.length], next = list[(i + 1) % list.length];
   const layers = (p.gisLayers || []).map((l) => G.gis[l]).filter(Boolean).concat(c.gis.filter((g) => g.project === p.id && !(p.gisLayers || []).includes(g.id)));
   const hasLoc = p.location && typeof p.location.lat === "number" && typeof p.location.lon === "number";
   const skills = (p.skills || []).map((s) => G.skills.get(s)).filter(Boolean);
@@ -23,7 +23,7 @@ function render() {
   const steps = [["problem", p.problem], ["method", p.method], ["result", p.result]].filter(([, v]) => has(v));
   const gallery = (p.gallery || []).filter((g) => g && g.src), slides = (p.slides || []).filter((s) => s && s.src), files = (p.files || []).filter((f) => f && (f.href || f.request)), links = (p.links || []).filter((l) => l && l.href);
   const story = (p.story || []).filter((s) => typeof s.lat === "number");
-  app.innerHTML = `<div class="wrap page-head"><div class="breadcrumb"><a href="index.html">${esc(L(c.profile.name))}</a><span>/</span><a href="index.html#projects">${esc(t("projects"))}</a></div>
+  app.innerHTML = `<div class="wrap page-head"><div class="breadcrumb"><a href="index.html">${esc(L(c.profile.name))}</a><span>/</span><a href="index.html#${p.posterOnly ? "posters" : "projects"}">${esc(t(p.posterOnly ? "nav_posters" : "projects"))}</a></div>
     <div class="proj-hero"><div><div class="hero-top">${(p.categories || []).map((k) => `<span class="pill">${esc(catLabel(k))}</span>`).join("")}${isNew(p.added) ? `<span class="tag tag-new">${esc(t("new"))}</span>` : ""}</div><h1>${esc(L(p.title))}</h1>${has(p.summary) ? `<p class="lead" style="font-size:17px">${esc(L(p.summary))}</p>` : ""}
       ${facts.length ? `<div class="facts">${facts.map(([k, v]) => `<div><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join("")}</div>` : ""}
       ${has(p.team) ? `<p class="note team-note">${esc(t("team_note"))}</p>` : ""}${p.noSummary ? `<p class="note" style="color:var(--dim)">${esc(t("no_summary_yet"))}</p>` : ""}

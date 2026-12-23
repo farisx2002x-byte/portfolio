@@ -7,15 +7,12 @@ import { state, t, L, has, esc, $, $$, reduce } from "./core.js";
 import { projectHref, PRIMARY, STAR } from "./app-shared.js";
 import { THEMES, MOTIFS } from "./themes.js";
 import { KSA_OUTLINE, KSA_PROVINCES } from "./ksa-regions.js";
+import { NEIGHBOURS } from "./region-land.js";
 
 /* حدود المملكة (مبسّطة، lon/lat) — رسم أسلوبي لا مرجعي */
 const KSA = KSA_OUTLINE;
-/* مياه ويابسة مجاورة للسياق (باهتة) */
-const RED_SEA = [[31.0, 31.0], [36.0, 31.0], [39.5, 28.5], [41.0, 25.0], [42.5, 21.0], [43.5, 17.5], [44.0, 15.0], [41.0, 13.5], [36.0, 19.0], [31.0, 27.0]];
-const GULF = [[47.5, 30.2], [49.0, 29.0], [50.0, 27.5], [50.5, 25.8], [51.2, 24.8], [53.0, 24.3], [55.0, 25.8], [54.5, 27.0], [51.0, 30.0], [48.5, 30.5]];
-const NEIGHBOURS = [[[55.6, 22.0], [55.0, 20.0], [52.0, 19.0], [49.1, 18.6], [48.0, 18.0], [47.0, 17.1], [45.3, 17.4], [44.4, 17.4], [43.4, 17.5], [42.8, 16.5], [43.2, 15.0], [45.0, 12.8], [52.0, 12.5], [57.0, 17.0], [59.5, 20.5], [57.5, 24.0], [56.2, 26.0], [54.5, 26.5], [53.5, 25.6], [52.5, 24.9], [51.6, 24.3], [52.5, 22.9], [55.2, 22.7]], [[34.95, 29.35], [36.07, 29.19], [37.0, 29.9], [38.8, 30.4], [39.2, 32.1], [40.4, 31.9], [42.0, 31.1], [44.7, 29.2], [46.5, 29.1], [47.5, 29.0], [48.1, 28.4], [48.6, 29.6], [47.5, 31.5], [45.0, 34.0], [38.0, 34.0], [34.0, 31.5], [33.5, 30.2]], [[32.5, 30.0], [33.5, 27.0], [35.5, 22.5], [38.0, 18.0], [41.0, 14.5], [43.2, 15.0], [43.0, 11.0], [38.0, 14.0], [36.0, 22.0], [32.0, 26.0], [30.0, 30.0]]];
 /* مناطق المملكة الثلاث عشرة (حدود تقريبية) */
-const LABEL_AT = { eastern: [49.4, 24.0], riyadh: [45.6, 23.6], makkah: [40.6, 21.3], madinah: [39.4, 25.3], tabuk: [37.2, 28.1], hail: [41.6, 27.4], qassim: [43.6, 26.2], north: [42.6, 30.1], jawf: [39.6, 30.2], asir: [42.6, 18.9], jazan: [42.7, 17.2], najran: [46.4, 18.3], bahah: [41.4, 20.0] };
+const LABEL_AT = { eastern: [49.4, 24.0], riyadh: [45.6, 23.6], makkah: [41.3, 22.3], madinah: [39.4, 25.3], tabuk: [37.2, 28.1], hail: [41.6, 27.4], qassim: [43.6, 26.2], north: [42.6, 30.1], jawf: [39.6, 30.2], asir: [43.0, 19.7], jazan: [42.7, 17.2], najran: [46.4, 18.3], bahah: [41.4, 20.0] };
 const PROVINCES = KSA_PROVINCES.map((p) => ({ ...p, poly: p.rings[0], label: LABEL_AT[p.id] }));
 /* مدن للسياق: الاسم، الإحداثيات، المنطقة، وهل التسمية تحت النقطة */
 const CITIES = [["جدة", "Jeddah", 39.17, 21.54, "makkah"], ["الرياض", "Riyadh", 46.68, 24.71, "riyadh"], ["مكة المكرمة", "Makkah", 39.83, 21.42, "makkah", 1], ["المدينة المنورة", "Madinah", 39.61, 24.47, "madinah", 1], ["الدمام", "Dammam", 50.1, 26.43, "eastern", 1], ["تبوك", "Tabuk", 36.57, 28.38, "tabuk"], ["أبها", "Abha", 42.5, 18.22, "asir", 1], ["حائل", "Hail", 41.69, 27.52, "hail"], ["جازان", "Jazan", 42.55, 16.89, "jazan"], ["العلا", "AlUla", 37.9, 26.6, "madinah"], ["الخبر", "Khobar", 50.2, 26.3, "eastern"], ["بريدة", "Buraidah", 43.97, 26.33, "qassim"], ["نجران", "Najran", 44.13, 17.49, "najran"], ["سكاكا", "Sakaka", 40.2, 29.97, "jawf"], ["عرعر", "Arar", 41.02, 30.98, "north"], ["الباحة", "Al-Bahah", 41.47, 20.01, "bahah"], ["الطائف", "Taif", 40.42, 21.27, "makkah", 1], ["ينبع", "Yanbu", 38.06, 24.09, "madinah"], ["الأحساء", "Al-Ahsa", 49.6, 25.38, "eastern", 1], ["الوجه", "Al Wajh", 36.46, 26.24, "tabuk"], ["ضباء", "Duba", 35.69, 27.35, "tabuk"]];
@@ -33,31 +30,32 @@ const provinceOf = (lon, lat) => PROVINCES.find((p) => p.rings.some((r) => inPol
 const bbox = (pts) => { const xs = pts.map((q) => q[0]), ys = pts.map((q) => q[1]); return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; };
 
 const UI = {
-  ar: { lead: "خريطة بثلاث طبقات: اختر منطقة فتقترب الخريطة وتظهر مشاريعها في مواقعها، ثم مجموعةً لترى المدينة وأحياءها، ثم اضغط الدبوس مرتين لتفتح المشروع. وعند اختيار تصنيف، تطلع رموزه من الدبابيس.", all: "الكل", tour: "جولة تلقائية", stop: "إيقاف الجولة", hint0: "اختر منطقة من الخريطة", hint1: "اختر مشروعاً أو مجموعة مشاريع", hint2: "اضغط دبوساً لتقرأ الخلاصة، ومرة أخرى لتفتح المشروع", again: "اضغط الدبوس مرة أخرى لفتح المشروع", here: "مشاريع", project: "مشروع", projects: "مشاريع", open: "افتح المشروع", reset: "عرض المملكة", kingdom: "المملكة", ksa: "المملكة العربية السعودية", redsea: "البحر الأحمر", gulf: "الخليج العربي", zoom: "ZOOM", timeline: "الرحلة عبر السنوات", upto: "حتى", play: "شغّل الرحلة", yearsAll: "كل السنوات", citywide: "على مستوى المدينة", back: "رجوع", none: "لا مشاريع هنا بهذا التصنيف", zoomIn: "اضغط للاقتراب" },
-  en: { lead: "A three-layer map: pick a province to fly in and see its projects in place, then a group to see the city and its districts, then tap a pin twice to open the project. Pick a category and its motifs rise from the pins.", all: "All", tour: "Auto tour", stop: "Stop tour", hint0: "Pick a province on the map", hint1: "Pick a project or a group", hint2: "Tap a pin to read the summary, tap again to open it", again: "Tap the pin again to open the project", here: "projects", project: "project", projects: "projects", open: "Open project", reset: "Whole Kingdom", kingdom: "Kingdom", ksa: "Saudi Arabia", redsea: "Red Sea", gulf: "Arabian Gulf", zoom: "ZOOM", timeline: "The journey through the years", upto: "up to", play: "Play the journey", yearsAll: "All years", citywide: "city-wide", back: "Back", none: "No projects here in this category", zoomIn: "click to zoom in" },
+  ar: { lead: "المملكة مجسّم، وكل مبنى عليه عمل من أعمالي، وارتفاعه عدد صفحات عرضه. اضغط مبنى لتطير إلى موقعه، أو منطقة لتقترب منها.", all: "الكل", tour: "جولة تلقائية", stop: "إيقاف الجولة", hint0: "اضغط مبنى أو منطقة", hint1: "اختر مشروعاً أو مجموعة مشاريع", hint2: "اضغط دبوساً لتقرأ الخلاصة، ومرة أخرى لتفتح المشروع", again: "اضغط الدبوس مرة أخرى لفتح المشروع", here: "أعمال", project: "عمل", projects: "أعمال", open: "افتح المشروع", reset: "عرض المملكة", kingdom: "المملكة", ksa: "المملكة العربية السعودية", redsea: "البحر الأحمر", gulf: "الخليج العربي", zoom: "ZOOM", timeline: "الرحلة عبر السنوات", upto: "حتى", play: "شغّل الرحلة", yearsAll: "كل السنوات", citywide: "على مستوى المدينة", back: "رجوع", wip: "قيد العمل", pages: "صفحة", none: "لا أعمال هنا بهذا التصنيف", zoomIn: "اضغط للاقتراب" },
+  en: { lead: "The Kingdom as a model: every building is one of my works, as tall as its deck is long. Tap a building to fly to its site, or a province to move closer.", all: "All", tour: "Auto tour", stop: "Stop tour", hint0: "Tap a building or a province", hint1: "Pick a project or a group", hint2: "Tap a pin to read the summary, tap again to open it", again: "Tap the pin again to open the project", here: "works", project: "work", projects: "works", open: "Open project", reset: "Whole Kingdom", kingdom: "Kingdom", ksa: "Saudi Arabia", redsea: "Red Sea", gulf: "Arabian Gulf", zoom: "ZOOM", timeline: "The journey through the years", upto: "up to", play: "Play the journey", yearsAll: "All years", citywide: "city-wide", back: "Back", wip: "in progress", pages: "pages", none: "No works here in this category", zoomIn: "click to zoom in" },
 };
 const s = (k) => (UI[state.lang] || UI.ar)[k];
 let YEARS = [];
 const PROV_NAMES = PROVINCES.flatMap((p) => [p.ar, p.en, p.ar.replace(/^منطقة /, ""), p.en.replace(/ Province$/, "")]);
 const nameParts = (p) => (L(p.location?.name) || "").split(/[،,]/).map((x) => x.trim()).filter(Boolean);
-export const cityOf = (p) => { const parts = nameParts(p); let last = parts[parts.length - 1] || ""; if (PROV_NAMES.includes(last) && parts.length > 1) last = parts[parts.length - 2]; return last.replace(/^(حي|مدينة)\s+/, ""); };
+export const cityOf = (p) => { const parts = nameParts(p); let last = parts[parts.length - 1] || ""; if (PROV_NAMES.includes(last) && parts.length > 1) last = parts[parts.length - 2]; if (/جدة|Jeddah/.test(last)) return /جدة/.test(last) ? "جدة" : "Jeddah"; return last.replace(/^(حي|مدينة)\s+/, ""); };
 const districtOf = (p) => { const parts = nameParts(p); const d = parts[0] || ""; return parts.length > 1 ? d : s("citywide"); };
 
-export function atlasHtml(projects) {
+export function atlasHtml(projects, title = "") {
   YEARS = [...new Set(projects.filter((p) => p.location && p.year).map((p) => +p.year))].sort();
   const cats = [...new Set(projects.flatMap((p) => p.categories || []))].filter((k) => ["planning", "transport", "gis", "urban-design", "heritage", "geomatics"].includes(k));
-  return `<div class="atlas-head"><p class="lead">${esc(s("lead"))}</p><div class="atlas-ctl"><div class="filters" id="atlas-f"><button class="chip" data-af="all" aria-pressed="true">${esc(s("all"))}</button>${cats.map((k) => `<button class="chip" data-af="${esc(k)}" aria-pressed="false">${k === PRIMARY ? STAR : ""}${esc(t("cat." + k))}</button>`).join("")}</div><button class="btn btn-ghost btn-sm" id="atlas-tour" type="button">▸ ${esc(s("tour"))}</button></div></div>
+  return `<div class="atlas-stage">
   <div class="atlas" id="atlas-map"><div class="atlas-base" id="atlas-base" aria-hidden="true"></div><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" class="atlas-svg" id="atlas-svg" aria-label="${esc(s("ksa"))}">
     <defs>${Object.entries(THEMES).map(([k, th]) => `<linearGradient id="pg-${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${th.c2 || th.c}"/><stop offset="1" stop-color="${th.c}"/></linearGradient>`).join("")}<pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="currentColor" opacity=".2"/></pattern><clipPath id="landclip"><path d="${poly(KSA)}"/></clipPath><linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--accent-2)" stop-opacity="0"/><stop offset="1" stop-color="var(--accent-2)" stop-opacity=".22"/></linearGradient><pattern id="streets" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M0 13H26M13 0V26" stroke="var(--accent)" stroke-opacity=".12" stroke-width="1"/></pattern><radialGradient id="cityglow"><stop offset="0" stop-color="var(--accent)" stop-opacity=".22"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></radialGradient></defs>
     <g id="atlas-g" class="atlas-g">
       <g class="grat">${Array.from({ length: 14 }, (_, i) => `<line x1="${px(30 + i * 2)}" y1="-400" x2="${px(30 + i * 2)}" y2="${H + 400}"/>`).join("")}${Array.from({ length: 12 }, (_, i) => `<line x1="-400" y1="${py(36 - i * 2)}" x2="${W + 400}" y2="${py(36 - i * 2)}"/>`).join("")}</g>
-      ${NEIGHBOURS.map((n) => `<path class="nb" d="${poly(n)}"/>`).join("")}
-      <path class="sea" d="${poly(RED_SEA)}"/><path class="sea" d="${poly(GULF)}"/>
-      <path class="land-glow2" d="${poly(KSA)}"/><path class="land-glow" d="${poly(KSA)}"/><path class="land" d="${poly(KSA)}"/>
+      <g class="wl"><path id="coast" d="${NEIGHBOURS.map(poly).join("")}${poly(KSA)}"/><use href="#coast"/><use href="#coast"/></g>
+      <path class="nb" d="${NEIGHBOURS.map(poly).join("")}"/>
+      <path class="land-glow" d="${poly(KSA)}"/>
+      <g class="slab">${Array.from({ length: 7 }, (_, i) => `<path d="${poly(KSA)}" transform="translate(0 ${14 - i * 2})"/>`).join("")}</g><path class="land" d="${poly(KSA)}"/>
       <g class="provs" id="atlas-provs" clip-path="url(#landclip)">${PROVINCES.map((p, i) => `<path class="prov" data-prov="${p.id}" d="${p.rings.map(poly).join(" ")}" style="--i:${i}"/>`).join("")}</g>
       <path class="land-dots" d="${poly(KSA)}" fill="url(#dots)"/>
       <text class="sea-lbl" x="${px(36.2)}" y="${py(22.5)}" transform="rotate(-62 ${px(36.2)} ${py(22.5)})">${esc(s("redsea"))}</text><text class="sea-lbl" x="${px(50.6)}" y="${py(27.9)}" transform="rotate(-40 ${px(50.6)} ${py(27.9)})">${esc(s("gulf"))}</text>
-      <g class="prov-labels" id="atlas-plabels"></g>
+      <g class="towers" id="atlas-towers"></g><g class="prov-labels" id="atlas-plabels"></g>
       <g class="fabric" id="atlas-fabric"></g>
       <g class="cities" id="atlas-cities"></g>
       <path id="atlas-route" class="route" d=""/>
@@ -71,7 +69,10 @@ export function atlasHtml(projects) {
     <div class="atlas-tip" id="atlas-tip" hidden></div>
     <div class="atlas-card" id="atlas-card" hidden></div>
   </div>
-  <div class="atlas-tl" id="atlas-tl"><button class="tl-play" id="tl-play" type="button" aria-label="${esc(s("play"))}">▸</button><div class="tl-body"><div class="tl-top"><span class="tl-k">${esc(s("timeline"))}</span><b class="tl-year mono" id="tl-year">${esc(s("yearsAll"))}</b></div><input id="tl-range" type="range" min="0" max="${YEARS.length}" value="${YEARS.length}" step="1" aria-label="${esc(s("timeline"))}"><div class="tl-ticks">${YEARS.map((y, i) => `<span style="--p:${(i + 1) / YEARS.length}">${y}</span>`).join("")}</div></div></div>`;
+  <div class="atlas-panel"><h2 class="h2">${title}</h2><p class="lead">${esc(s("lead"))}</p>
+    <div class="filters" id="atlas-f"><button class="chip" data-af="all" aria-pressed="true">${esc(s("all"))}</button>${cats.map((k) => `<button class="chip" data-af="${esc(k)}" aria-pressed="false"><i class="cd" style="--c:${(THEMES[k] || THEMES.planning).c}"></i>${esc(t("cat." + k))}</button>`).join("")}</div>
+    <button class="btn btn-ghost btn-sm" id="atlas-tour" type="button">▸ ${esc(s("tour"))}</button>
+    <div class="atlas-tl" id="atlas-tl"><button class="tl-play" id="tl-play" type="button" aria-label="${esc(s("play"))}">▸</button><div class="tl-body"><div class="tl-top"><span class="tl-k">${esc(s("timeline"))}</span><b class="tl-year mono" id="tl-year">${esc(s("yearsAll"))}</b></div><input id="tl-range" type="range" min="0" max="${YEARS.length}" value="${YEARS.length}" step="1" aria-label="${esc(s("timeline"))}"><div class="tl-ticks">${YEARS.map((y, i) => `<span style="--p:${(i + 1) / YEARS.length}">${y}</span>`).join("")}</div></div></div></div></div>`;
 }
 
 export function initAtlas(projects) {
@@ -90,6 +91,12 @@ export function initAtlas(projects) {
   const motifOf = (p) => { const k = (FX[(p.categories || [])[0]] || FX.planning)[0]; return glyph(k) ? k : null; };
   /* حلقة الدونات: حصة كل مجال داخل المجموعة */
   const donut = (items) => { const R = 25, C = 2 * Math.PI * R; const cnt = new Map(); for (const it of items) { const k = themeKey(it); cnt.set(k, (cnt.get(k) || 0) + 1); } let off = 0; return `<g class="donut" transform="rotate(-90)">${[...cnt.entries()].map(([k, n]) => { const len = n / items.length * C; const h = `<circle r="${R}" fill="none" stroke="${THEMES[k].c}" stroke-width="5" stroke-dasharray="${(len - 1.5).toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}"/>`; off += len; return h; }).join("")}</g>`; };
+  /* المباني: كل عمل منشور متساوي القياس، ارتفاعه بعدد صفحات عرضه، وقيد العمل هيكل مفرّغ */
+  const towersG = $("#atlas-towers"), pagesOf = (p) => p.fullDeck?.pages || (p.slides || []).length || (p.gallery || []).length || 4;
+  const mix = (hex, to, k) => { const n = parseInt(hex.slice(1), 16), m = parseInt(to.slice(1), 16); return `rgb(${[16, 8, 0].map((sh) => Math.round(((n >> sh) & 255) * (1 - k) + ((m >> sh) & 255) * k)).join(",")})`; };
+  const SPOT = (n) => { const out = []; for (let r = 0; out.length < n; r++) for (let i = -r; i <= r; i++) for (let j = -r; j <= r; j++) if (Math.max(Math.abs(i), Math.abs(j)) === r && out.length < n) out.push([i, j]); return out; };
+  const tower = (p, x, y, i) => { const a = 9.5, b = a * .56, h = 9 + 44 * Math.sqrt(Math.min(69, pagesOf(p)) / 69), c = colorOf(p), wip = p.noSummary; const L1 = `M${-a} 0L0 ${b}V${b - h}L${-a} ${-h}Z`, R1 = `M${a} 0L0 ${b}V${b - h}L${a} ${-h}Z`, T1 = `M${-a} ${-h}L0 ${-h - b}L${a} ${-h}L0 ${b - h}Z`; const nF = Math.floor(h / 6);
+    return `<g class="tower${wip ? " wip" : ""}" data-tower="${esc(p.id)}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" style="--i:${i};--c:${c}" tabindex="0" role="button" aria-label="${esc(L(p.title))}"><path class="tsh" d="M${-a} 0L0 ${b}L${a} 0L${a + h * .55} ${-h * .2}L${h * .55} ${-b - h * .2}Z"/><g class="tw">${wip ? `<path d="${L1}${R1}${T1}"/>` : `<path d="${L1}" fill="${mix(c, "#ffffff", .12)}"/><path d="${R1}" fill="${mix(c, "#04222a", .38)}"/><path d="${T1}" fill="${mix(c, "#ffffff", .55)}"/>${nF > 1 ? `<path class="fl" d="${Array.from({ length: nF - 1 }, (_, k) => { const yy = -(k + 1) * h / nF; return `M${-a} ${yy.toFixed(1)}L0 ${(yy + b).toFixed(1)}L${a} ${yy.toFixed(1)}`; }).join("")}"/>` : ""}`}</g></g>`; };
   const pname = (pr) => state.lang === "ar" ? pr.ar : pr.en;
 
   /* التحويل بوحدات viewBox: transform واحد على المجموعة = حركة سلسة */
@@ -101,24 +108,37 @@ export function initAtlas(projects) {
   const apply = (anim = true, dur = .9) => { g.style.transition = "none"; root.style.setProperty("--ps", Math.min(innerWidth < 640 ? 1.25 : 1.7, Math.max(1, 1 / box().sc)).toFixed(2));
     placePop(); $("#atlas-km").textContent = (view.k >= 8 ? (343 / view.k).toFixed(1) : Math.round(343 / view.k)) + " km"; const z = read.querySelector("b"); if (z) z.textContent = `×${view.k.toFixed(1)}`;
     const id = ++tweenId; if (!anim || reduce) { shownView = { ...view }; paint(); return; }
-    const from = { ...shownView }, to = { ...view }, t0 = performance.now(), ease = (u) => 1 - Math.pow(1 - u, 3); const lk0 = Math.log(from.k), lk1 = Math.log(to.k);
-    const step = (ts) => { if (id !== tweenId) return; const u = Math.min(1, (ts - t0) / (dur * 1000)), e = ease(u); const k = Math.exp(lk0 + (lk1 - lk0) * e); shownView = { k, x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e }; paint(); placePop(); if (u < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
+    /* نطير على خط مستقيم: نقطة المركز تتحرك بنسبة التكبير نفسها فلا تنحرف الخريطة في الطريق */
+    const from = { ...shownView }, to = { ...view }, t0 = performance.now(), ease = (u) => (u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2), lk0 = Math.log(from.k), lk1 = Math.log(to.k), mx = W / 2 + side(), my = H / 2;
+    const c0 = [(mx - from.x) / from.k, (my - from.y) / from.k], c1 = [(mx - to.x) / to.k, (my - to.y) / to.k], same = Math.abs(lk1 - lk0) < .01;
+    const step = (ts) => { if (id !== tweenId) return; const u = Math.max(0, Math.min(1, (ts - t0) / (dur * 1000))), e = ease(u); if (u >= 1) shownView = { ...to }; else { const k = Math.exp(lk0 + (lk1 - lk0) * e), q = same ? e : (1 / from.k - 1 / k) / (1 / from.k - 1 / to.k); shownView = { k, x: mx - (c0[0] + (c1[0] - c0[0]) * q) * k, y: my - (c0[1] + (c1[1] - c0[1]) * q) * k }; } paint(); placePop(); if (u < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
   const initBase = async () => { if (base || root.dataset.nobase) return; try { const { loadMapLibre, atlasStyle } = await import("./maps.js"); const ml = await loadMapLibre(); const host = $("#atlas-base");
       try { if (ml.getRTLTextPluginStatus && ml.getRTLTextPluginStatus() === "unavailable") ml.setRTLTextPlugin(new URL("../vendor/mapbox-gl-rtl-text.min.js", import.meta.url).href, null, true); } catch {}
       base = new ml.Map({ container: host, style: atlasStyle(), interactive: false, attributionControl: false, center: [45, 24], zoom: 4, fadeDuration: 300, renderWorldCopies: false, pitchWithRotate: false });
       // تخفيف ضجيج الخريطة: تسميات الدول والمناطق من الرسم نفسه، وتسميات القرى والمعالم الصغيرة لا تلزم
-      base.on("style.load", () => { try { for (const ly of base.getStyle().layers) { if (/^label_(country|state|other|village)|^housenumber|^poi/.test(ly.id)) base.setLayoutProperty(ly.id, "visibility", "none"); if (/^label_(city|town)/.test(ly.id)) base.setPaintProperty(ly.id, "text-opacity", .75); } } catch {} });
+      const dress = () => { const dk = document.documentElement.dataset.theme === "dark"; const C = dk ? { land: "#0B323C", land2: "#0E3A45", sea: "#062730", green: "#12463F", road: "#2C6068", big: "#4B858A", bld: "#1B4C57", line: "#5E9296", txt: "#CFE4E1", halo: "#062730" } : { land: "#F3F6F3", land2: "#EBF0EC", sea: "#C4DDD9", green: "#D7E6D6", road: "#FFFFFF", big: "#E7C98F", bld: "#DFE7E3", line: "#8FAFB0", txt: "#24505A", halo: "#F7FAF8" };
+        const set = (id, k, v) => { try { base.setPaintProperty(id, k, v); } catch {} };
+        for (const ly of base.getStyle()?.layers || []) { const id = ly.id;
+          if (/^label_(country|state|other|village)|^housenumber|^poi|shield/.test(id)) { try { base.setLayoutProperty(id, "visibility", "none"); } catch {} continue; }
+          if (ly.type === "background") set(id, "background-color", C.land); else if (ly.type === "raster") { set(id, "raster-saturation", -1); set(id, "raster-opacity", dk ? .12 : .4); }
+          else if (ly.type === "fill") { if (ly.paint?.["fill-pattern"]) { set(id, "fill-opacity", 0); continue; } set(id, "fill-color", /water/.test(id) ? C.sea : /building/.test(id) ? C.bld : /park|wood|grass|cover|pitch|cemetery/.test(id) ? C.green : C.land2); }
+          else if (ly.type === "fill-extrusion") set(id, "fill-extrusion-color", C.bld);
+          else if (ly.type === "line") set(id, "line-color", /water/.test(id) ? C.sea : /boundary/.test(id) ? C.line : /casing/.test(id) ? C.land2 : /motorway|trunk/.test(id) ? C.big : C.road);
+          else if (ly.type === "symbol") { set(id, "text-color", C.txt); set(id, "text-halo-color", C.halo); if (/^label_(city|town)/.test(id)) set(id, "text-opacity", .8); } } };
+      base.on("style.load", dress); document.addEventListener("themechange", dress);
       base.on("load", () => { root.classList.add("has-base"); syncBase(); }); base.on("error", () => {}); addEventListener("resize", () => { base.resize(); syncBase(); });
        syncBase(); } catch { base = null; } };
   const toUser = (clientX, clientY) => { const { r, sc, ox, oy } = box(); return [(clientX - r.left - ox) / sc, (clientY - r.top - oy) / sc]; };
   const svgPt = (clientX, clientY) => { const [x, y] = toUser(clientX, clientY); return [(x - view.x) / view.k, (y - view.y) / view.k]; };
-  const visibleSize = () => { const { r, sc } = box(); return [r.width / sc, r.height / sc]; };
+  /* اللوحة الجانبية تغطي جزءاً من المشهد على الشاشات الواسعة: مركز العرض ينزاح عنها */
+  const side = () => { const pn = $(".atlas-panel"); if (innerWidth < 1000 || !pn) return 0; const w = pn.offsetWidth + 40; return (document.documentElement.dir === "rtl" ? -1 : 1) * w / 2 / box().sc; };
+  const visibleSize = () => { const { r, sc } = box(); return [r.width / sc - Math.abs(side()) * 2, r.height / sc]; };
   const zoomAt = (cx, cy, k2) => { k2 = Math.min(90, Math.max(minK, k2)); view.x = cx - (cx - view.x) * (k2 / view.k); view.y = cy - (cy - view.y) * (k2 / view.k); view.k = k2; };
   const KB = bbox(KSA.map(([a, c]) => [px(a), py(c)]));
-  const fitView = () => { const [vw, vh] = visibleSize(); const bw = KB[2] - KB[0], bh = KB[3] - KB[1]; const pad = innerWidth < 640 ? .035 : .07; minK = Math.min(1, vw / (bw * (1 + pad * 2)), vh / (bh * (1 + pad * 2))); const cx = (KB[0] + KB[2]) / 2, cy = (KB[1] + KB[3]) / 2; view = { k: minK, x: W / 2 - cx * minK, y: H / 2 - cy * minK }; };
+  const fitView = () => { const [vw, vh] = visibleSize(); const bw = KB[2] - KB[0], bh = KB[3] - KB[1]; const pad = innerWidth < 640 ? .05 : .15; minK = Math.min(1, vw / (bw * (1 + pad * 2)), vh / (bh * (1 + pad * 2))); const cx = (KB[0] + KB[2]) / 2, cy = (KB[1] + KB[3]) / 2; view = { k: minK, x: W / 2 + side() - cx * minK, y: H / 2 - cy * minK }; };
   /* ملاءمة مستطيل (بوحدات الخريطة) داخل الإطار المرئي */
-  const fitBox = (x0, y0, x1, y1, pad = .18, kMin = 1, kMax = 24) => { const [vw, vh] = visibleSize(); const bw = Math.max(x1 - x0, 1), bh = Math.max(y1 - y0, 1); let k = Math.min(vw / (bw * (1 + pad * 2)), vh / (bh * (1 + pad * 2))); k = Math.min(kMax, Math.max(kMin, k)); const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2; view = { k, x: W / 2 - cx * k, y: H / 2 - cy * k }; };
-  const flyTo = (lon, lat, k) => { view.k = k; view.x = W / 2 - px(lon) * k; view.y = H / 2 - py(lat) * k; apply(); };
+  const fitBox = (x0, y0, x1, y1, pad = .18, kMin = 1, kMax = 24) => { const [vw, vh] = visibleSize(); const bw = Math.max(x1 - x0, 1), bh = Math.max(y1 - y0, 1); let k = Math.min(vw / (bw * (1 + pad * 2)), vh / (bh * (1 + pad * 2))); k = Math.min(kMax, Math.max(kMin, k)); const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2; view = { k, x: W / 2 + side() - cx * k, y: H / 2 - cy * k }; };
+  const flyTo = (lon, lat, k) => { view.k = k; view.x = W / 2 + side() - px(lon) * k; view.y = H / 2 - py(lat) * k; apply(); };
 
   /* ═══ الطبقات ═══ */
   const setLevel = (lv, prov = null, city = null, anim = true) => {
@@ -150,13 +170,16 @@ export function initAtlas(projects) {
     // المناطق: عدد المشاريع، والتعتيم خارج المنطقة المختارة
     const count = {}; for (const p of list) { const id = meta.get(p.id).prov.id; count[id] = (count[id] || 0) + 1; }
     $$(".prov", root).forEach((n) => { const id = n.dataset.prov; n.classList.toggle("has", !!count[id]); n.classList.toggle("active", !!curProv && curProv.id === id); n.classList.toggle("dim", !!curProv && curProv.id !== id); });
-    plabels.innerHTML = level === 0 ? PROVINCES.map((pr) => { const [cx, cy] = pr.label || centroid(pr.poly); const n = count[pr.id] || 0; return `<g class="plabel${n ? " has" : ""}" data-prov="${pr.id}" transform="translate(${px(cx).toFixed(1)} ${py(cy).toFixed(1)})" style="--i:${PROVINCES.indexOf(pr)}">${n && filter !== "all" ? `<g transform="translate(0 16)">${fxOf(FX[filter] || FX.planning, -26)}</g>` : ""}<text y="${n ? -4 : 4}">${esc(pname(pr).replace(/^منطقة /, ""))}</text>${n ? `<g class="pbadge"><circle r="13" cy="16"/><text class="n" y="21">${n}</text></g>` : ""}</g>`; }).join("") : "";
+    const by = {}; for (const p of list) (by[meta.get(p.id).prov.id] ??= []).push(p); let ti = 0;
+    const ps = +getComputedStyle(root).getPropertyValue("--ps") || 1, ts = Math.min(1.6, ps * 1.15);
+    towersG.innerHTML = level === 0 ? PROVINCES.filter((pr) => by[pr.id]).map((pr) => { const items = by[pr.id].slice().sort((a, b) => !!a.noSummary - !!b.noSummary || pagesOf(b) - pagesOf(a)); const at = SPOT(items.length).map(([i, j], k) => ({ p: items[k], x: (i - j) * 11.8, y: (i + j) * 6.7 })).sort((a, b) => a.y - b.y); return `<g transform="translate(${px(pr.label[0]).toFixed(1)} ${py(pr.label[1]).toFixed(1)}) scale(${ts})">${at.map((q) => tower(q.p, q.x, q.y, ti++)).join("")}</g>`; }).join("") : "";
+    plabels.innerHTML = level === 0 ? PROVINCES.map((pr) => { const [cx, cy] = pr.label; const n = count[pr.id] || 0; const r = n ? Math.ceil((Math.sqrt(n) - 1) / 2) : 0; return `<g class="plabel${n ? " has" : ""}" data-prov="${pr.id}" transform="translate(${px(cx).toFixed(1)} ${(py(cy) + (n ? (r * 13.4 + 25) * ts : 0)).toFixed(1)})"><text>${esc(pname(pr).replace(/^منطقة /, ""))}</text>${n ? `<text class="n" y="${14 * ts}">${n} ${esc(n === 1 ? s("project") : s("projects"))}</text>` : ""}</g>`; }).join("") : "";
     plabels.style.opacity = level === 0 ? 1 : 0;
     citiesG.innerHTML = ""; fabric.innerHTML = ""; pins.innerHTML = ""; $("#atlas-route").setAttribute("d", ""); groups = [];
     if (level === 1) {
       // طبقة المنطقة: المشاريع نفسها دبابيس ومجموعات (مجموعة = مدينة أو موقع فيه عدة مشاريع)، ومدن للسياق
       const inProv = list.filter((p) => meta.get(p.id).prov.id === curProv.id);
-      groups = groupBy(inProv, 24 / view.k);
+      groups = groupBy(inProv, 58 / view.k);
       const ctx = CITIES.filter((c) => c[4] === curProv.id && !groups.some((gr) => Math.hypot(gr.x - px(c[2]), gr.y - py(c[3])) < 46 / view.k));
       citiesG.innerHTML = ctx.map(([a, e, lon, lat, , below], i) => `<g class="cmark ctx" style="--i:${i}" transform="translate(${px(lon).toFixed(1)} ${py(lat).toFixed(1)})"><circle class="dot" r="2.2"/><text class="lbl" y="${below ? 13 : -8}">${esc(state.lang === "ar" ? a : e)}</text></g>`).join("");
       pins.innerHTML = groups.map((gr, i) => gr.items.length === 1 ? pin(gr.items[0], gr.x, gr.y, i, !shown.has(gr.items[0].id), false, meta.get(gr.items[0].id).city) : cluster(gr, i, `${meta.get(gr.items[0].id).city} · ${gr.items.length} ${s("projects")}`)).join(""); inProv.forEach((p) => shown.add(p.id));
@@ -175,6 +198,7 @@ export function initAtlas(projects) {
       const pts = groups.filter((g) => !g.wide).map((q) => [q.x, q.y]); $("#atlas-route").setAttribute("d", pts.length > 1 ? pts.map((q, i) => `${i ? "L" : "M"}${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join(" ") : "");
       bindPins();
     }
+    root.classList.toggle("dense", groups.length > 5);
     if (level === 0 && !list.length) { hint.querySelector("span").textContent = s("none"); }
   };
   const short = (str, n = 26) => str.length > n ? str.slice(0, n - 1) + "…" : str;
@@ -186,15 +210,13 @@ export function initAtlas(projects) {
   const toScreen = (x, y) => { const { sc, ox, oy } = box(); return [ox + (shownView.x + x * shownView.k) * sc, oy + (shownView.y + y * shownView.k) * sc]; };
   const pinXY = (sel) => { const n = pins.querySelector(sel); const m = n && /translate\(([\d.-]+) ([\d.-]+)\)/.exec(n.getAttribute("transform")); return m ? [+m[1], +m[2]] : null; };
   let popAt = null;
-  const placePop = () => { if (card.hidden || !popAt) return; if (mob()) { card.style.left = card.style.top = ""; card.classList.remove("below"); return; } const [sx, sy] = toScreen(popAt[0], popAt[1]); const r = root.getBoundingClientRect(); const w = card.offsetWidth || 260, h = card.offsetHeight || 200; const lift = popAt[2] ? 34 : 58;
-    const below = sy - lift - h < 8; let left = sx - w / 2; left = Math.max(8, Math.min(r.width - w - 8, left)); const top = below ? sy + 16 : sy - lift - h;
-    card.style.left = left + "px"; card.style.top = Math.max(8, top) + "px"; card.classList.toggle("below", below); card.style.setProperty("--ax", `${Math.max(14, Math.min(w - 14, sx - left))}px`); };
+  const placePop = () => { if (card.hidden || !popAt) return; if (mob()) { card.style.left = card.style.top = ""; card.classList.remove("below"); return; } const [sx, sy] = toScreen(popAt[0], popAt[1]); const r = root.getBoundingClientRect(); const w = card.offsetWidth || 260, h = card.offsetHeight || 200; const gap = popAt[2] ? 44 : 30; let left = sx - w - gap; const flip = left < 12; if (flip) left = Math.min(r.width - w - 12, sx + gap); const top = Math.max(r.height * .13, Math.min(r.height * .88 - h, sy - 26 - h / 2)); card.style.left = left + "px"; card.style.top = top + "px"; };
   const mob = () => innerWidth < 640;
-  const ensureOnScreen = (x, y) => { const [sx, sy] = toScreen(x, y); const r = root.getBoundingClientRect(); const m = 70, mt = mob() ? 110 : 230, mb = mob() ? 320 : 70; let dx = 0, dy = 0; if (sx < m) dx = m - sx; if (sx > r.width - m) dx = r.width - m - sx; if (sy < mt) dy = mt - sy; if (sy > r.height - mb) dy = r.height - mb - sy; if (dx || dy) { const { sc } = box(); view.x += dx / sc; view.y += dy / sc; apply(true, .6); return true; } return false; };
+  const ensureOnScreen = (x, y) => { const [sx, sy] = toScreen(x, y); const r = root.getBoundingClientRect(); const m = 90, mt = mob() ? 130 : r.height * .24, mb = mob() ? r.height * .62 : r.height * .2; let dx = 0, dy = 0; if (sx < m) dx = m - sx; if (sx > r.width - m) dx = r.width - m - sx; if (sy < mt) dy = mt - sy; if (sy > r.height - mb) dy = r.height - mb - sy; if (dx || dy) { const { sc } = box(); view.x += dx / sc; view.y += dy / sc; apply(true, .6); return true; } return false; };
   const showPop = (html, at, delay = 0) => { popAt = at; card.innerHTML = html; card.hidden = false; hint.hidden = true; card.classList.remove("in"); card.style.visibility = "hidden"; setTimeout(() => { placePop(); card.style.visibility = ""; card.classList.add("in"); }, delay); $(".pop-x", card).addEventListener("click", (e) => { e.stopPropagation(); closeCard(); }); };
-  const goProject = (p) => { const m = meta.get(p.id); const c = cityIndex().get(cityKey(p)); if (!c) return; if (level !== 2 || curCity?.key !== c.key) { setLevel(2, m.prov, c); setTimeout(() => openPin(p.id), 1000); } else openPin(p.id); };
+  const goProject = (p) => { const m = meta.get(p.id); const c = cityIndex().get(cityKey(p)); if (!c) return; if (level !== 2 || curCity?.key !== c.key) { setLevel(2, m.prov, c); setTimeout(() => openPin(p.id), 1300); } else openPin(p.id); };
   const openPin = (id) => { const p = projects.find((x) => x.id === id); if (!p) return; if (level !== 2) { goProject(p); return; }
-    const at = pinXY(`[data-pin="${CSS.escape(id)}"]`); if (!at) { goProject(p); return; } const m = meta.get(p.id); const moved = ensureOnScreen(at[0], at[1]);
+    const at = pinXY(`[data-pin="${CSS.escape(id)}"]`); if (!at) { const gi = groups.findIndex((g) => g.items.some((q) => q.id === id)); const n = gi >= 0 && pins.querySelector(`[data-cluster="${gi}"]`); if (n) showList(groups[gi], n); return; } const m = meta.get(p.id); const moved = ensureOnScreen(at[0], at[1]);
     $$("[data-pin]", pins).forEach((n) => n.classList.toggle("active", n.dataset.pin === id)); $$("[data-cluster].active", pins).forEach((n) => n.classList.remove("active"));
     showPop(`<button class="pop-x" type="button" aria-label="close">✕</button>${has(p.cover) ? `<img src="${esc(p.cover)}" alt="" loading="lazy" decoding="async">` : ""}<div class="pop-b"><div class="pop-k mono">${esc(num(p))} · ${esc(m.district)} · ${esc(m.city)}${p.year ? ` · ${esc(String(p.year))}` : ""}</div><h4>${esc(L(p.title))}</h4><p>${esc(L(p.summary) || "")}</p><div class="pop-tags">${(p.categories || []).slice(0, 3).map((k) => `<span class="tag">${esc(t("cat." + k))}</span>`).join("")}</div><a class="btn btn-primary btn-sm pop-go" href="${projectHref(p)}">${esc(s("open"))} ↗</a><small class="pop-hint">${esc(s("again"))}</small></div><i class="pop-arrow"></i>`, at, moved ? 650 : 0);
     card.onclick = (e) => { if (!e.target.closest(".pop-x, a")) go(id); }; card.classList.remove("list");
@@ -206,9 +228,10 @@ export function initAtlas(projects) {
   const closeCard = (showHint = true) => { card.hidden = true; popAt = null; card.onclick = null; if (showHint) hint.hidden = false; $$("[data-pin].active, [data-cluster].active", pins).forEach((n) => n.classList.remove("active")); };
 
   /* تفاعلات: مناطق، تلميح، سحب، عجلة، قراءة الإحداثيات، أزرار */
-  root.addEventListener("click", (e) => { const pr = e.target.closest(".prov, .plabel"); if (pr && level === 0 && !root._dragged) { const p = PROVINCES.find((x) => x.id === pr.dataset.prov); if (p) setLevel(1, p); } });
+  root.addEventListener("click", (e) => { const tw = e.target.closest("[data-tower]"); if (tw && !root._dragged) { const p = projects.find((x) => x.id === tw.dataset.tower); if (p) goProject(p); return; } const pr = e.target.closest(".prov, .plabel"); if (pr && level === 0 && !root._dragged) { const p = PROVINCES.find((x) => x.id === pr.dataset.prov); if (p) setLevel(1, p); } });
+  towersG.addEventListener("keydown", (e) => { if (e.key !== "Enter") return; const p = projects.find((x) => x.id === e.target.dataset.tower); if (p) goProject(p); });
   let drag = null;
-  root.addEventListener("pointermove", (e) => { const pr = e.target.closest(".prov, .plabel, .cluster"); if (pr && level < 2 && !drag) { const r = root.getBoundingClientRect(); let txt = ""; if (pr.dataset.prov) { const p = PROVINCES.find((x) => x.id === pr.dataset.prov); const n = visible().filter((q) => meta.get(q.id).prov.id === p.id).length; txt = `<b>${esc(pname(p))}</b><span>${n} ${esc(n === 1 ? s("project") : s("projects"))}</span>`; } else { const gr = groups[+pr.dataset.cluster]; if (gr) txt = `<b>${esc(meta.get(gr.items[0].id).city)}</b><span>${gr.items.length} ${esc(gr.items.length === 1 ? s("project") : s("projects"))} · ${esc(s("zoomIn"))}</span>`; }
+  root.addEventListener("pointermove", (e) => { const pr = e.target.closest("[data-tower], .prov, .plabel, .cluster"); if (pr && level < 2 && !drag) { const r = root.getBoundingClientRect(); let txt = ""; if (pr.dataset.tower) { const p = projects.find((x) => x.id === pr.dataset.tower); txt = `<b>${esc(L(p.title))}</b><span>${esc(t("cat." + themeKey(p)))} · ${p.noSummary ? esc(s("wip")) : `${pagesOf(p)} ${esc(s("pages"))}`}</span>`; } else if (pr.dataset.prov) { const p = PROVINCES.find((x) => x.id === pr.dataset.prov); const n = visible().filter((q) => meta.get(q.id).prov.id === p.id).length; txt = `<b>${esc(pname(p))}</b><span>${n} ${esc(n === 1 ? s("project") : s("projects"))}</span>`; } else { const gr = groups[+pr.dataset.cluster]; if (gr) txt = `<b>${esc(meta.get(gr.items[0].id).city)}</b><span>${gr.items.length} ${esc(gr.items.length === 1 ? s("project") : s("projects"))} · ${esc(s("zoomIn"))}</span>`; }
       tip.innerHTML = txt; tip.hidden = false; tip.style.left = (e.clientX - r.left) + "px"; tip.style.top = (e.clientY - r.top) + "px"; $$(".prov").forEach((n) => n.classList.toggle("hover", n.dataset.prov === pr.dataset.prov)); } else { tip.hidden = true; $$(".prov.hover").forEach((n) => n.classList.remove("hover")); } });
   root.addEventListener("pointerleave", () => { tip.hidden = true; });
   root.addEventListener("pointerdown", (e) => { if (e.target.closest(".atlas-card, .atlas-zoom, .atlas-crumb, button")) return; const [ux, uy] = toUser(e.clientX, e.clientY); drag = { ux, uy, vx: view.x, vy: view.y, moved: false, id: e.pointerId }; root._dragged = false; });
@@ -216,8 +239,10 @@ export function initAtlas(projects) {
     const [mx, my] = svgPt(e.clientX, e.clientY); const lon = lonOf(mx), lat = latOf(my); read.innerHTML = `<span>LAT</span> ${lat.toFixed(4)}° N<br><span>LON</span> ${lon.toFixed(4)}° E<br><span>${esc(s("zoom"))}</span> <b>×${view.k.toFixed(1)}</b>`; });
   root.addEventListener("pointerup", () => { drag = null; setTimeout(() => { root._dragged = false; }, 0); });
   root.addEventListener("pointercancel", () => { drag = null; });
-  root.addEventListener("wheel", (e) => { e.preventDefault(); const [cx, cy] = toUser(e.clientX, e.clientY); zoomAt(cx, cy, view.k * (e.deltaY < 0 ? 1.25 : .8)); apply(false); }, { passive: false });
-  $$(".atlas-zoom button", root).forEach((b) => b.addEventListener("click", () => { const z = +b.dataset.z; if (!z) { setLevel(0); } else { zoomAt(W / 2, H / 2, view.k * (z > 0 ? 1.6 : .62)); apply(); } }));
+  /* العجلة تكبّر فقط بعد الضغط على الخريطة أو مع Ctrl، حتى لا ينحبس تمرير الصفحة فوقها */
+  let armed = false; root.addEventListener("pointerdown", () => { armed = true; }); root.addEventListener("pointerleave", () => { armed = false; });
+  root.addEventListener("wheel", (e) => { if (!armed && !e.ctrlKey && !e.metaKey) return; e.preventDefault(); const [cx, cy] = toUser(e.clientX, e.clientY); zoomAt(cx, cy, view.k * (e.deltaY < 0 ? 1.25 : .8)); apply(false); }, { passive: false });
+  $$(".atlas-zoom button", root).forEach((b) => b.addEventListener("click", () => { const z = +b.dataset.z; if (!z) { setLevel(0); } else { zoomAt(W / 2 + side(), H / 2, view.k * (z > 0 ? 1.6 : .62)); apply(); } }));
   const setTheme = () => { root.classList.toggle("fx-on", filter !== "all"); root.dataset.theme = filter; root.style.setProperty("--tc", (THEMES[filter] || THEMES.planning).c); };
   $$("[data-af]").forEach((b) => b.addEventListener("click", () => { filter = b.dataset.af; setTheme(); $$("[data-af]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); if (level === 2 && !cityIndex().has(curCity.key)) setLevel(1, curProv); else { closeCard(); draw(); } }));
   // الجولة التلقائية: تمرّ على المشاريع مدينةً مدينة

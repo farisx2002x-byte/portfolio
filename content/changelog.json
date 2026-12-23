@@ -1,6 +1,19 @@
 [
  {
   "date": "2026-12-23",
+  "ar": "البوسترات صارت في قسم وحدها، وأضيف المخطط الهيكلي للوجه وجدارية الجامعة وفيلم الجمعية، والخريطة صارت مجسّماً، وغرفة للفيديو، وأرضية مرسومة للموقع",
+  "en": "Posters now have their own section; added the Al Wajh structure plan, the KAU mural and the SPA film; the map is a 3D model, films play in a video room, and the site has a drawn city plan beneath it",
+  "short": {
+   "ar": "الخريطة المجسّمة",
+   "en": "The model map"
+  },
+  "href": "#atlas",
+  "ids": [
+   "multipolar-development"
+  ]
+ },
+ {
+  "date": "2026-12-23",
   "ar": "إخراج جديد كامل: افتتاحية ثلاثية الأبعاد تنبني فيها مدينة مع التمرير",
   "en": "A full redesign, opening with a 3D city that builds itself as you scroll",
   "short": {

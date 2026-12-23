@@ -1,0 +1,50 @@
+[
+ {
+  "id": "tabuk-alula-studio",
+  "order": 27,
+  "featured": false,
+  "added": "2026-10-23",
+  "title": {
+   "ar": "دراسات تبوك والعلا",
+   "en": "Tabuk & AlUla planning studies"
+  },
+  "summary": {
+   "ar": "استديو تخطيطي يدرس محافظتي تبوك والعلا.",
+   "en": "A planning studio on Tabuk and AlUla governorates."
+  },
+  "categories": [
+   "planning",
+   "regional"
+  ],
+  "type": "course",
+  "course": "URP355",
+  "year": 2026,
+  "status": "in-progress",
+  "role": {
+   "ar": "",
+   "en": ""
+  },
+  "tools": [
+   "ArcGIS Pro"
+  ],
+  "skills": [
+   "regional-planning",
+   "arcgis-pro"
+  ],
+  "metrics": [],
+  "cover": "",
+  "gallery": [],
+  "slides": [],
+  "files": [],
+  "links": [],
+  "location": {
+   "name": {
+    "ar": "تبوك والعلا",
+    "en": "Tabuk & AlUla"
+   },
+   "lat": 27.3,
+   "lon": 37.3
+  },
+  "noSummary": true
+ }
+]

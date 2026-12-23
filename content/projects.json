@@ -248,7 +248,7 @@
  },
  {
   "id": "camel-roundabout",
-  "order": 1,
+  "order": 2,
   "featured": true,
   "added": "2026-12-07",
   "title": {
@@ -473,8 +473,161 @@
   }
  },
  {
+  "id": "multipolar-development",
+  "order": 3,
+  "featured": true,
+  "added": "2026-12-23",
+  "title": {
+   "ar": "المخطط الهيكلي لمحافظة الوجه: إقليم من أربع مدن",
+   "en": "Al Wajh structure plan: one region, four cities"
+  },
+  "summary": {
+   "ar": "الوجه وضباء والبداء وأشواق مدن متباعدة بخدمات غير متوازنة. الدراسة تقرأ وضعها الراهن، ثم تقترح إقليماً حضرياً متعدد المراكز يربطها بقطار إقليمي ويعطي كل مدينة دوراً وخريطة استعمالات حتى 2050.",
+   "en": "Al Wajh, Duba, Al Bad' and Ashwaq are far apart and unevenly served. The study reads today's conditions, then proposes a polycentric region linked by regional rail, with a role and a 2050 land-use map for each city."
+  },
+  "categories": [
+   "regional",
+   "planning",
+   "gis"
+  ],
+  "type": "course",
+  "course": "URP355 · استديو التخطيط العمراني · 2026",
+  "year": 2026,
+  "status": "completed",
+  "role": {
+   "ar": "ضمن فريق: تحليل الملاءمة بنظم المعلومات الجغرافية، والمشاركة في صياغة الموجهات التخطيطية",
+   "en": "Within a team: GIS suitability analysis and co-writing the planning directives"
+  },
+  "tools": [
+   "ArcGIS Pro"
+  ],
+  "skills": [
+   "suitability-analysis",
+   "regional-planning",
+   "land-use",
+   "arcgis-pro",
+   "presentations"
+  ],
+  "metrics": [
+   {
+    "value": "4",
+    "label": {
+     "ar": "مدن في إقليم واحد",
+     "en": "cities in one region"
+    }
+   },
+   {
+    "value": "2050",
+    "label": {
+     "ar": "سنة الهدف",
+     "en": "target year"
+    }
+   },
+   {
+    "value": "8",
+    "label": {
+     "ar": "معايير لاختيار المدينة القائدة",
+     "en": "criteria for choosing the lead city"
+    }
+   }
+  ],
+  "cover": "media/projects/multipolar-development/cover.webp",
+  "gallery": [
+   {
+    "src": "media/projects/multipolar-development/boards/board-1.webp",
+    "caption": {
+     "ar": "لوحة 1 من 5 · الوضع الراهن: المقدمة والقضية والمنهجية",
+     "en": "Board 1 of 5 · Existing conditions: issue and method"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/boards/board-2.webp",
+    "caption": {
+     "ar": "لوحة 2 من 5 · الوضع الراهن: السكان والاقتصاد والبيئة واستخدامات الأراضي",
+     "en": "Board 2 of 5 · Existing conditions: population, economy, environment, land use"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/boards/board-3.webp",
+    "caption": {
+     "ar": "لوحة 3 من 5 · الوضع الراهن: العمران والخدمات والنقل والبنية التحتية",
+     "en": "Board 3 of 5 · Existing conditions: urban fabric, services, transport, infrastructure"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/boards/board-4.webp",
+    "caption": {
+     "ar": "لوحة 4 من 5 · الموجه: إقليم حضري متعدد المراكز",
+     "en": "Board 4 of 5 · The directive: a polycentric urban region"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/boards/board-5.webp",
+    "caption": {
+     "ar": "لوحة 5 من 5 · استعمالات الأراضي المقترحة 2050 للمدن الأربع",
+     "en": "Board 5 of 5 · Proposed 2050 land use for the four cities"
+    }
+   }
+  ],
+  "slides": [
+   {
+    "src": "media/projects/multipolar-development/slides/slide-01.webp",
+    "caption": {
+     "ar": "الغلاف",
+     "en": "Cover"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/slide-02.webp",
+    "caption": {
+     "ar": "قضية المشروع",
+     "en": "The planning issue"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/slide-03.webp",
+    "caption": {
+     "ar": "عيوب كل مدينة اليوم",
+     "en": "What each city lacks today"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/slide-04.webp",
+    "caption": {
+     "ar": "نظرية الإقليم الحضري متعدد المراكز",
+     "en": "Polycentric urban region theory"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/slide-05.webp",
+    "caption": {
+     "ar": "المثال المشابه: خليج سان فرانسيسكو",
+     "en": "Precedent: San Francisco Bay"
+    }
+   }
+  ],
+  "files": [],
+  "links": [],
+  "location": {
+   "name": {
+    "ar": "الوجه، تبوك",
+    "en": "Al Wajh, Tabuk"
+   },
+   "lat": 26.24,
+   "lon": 36.46
+  },
+  "team": {
+   "ar": "عمل جماعي",
+   "en": "Team project"
+  },
+  "fullDeck": {
+   "onRequest": true,
+   "pages": 29
+  }
+ },
+ {
   "id": "urp361-structural-critique",
-  "order": 2,
+  "order": 4,
   "featured": true,
   "added": "2026-12-07",
   "title": {
@@ -724,7 +877,7 @@
  },
  {
   "id": "harazat-urp462",
-  "order": 3,
+  "order": 5,
   "featured": true,
   "added": "2026-12-07",
   "title": {
@@ -949,7 +1102,7 @@
  },
  {
   "id": "harazat-walkway",
-  "order": 4,
+  "order": 6,
   "featured": false,
   "added": "2026-12-07",
   "title": {
@@ -1265,7 +1418,7 @@
  },
  {
   "id": "urp321-school-standards",
-  "order": 5,
+  "order": 7,
   "featured": false,
   "added": "2026-12-07",
   "title": {
@@ -1460,7 +1613,7 @@
  },
  {
   "id": "sdg13-15-climate-land",
-  "order": 6,
+  "order": 8,
   "featured": false,
   "added": "2026-12-07",
   "title": {
@@ -1739,7 +1892,7 @@
  },
  {
   "id": "orex-office-profile",
-  "order": 7,
+  "order": 9,
   "featured": false,
   "added": "2026-12-07",
   "title": {
@@ -1814,11 +1967,12 @@
     },
     "href": "https://aismining.odoo.com/ar"
    }
-  ]
+  ],
+  "posterOnly": true
  },
  {
   "id": "al-jamea-local-unit",
-  "order": 8,
+  "order": 10,
   "featured": true,
   "added": "2026-10-23",
   "title": {
@@ -1976,7 +2130,7 @@
  },
  {
   "id": "lynch-waterfront",
-  "order": 9,
+  "order": 11,
   "featured": true,
   "added": "2026-12-07",
   "title": {
@@ -2551,7 +2705,7 @@
  },
  {
   "id": "urp244-tod-neighbourhood",
-  "order": 10,
+  "order": 12,
   "featured": true,
   "added": "2026-10-23",
   "title": {
@@ -2712,7 +2866,7 @@
  },
  {
   "id": "khobar-hackathon",
-  "order": 11,
+  "order": 13,
   "featured": true,
   "added": "2026-10-23",
   "title": {
@@ -2865,7 +3019,7 @@
  },
  {
   "id": "ruwais-regeneration",
-  "order": 12,
+  "order": 14,
   "featured": false,
   "added": "2026-10-23",
   "title": {
@@ -3046,7 +3200,7 @@
  },
  {
   "id": "fawaz-urban-survey",
-  "order": 13,
+  "order": 15,
   "featured": false,
   "added": "2026-10-23",
   "title": {
@@ -3193,7 +3347,7 @@
  },
  {
   "id": "urp244-density-far2",
-  "order": 14,
+  "order": 16,
   "featured": false,
   "added": "2026-10-23",
   "title": {
@@ -3316,7 +3470,7 @@
  },
  {
   "id": "urp244-density-far07",
-  "order": 15,
+  "order": 17,
   "featured": false,
   "added": "2026-10-23",
   "title": {
@@ -3439,7 +3593,7 @@
  },
  {
   "id": "asir-architecture-hawra",
-  "order": 16,
+  "order": 18,
   "featured": false,
   "added": "2026-10-23",
   "title": {
@@ -3570,11 +3724,12 @@
     "en": "Both posters at print resolution."
    },
    "email": "farisx2002x@gmail.com"
-  }
+  },
+  "posterOnly": true
  },
  {
   "id": "hawra-poster-a1",
-  "order": 17,
+  "order": 19,
   "featured": false,
   "added": "2026-10-23",
   "title": {
@@ -3702,11 +3857,12 @@
   },
   "related": [
    "asir-architecture-hawra"
-  ]
+  ],
+  "posterOnly": true
  },
  {
   "id": "jeddah-albalad-poster",
-  "order": 18,
+  "order": 20,
   "featured": false,
   "added": "2026-10-23",
   "title": {
@@ -3831,11 +3987,12 @@
     "en": "The full poster at print quality."
    },
    "email": "farisx2002x@gmail.com"
-  }
+  },
+  "posterOnly": true
  },
  {
   "id": "geom300-uav-office-profile",
-  "order": 19,
+  "order": 21,
   "featured": false,
   "added": "2026-10-23",
   "title": {
@@ -3940,11 +4097,12 @@
     "en": "The profile board and intro page."
    },
    "email": "farisx2002x@gmail.com"
-  }
+  },
+  "posterOnly": true
  },
  {
   "id": "residential-water-saving",
-  "order": 20,
+  "order": 22,
   "featured": false,
   "added": "2026-10-23",
   "title": {
@@ -4053,7 +4211,7 @@
  },
  {
   "id": "kau-campus-survey",
-  "order": 21,
+  "order": 23,
   "featured": false,
   "added": "2026-10-23",
   "title": {
@@ -4196,7 +4354,7 @@
  },
  {
   "id": "cad-revit-portfolio",
-  "order": 22,
+  "order": 24,
   "featured": false,
   "added": "2026-10-23",
   "title": {
@@ -4310,7 +4468,7 @@
  },
  {
   "id": "brt-jeddah",
-  "order": 23,
+  "order": 25,
   "featured": true,
   "added": "2026-10-23",
   "title": {
@@ -4360,7 +4518,7 @@
  },
  {
   "id": "smart-school-mobility",
-  "order": 24,
+  "order": 26,
   "featured": true,
   "added": "2026-10-23",
   "title": {
@@ -4410,7 +4568,7 @@
  },
  {
   "id": "madinah-gis",
-  "order": 25,
+  "order": 27,
   "featured": false,
   "added": "2026-10-23",
   "title": {
@@ -4456,105 +4614,8 @@
   "noSummary": true
  },
  {
-  "id": "multipolar-development",
-  "order": 26,
-  "featured": false,
-  "added": "2026-10-23",
-  "title": {
-   "ar": "التنمية متعددة الأقطاب: ساحل تبوك",
-   "en": "Multi-polar regional development, Tabuk coast"
-  },
-  "summary": {
-   "ar": "تحليل ملاءمة لتوزيع أقطاب النمو بين الوجه وضباء والبدع وأشواق.",
-   "en": "A suitability analysis for distributing growth poles among Al Wajh, Duba, Al Bad' and Ashwaq."
-  },
-  "categories": [
-   "regional",
-   "gis",
-   "planning"
-  ],
-  "type": "course",
-  "course": "",
-  "year": 2026,
-  "status": "in-progress",
-  "role": {
-   "ar": "",
-   "en": ""
-  },
-  "tools": [
-   "ArcGIS Pro"
-  ],
-  "skills": [
-   "suitability-analysis",
-   "regional-planning"
-  ],
-  "metrics": [],
-  "cover": "",
-  "gallery": [],
-  "slides": [],
-  "files": [],
-  "links": [],
-  "location": {
-   "name": {
-    "ar": "ساحل تبوك",
-    "en": "Tabuk coast"
-   },
-   "lat": 27.5,
-   "lon": 35.9
-  },
-  "noSummary": true
- },
- {
-  "id": "tabuk-alula-studio",
-  "order": 27,
-  "featured": false,
-  "added": "2026-10-23",
-  "title": {
-   "ar": "دراسات تبوك والعلا",
-   "en": "Tabuk & AlUla planning studies"
-  },
-  "summary": {
-   "ar": "استديو تخطيطي يدرس محافظتي تبوك والعلا.",
-   "en": "A planning studio on Tabuk and AlUla governorates."
-  },
-  "categories": [
-   "planning",
-   "regional"
-  ],
-  "type": "course",
-  "course": "URP355",
-  "year": 2026,
-  "status": "in-progress",
-  "role": {
-   "ar": "",
-   "en": ""
-  },
-  "tools": [
-   "ArcGIS Pro"
-  ],
-  "skills": [
-   "regional-planning",
-   "arcgis-pro"
-  ],
-  "metrics": [],
-  "cover": "",
-  "gallery": [],
-  "slides": [],
-  "files": [],
-  "links": [],
-  "location": {
-   "name": {
-    "ar": "تبوك والعلا",
-    "en": "Tabuk & AlUla"
-   },
-   "lat": 27.3,
-   "lon": 37.3
-  },
-  "noSummary": true
- },
- {
   "id": "jeddah-removals",
-  "order": 28,
+  "order": 30,
   "featured": false,
   "added": "2026-10-23",
   "title": {
@@ -4602,7 +4663,7 @@
  },
  {
   "id": "taxi-rank-priority",
-  "order": 29,
+  "order": 31,
   "featured": false,
   "added": "2026-10-23",
   "title": {
@@ -4650,7 +4711,7 @@
  },
  {
   "id": "transport-toolbox",
-  "order": 30,
+  "order": 32,
   "featured": false,
   "added": "2026-10-23",
   "title": {
@@ -4691,7 +4752,7 @@
  },
  {
   "id": "urp233-building-survey",
-  "order": 31,
+  "order": 33,
   "featured": false,
   "added": "2026-10-23",
   "title": {

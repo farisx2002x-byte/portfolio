@@ -15,6 +15,21 @@
   }
  },
  {
+  "id": "spa-film-2026",
+  "title": {
+   "ar": "الجمعية السعودية للمخططين العمرانيين: الفيلم التعريفي",
+   "en": "Saudi Planners Association: intro film"
+  },
+  "year": "2026",
+  "kind": "promo",
+  "src": "media/videos/spa-film-2026.mp4",
+  "poster": "media/videos/spa-film-2026-poster.jpg",
+  "note": {
+   "ar": "فيلم تعريفي بالجمعية ودورها في خدمة العمران. إعداد مشترك.",
+   "en": "An intro film about the association and its role in planning. Joint production."
+  }
+ },
+ {
   "id": "urban-october-2025-teaser",
   "title": {
    "ar": "أكتوبر الحضري 2025 — الإعلان التشويقي",

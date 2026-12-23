@@ -10,6 +10,7 @@ import { atlasHtml, initAtlas } from "./atlas.js";
 import { dossierHtml, initDossier } from "./dossier.js";
 import { shelfHtml, initShelf } from "./shelf.js";
 import { tapesHtml, initTapes } from "./tapes.js";
+import { galleryHtml, initGallery } from "./gallery.js";
 import { initTour } from "./tour.js";
 import { numbersHtml, heroNumsHtml, initCounters, radarHtml, journeyHtml, initJourney, initDotsNav, collapseLists, nowHtml, mixHtml, initMix, initTilt } from "./infographic.js";
 import { initPolish } from "./polish.js";
@@ -66,10 +67,11 @@ const okCat = (r) => catFilter === "all" || (r.p.categories || []).includes(catF
 function renderRanked() {
   const host = $("#ranked"); if (!host) return;
   const cats = [...new Set(c.projects.flatMap((p) => p.categories || []))];
-  const all = rankedCache.filter(okCat); const LIMIT = 7; const list = showAll ? all : all.slice(0, LIMIT);
+  const ranked = rankedCache.filter(okCat), all = ranked.filter((r) => has(r.p.cover)), wip = ranked.filter((r) => !has(r.p.cover)); const LIMIT = 7; const list = showAll ? all : all.slice(0, LIMIT);
   const build = () => host.innerHTML = `<div class="rank-head"><h3 id="projects">${esc(t("ranked_h"))}</h3><div class="filters" role="group"><button class="chip" aria-pressed="${catFilter === "all"}" data-cat="all">${esc(t("all"))}</button>${cats.map((k) => `<button class="chip" aria-pressed="${catFilter === k}" data-cat="${esc(k)}">${k === PRIMARY ? STAR : ""}${esc(t("cat." + k) === "cat." + k ? k : t("cat." + k))}</button>`).join("")}</div></div>
     ${list.length ? list.map((r, i) => pcard(r, i)).join("") : `<div class="empty">${esc(t("no_projects"))}</div>`}
-    ${all.length > LIMIT ? `<div class="ranked-more"><button class="btn btn-ghost btn-sm" type="button" id="more">${esc(showAll ? t("show_less") : t("show_more"))} (${all.length})</button></div>` : ""}`;
+    ${all.length > LIMIT ? `<div class="ranked-more"><button class="btn btn-ghost btn-sm" type="button" id="more">${esc(showAll ? t("show_less") : t("show_more"))} (${all.length})</button></div>` : ""}
+    ${wip.length ? `<div class="wip-list"><h4>${esc(t("wip_h"))}</h4><ul>${wip.map((r) => `<li><a href="${projectHref(r.p)}"><b>${esc(L(r.p.title))}</b><span>${esc(t("cat." + (r.p.categories || [])[0]))}${r.p.year ? ` · ${r.p.year}` : ""}</span></a></li>`).join("")}</ul></div>` : ""}`;
   flip(host, ".pcard", build);
   $$(".pcard .score", host).forEach((e) => countUp(e, +e.dataset.to));
   initCursorFx(host);
@@ -157,20 +159,11 @@ function library() {
   return `<section class="wrap" id="library-sec">${kicker(t("lib_kicker"))}<h2 class="h2 rv">${t("lib_h")}</h2>${shelfHtml(c.projects)}</section>`;
 }
 /* ═════ البوسترات واللوحات ═════ */
-function posters() {
-  if (!c.posters.length) return "";
-  const G = state.graph;
-  return `<section class="wrap" id="posters">${kicker(t("posters_kicker"))}<h2 class="h2 rv">${t("posters_h")}</h2><p class="lead">${esc(t("posters_lead"))}</p>
-    <div class="poster-grid">${c.posters.map((x, i) => { const p = G.projects[x.project]; return `<article class="card poster rv" style="--i:${i}">
-      ${has(x.image) ? `<a class="img" href="${p ? projectHref(p) : "#"}"><img src="${esc(x.image)}" alt="${esc(L(x.title))}" loading="lazy" decoding="async"></a>` : `<div class="img none">${svgPh(x.id, x.kind === "hand" ? "sketch" : "poster")}</div>`}
-      <div class="b"><div class="meta"><span class="tag">${esc(t("poster_kinds." + (x.kind || "poster")))}</span>${x.size ? `<span class="tag">${esc(x.size)}</span>` : ""}${x.course ? `<span class="mono" style="font-size:11.5px;color:var(--dim)">${esc(x.course)}</span>` : ""}${x.publishable === false ? `<span class="tag tag-warn">${esc(t("poster_withheld"))}</span>` : ""}</div>
-      <h4>${esc(L(x.title))}</h4>${has(x.note) ? `<p class="note" style="font-size:12.5px">${esc(L(x.note))}</p>` : ""}
-      <div class="acts">${p ? `<a href="${projectHref(p)}">${esc(t("view_project"))} ↗</a>` : ""}${has(x.pdf) ? gateBtn("PDF", L(x.title), "chip-link") : ""}</div></div></article>`; }).join("")}</div></section>`;
-}
+const posters = () => galleryHtml(c.posters);
 /* ═════ الأطلس: خريطة المشاريع ═════ */
 function atlas() {
-  if (!c.projects.some((p) => p.location && typeof p.location.lat === "number")) return "";
-  return `<section class="wrap" id="atlas">${kicker(t("atlas_kicker"))}<h2 class="h2 rv">${t("atlas_h")}</h2>${atlasHtml(c.projects)}</section>`;
+  if (!c.works.some((p) => p.location && typeof p.location.lat === "number")) return "";
+  return `<section id="atlas">${atlasHtml(c.works, t("atlas_h"))}</section>`;
 }
 /* ═════ الخبرات والتعليم ═════ */
 function experience() {
@@ -303,8 +296,8 @@ function render() {
   // ترقيم الأقسام الظاهرة فقط بالتسلسل (الأقسام الفارغة تختفي فلا تترك فجوات)
   let n = 0; $$("#app > section > .kicker").forEach((k) => { if (/^\d\d\s*·/.test(k.textContent)) k.textContent = k.textContent.replace(/^\d\d/, String(++n).padStart(2, "0")); });
   // ربط التفاعلات
-  bindModel(); if ($("#model")) recompute(); initAtlas(c.projects); initDossier(c.certificates, (id) => certModal(id)); initShelf(c.projects); initTour(); document.addEventListener("atlas:pick", (e) => $$(".pcard").forEach((x) => x.classList.toggle("rank-1", x.dataset.p === e.detail)), { once: false }); renderCerts(); renderServicesList(); bindContact(); initGis(); initReveal(); bindRequests(); initProgress();
-  initCityHero(); initCursorFx(app); initCounters(app); initJourney(c); initDotsNav(); initMix(app); initTapes(c.videos); initPolish(c); initLive(c); initTilt(".pcard, .drive-tile, .card.now, .num, .svc", app); collapseLists(".sgroup ul", 5);
+  bindModel(); if ($("#model")) recompute(); initAtlas(c.works); initDossier(c.certificates, (id) => certModal(id)); initShelf(c.projects); initTour(); document.addEventListener("atlas:pick", (e) => $$(".pcard").forEach((x) => x.classList.toggle("rank-1", x.dataset.p === e.detail)), { once: false }); renderCerts(); renderServicesList(); bindContact(); initGis(); initReveal(); bindRequests(); initProgress();
+  initCityHero(); initCursorFx(app); initCounters(app); initJourney(c); initDotsNav(); initMix(app); initTapes(c.videos); initGallery(c.posters); initPolish(c); initLive(c); initTilt(".pcard, .drive-tile, .card.now, .num, .svc", app); collapseLists(".sgroup ul", 5);
   if ("IntersectionObserver" in window) { const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); so.unobserve(e.target); } }), { threshold: .4 }); $$(".strip, .kicker").forEach((e) => so.observe(e)); } else $$(".strip, .kicker").forEach((e) => e.classList.add("in"));
   app.addEventListener("click", (e) => { const om = e.target.closest("[data-onmap]"); if (om) { e.preventDefault(); e.stopPropagation(); document.dispatchEvent(new CustomEvent("atlas:open", { detail: om.dataset.onmap })); return; } const ev = e.target.closest("[data-ev]"); if (ev) { e.preventDefault(); evidenceModal(ev.dataset.ev); } const md = e.target.closest("[data-md]"); if (md) mdModal(md.dataset.md); });
   // حدث عند فتح الشهادة من الرابط #cert-id

@@ -5,8 +5,8 @@ import { gateBtn, bindRequests } from "./app-shared.js";
 let c;
 /* النسختان الرسميتان PDF (عربي/إنجليزي): معاينة + عرض + تنزيل. الرابط /cv يفتح هذه الصفحة مباشرة. */
 const PDFS = [
-  { k: "ar", file: "files/cv/Faris-AlAsmari-CV-AR.pdf", img: "media/cv/cv-ar.webp", h: { ar: "العربية", en: "Arabic" }, sub: { ar: "Arabic", en: "العربية" } },
-  { k: "en", file: "files/cv/Faris-AlAsmari-CV-EN.pdf", img: "media/cv/cv-en.webp", h: { ar: "الإنجليزية", en: "English" }, sub: { ar: "English", en: "الإنجليزية" } },
+  { k: "ar", file: "files/cv/Faris-AlAsmari-CV-AR.pdf", upd: { ar: "تحديث: 20 ديسمبر 2026", en: "Updated: 20 December 2026" }, img: "media/cv/cv-ar.webp", h: { ar: "العربية", en: "Arabic" }, sub: { ar: "Arabic", en: "العربية" } },
+  { k: "en", file: "files/cv/Faris-AlAsmari-CV-EN.pdf", upd: { ar: "تحديث: نوفمبر 2026", en: "Updated: November 2026" }, img: "media/cv/cv-en.webp", h: { ar: "الإنجليزية", en: "English" }, sub: { ar: "English", en: "الإنجليزية" } },
 ];
 const PDF_UI = {
   ar: { kicker: "النسختان الرسميتان", h: "السيرة بصيغة PDF", lead: "نسختان جاهزتان للطباعة على صفحة A4 واحدة لكلٍّ منهما: اعرضها مباشرة أو نزّلها.", view: "عرض", dl: "تنزيل PDF", upd: "تحديث: نوفمبر 2026" },
@@ -21,7 +21,7 @@ function pdfBlock() {
       <div class="k"><h3>${esc(x.h[state.lang] || x.h.ar)} <span>${esc(x.sub[state.lang] || x.sub.ar)}</span></h3><span class="pill mono">PDF · A4</span></div>
       <a class="prev" href="${x.file}" target="_blank" rel="noopener"><img src="${x.img}" alt="${esc(x.h[state.lang] || x.h.ar)}" loading="lazy" width="595" height="842"></a>
       <div class="acts"><a class="btn btn-primary" href="${x.file}" target="_blank" rel="noopener">${eye}${esc(u.view)}</a><a class="btn btn-ghost" href="${x.file}" download="${x.file.split("/").pop()}">${dl}${esc(u.dl)}</a></div>
-      <div class="meta"><span>${esc(u.upd)}</span><span class="mono">${x.k.toUpperCase()} · 1 page</span></div></article>`).join("")}</div></section>`;
+      <div class="meta"><span>${esc(x.upd[state.lang] || x.upd.ar)}</span><span class="mono">${x.k.toUpperCase()} · 1 page</span></div></article>`).join("")}</div></section>`;
 }
 
 function render() {
@@ -34,8 +34,8 @@ function render() {
     ${c.education.length ? `<h2>${esc(t("education"))}</h2>${c.education.map((e) => `<div class="item"><b>${esc(L(e.degree))}</b><span class="d">${esc(e.start || "")}${e.end ? "–" + esc(e.end) : ""}</span>${has(e.institution) ? `<span class="o">${esc(L(e.institution))}</span>` : ""}${has(e.notes) ? `<p>${esc(L(e.notes))}</p>` : ""}</div>`).join("")}` : ""}
     ${c.experience.length ? `<h2>${esc(t("experience"))}</h2>${c.experience.map((e) => `<div class="item"><b>${esc(L(e.role))}</b><span class="d">${esc(fmtDate(e.start))}–${esc(fmtDate(e.end || "present"))}</span>${has(e.org) ? `<span class="o">${esc(L(e.org))}${has(e.location) ? ` · ${esc(L(e.location))}` : ""}</span>` : ""}${has(e.summary) ? `<p>${esc(L(e.summary))}</p>` : ""}${(e.bullets || []).filter(has).length ? `<ul>${e.bullets.filter(has).map((b) => `<li>${esc(L(b))}</li>`).join("")}</ul>` : ""}</div>`).join("")}` : ""}
     ${feat.length ? `<h2>${esc(t("cv_projects"))}</h2>${feat.map((x) => `<div class="item"><b>${esc(L(x.title))}</b><span class="d">${x.year || ""}${x.type ? ` · ${esc(t("type." + x.type))}` : ""}</span>${has(x.summary) ? `<p>${esc(L(x.summary))}</p>` : ""}${(x.tools || []).length ? `<p class="mono" style="font-size:11.5px">${esc(x.tools.join(" · "))}</p>` : ""}</div>`).join("")}` : ""}
-    ${c.skills.groups.length ? `<h2>${esc(t("cv_skills"))}</h2>${c.skills.groups.map((g) => `<div class="item" style="grid-template-columns:1fr"><b>${esc(L(g.title))}</b><div class="sk-line">${(g.items || []).map((s) => `<span>${esc(L(s.name))} <b>${s.level || 3}/5</b></span>`).join("")}</div></div>`).join("")}` : ""}
-    ${c.skills.tools.length ? `<h2>${esc(t("cv_tools"))}</h2><div class="sk-line">${c.skills.tools.map((x) => `<span>${esc(x.name)} <b>${x.level || 3}/5</b></span>`).join("")}</div>` : ""}
+    ${c.skills.groups.length ? `<h2>${esc(t("cv_skills"))}</h2>${c.skills.groups.map((g) => `<div class="item" style="grid-template-columns:1fr"><b>${esc(L(g.title))}</b><div class="sk-line">${(g.items || []).map((s) => `<span>${esc(L(s.name))}${s.level ? ` <b>${s.level}/5</b>` : ""}</span>`).join("")}</div></div>`).join("")}` : ""}
+    ${c.skills.tools.length ? `<h2>${esc(t("cv_tools"))}</h2><div class="sk-line">${c.skills.tools.map((x) => `<span>${esc(x.name)}${x.level ? ` <b>${x.level}/5</b>` : ""}</span>`).join("")}</div>` : ""}
     ${c.certificates.length ? `<h2>${esc(t("cv_certs"))}</h2>${c.certificates.map((x) => `<div class="item"><b>${esc(L(x.title))}</b><span class="d">${esc(fmtDate(x.date))}</span>${has(x.issuer) ? `<span class="o">${esc(L(x.issuer))}${has(x.credentialId) ? ` · ${esc(x.credentialId)}` : ""}</span>` : ""}</div>`).join("")}` : ""}
     ${(p.languages || []).filter((l) => has(l.name)).length ? `<h2>${esc(t("languages"))}</h2><div class="sk-line">${p.languages.filter((l) => has(l.name)).map((l) => `<span>${esc(L(l.name))}${has(l.level) ? ` <b>${esc(L(l.level))}</b>` : ""}</span>`).join("")}</div>` : ""}
     </div>

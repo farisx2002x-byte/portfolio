@@ -45,9 +45,9 @@ function projCard(p) {
   return `<article class="pcardp${p.featured ? " feat" : ""}"><div class="cov">${p.cover ? `<img src="${esc(p.cover)}" alt="" loading="eager">` : `<i class="ph"><span>${esc((p.categories || []).map((k) => t("cat." + k) || k).slice(0, 2).join(" · ") || "")}</span><b>${esc(String(p.year || ""))}</b></i>`}</div><div class="b"><div class="m">${esc(meta)}</div><b>${esc(L(p.title))}</b>${has(p.summary) ? `<p>${esc(L(p.summary))}</p>` : ""}${has(p.role) ? `<span class="r">${esc(L(p.role))}</span>` : ""}</div></article>`;
 }
 function projectsPages(startNo) {
-  const list = c.projects.slice().sort((a, b) => (a.featured === b.featured ? 0 : a.featured ? -1 : 1) || (b.year || 0) - (a.year || 0));
+  const wip = c.projects.filter((p) => !has(p.cover)), list = c.projects.filter((p) => has(p.cover)).sort((a, b) => (a.featured === b.featured ? 0 : a.featured ? -1 : 1) || (b.year || 0) - (a.year || 0));
   const groups = chunk(list, 12); // 4×3 لكل صفحة
-  return groups.map((g, i) => h2(startNo, `${u.projects}${groups.length > 1 ? ` — ${i + 1}/${groups.length}` : ""}`, `${list.length} ${u.projects_n}`) + `<div class="ppgrid">${g.map(projCard).join("")}</div>`);
+  return groups.map((g, i) => h2(startNo, `${u.projects}${groups.length > 1 ? ` — ${i + 1}/${groups.length}` : ""}`, `${list.length} ${u.projects_n}`) + `<div class="ppgrid">${g.map(projCard).join("")}</div>${i === groups.length - 1 && wip.length ? `<p class="pbio" style="margin-top:5mm"><b>${esc(t("wip_h"))}:</b> ${wip.map((p) => esc(L(p.title))).join(state.lang === "ar" ? "، " : ", ")}</p>` : ""}`);
 }
 function postersHtml(n) {
   const ps = c.posters.filter((x) => x.publishable !== false && x.image);
@@ -62,8 +62,8 @@ function videosHtml(n) {
 function skillsHtml(n) {
   const g = c.skills.groups || [], tools = c.skills.tools || [];
   if (!g.length && !tools.length) return "";
-  return h2(n, u.skills) + `<div class="pskills">${g.map((x) => `<div class="g"><b>${esc(L(x.title))}</b>${(x.items || []).map((s) => `<div class="row"><span>${esc(L(s.name))}</span>${dots(s.level || 3)}</div>`).join("")}</div>`).join("")}</div>` +
-    (tools.length ? `<div style="margin-top:3mm"><b style="font-size:9.5pt">${esc(u.tools)}</b><div class="ptools" style="margin-top:1.5mm">${tools.map((x) => `<span>${esc(x.name)}<b>${x.level || 3}/5</b></span>`).join("")}</div></div>` : "");
+  return h2(n, u.skills) + `<div class="pskills">${g.map((x) => `<div class="g"><b>${esc(L(x.title))}</b>${(x.items || []).map((s) => `<div class="row"><span>${esc(L(s.name))}</span>${s.level ? dots(s.level) : ""}</div>`).join("")}</div>`).join("")}</div>` +
+    (tools.length ? `<div style="margin-top:3mm"><b style="font-size:9.5pt">${esc(u.tools)}</b><div class="ptools" style="margin-top:1.5mm">${tools.map((x) => `<span>${esc(x.name)}${x.level ? `<b>${x.level}/5</b>` : ""}</span>`).join("")}</div></div>` : "");
 }
 function certsHtml(n) {
   if (!c.certificates.length) return "";

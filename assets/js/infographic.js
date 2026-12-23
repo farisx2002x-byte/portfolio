@@ -17,7 +17,7 @@ const icon = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" 
 /* ═══ الأرقام المحسوبة ═══ */
 export function computeNumbers(c) {
   const projects = c.projects || [];
-  const located = projects.filter((p) => p.location && typeof p.location.lat === "number");
+  const located = (c.works || projects).filter((p) => p.location && typeof p.location.lat === "number");
   const cities = new Set(located.map(cityOf).filter(Boolean));
   const years = projects.map((p) => +p.year).filter((y) => y > 2000);
   const minY = years.length ? Math.min(...years) : new Date().getFullYear();
