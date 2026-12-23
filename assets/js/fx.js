@@ -1,6 +1,6 @@
 /* ─────────────────────────────────────────────
-   الحركة والحياة: أرضية كنتور، لوحة المخطط الحية، رفّ الطبقات ثلاثي الأبعاد،
-   شريط متحرك، FLIP للترتيب، عدّادات، بوصلة، إمالة البطاقات وبقعة الضوء.
+   الحركة والحياة: أرضية كنتور، لوحة المخطط الحية، رف الطبقات ثلاثي الأبعاد،
+   شريط متحرك، FLIP للترتيب، عدادات، بوصلة، إمالة البطاقات وبقعة الضوء.
    كل الحركات transform/opacity وتحترم prefers-reduced-motion.
    ───────────────────────────────────────────── */
 import { reduce, $, $$, el, esc, L, state } from "./core.js";
@@ -85,7 +85,7 @@ export function bindHeroScene() {
 /* ── شريط متحرك ── */
 export function ticker(items) { if (!items.length) return ""; const half = items.map((t) => `<span>${esc(t)}</span>`).join(""); return `<div class="ticker" aria-hidden="true"><div class="ticker-track">${half}${half}</div></div>`; }
 
-/* ── رفّ الطبقات ثلاثي الأبعاد لنموذج الملاءمة ── */
+/* ── رف الطبقات ثلاثي الأبعاد لنموذج الملاءمة ── */
 
 /* زخرفة خفيفة لكل معيار تظهر فوق خلاياه عند التحديد */
 const TX = {
@@ -99,7 +99,7 @@ const TXC = { planning: "#28A085", gis: "#2D6F8E", geomatics: "#5FD1B4", design:
 export function stackHtml(groups) {
   const planes = groups.map((g, i) => `<div class="plane" data-g="${esc(g.id)}" style="--i:${groups.length - i};--pcol:${TXC[g.id] || "var(--accent)"}"><div class="pgrid" data-grid="${esc(g.id)}"></div><span class="tx" style="color:${TXC[g.id] || "var(--accent)"}" aria-hidden="true">${TX[g.id] || TX.planning}</span><span class="tg mono">L${groups.length - i}</span><span class="tn">${esc(L(g.title))}</span></div>`).join("");
   const ar = state.lang === "ar";
-  const side = `<aside class="stage-side" id="stage-side"><div class="ls-head">${ar ? "الطبقات" : "Layers"}<small>${ar ? "اضغط طبقة لعزلها" : "Click a layer to isolate it"}</small></div><div class="layer-list">${groups.map((g, i) => `<button type="button" class="ll" data-ll="${esc(g.id)}" style="--pcol:${TXC[g.id] || "var(--accent)"}"><i></i><span class="mono">L${groups.length - i}</span><b>${g.id === "planning" ? "★ " : ""}${esc(L(g.title))}</b><em class="mono" data-llw="${esc(g.id)}"></em></button>`).join("")}<button type="button" class="ll out" data-ll="__out" style="--pcol:var(--fg)"><i></i><span class="mono">L0</span><b>${ar ? "الناتج النهائي" : "Final output"}</b><em class="mono">Σ</em></button></div><div class="ls-info" id="ls-info">${ar ? "كل طبقة = معيار من معاييرك، وكل مربع فيها = مشروع. كلما كان المربع أفتح كان المشروع أقرب إلى ذلك المعيار. الطبقة السفلية تجمع الطبقات مرجّحةً بأوزانك فتعطي كل مشروع درجته من 100." : "Each layer is one of your criteria and each square is a project; the lighter the square, the better the project fits that criterion. The bottom layer sums the layers by your weights into a score out of 100."}</div></aside>`;
+  const side = `<aside class="stage-side" id="stage-side"><div class="ls-head">${ar ? "الطبقات" : "Layers"}<small>${ar ? "اضغط طبقة لعزلها" : "Click a layer to isolate it"}</small></div><div class="layer-list">${groups.map((g, i) => `<button type="button" class="ll" data-ll="${esc(g.id)}" style="--pcol:${TXC[g.id] || "var(--accent)"}"><i></i><span class="mono">L${groups.length - i}</span><b>${g.id === "planning" ? "★ " : ""}${esc(L(g.title))}</b><em class="mono" data-llw="${esc(g.id)}"></em></button>`).join("")}<button type="button" class="ll out" data-ll="__out" style="--pcol:var(--fg)"><i></i><span class="mono">L0</span><b>${ar ? "الناتج النهائي" : "Final output"}</b><em class="mono">Σ</em></button></div><div class="ls-info" id="ls-info">${ar ? "كل طبقة تمثل معيارا، وكل مربع يمثل مشروعا. كلما كان لون المربع أفتح كان المشروع أقرب للمعيار. الطبقة السفلية تجمع النتائج حسب الأوزان وتعطي كل مشروع درجة من 100." : "Each layer is one of your criteria and each square is a project; the lighter the square, the better the project fits that criterion. The bottom layer sums the layers by your weights into a score out of 100."}</div></aside>`;
   return `<div class="stage-wrap"><div class="stage" id="stage"><div class="stack" id="stack">${planes}<div class="plane out" data-g="__out" style="--i:0"><div class="pgrid" data-grid="__out"></div><span class="tg mono">L0 · Σ</span><span class="tn" id="out-tn"></span></div></div><button type="button" class="stage-clear" id="stage-clear" hidden>✕ ${ar ? "إظهار كل الطبقات" : "Show all layers"}</button></div>${side}</div>`;
 }
 let CUR = null;
@@ -120,10 +120,10 @@ export function fillStack(ranked, groups, weights, onHover) {
 export function bindStack(groups) {
   const stage = $("#stage"), stack = $("#stack"); if (!stage) return;
   const planes = $$(".plane", stack), ar = state.lang === "ar"; let sticky = null;
-  const info = (id) => { const box = $("#ls-info"); if (!box || !CUR) return; if (!id) { box.innerHTML = ar ? "كل طبقة = معيار من معاييرك، وكل مربع فيها = مشروع. كلما كان المربع أفتح كان المشروع أقرب إلى ذلك المعيار. الطبقة السفلية تجمع الطبقات مرجّحةً بأوزانك فتعطي كل مشروع درجته من 100." : "Each layer is one of your criteria and each square is a project; the lighter the square, the better the project fits that criterion. The bottom layer sums the layers by your weights into a score out of 100."; return; }
-    if (id === "__out") { const top = CUR.ranked.slice(0, 3); box.innerHTML = `<b>${ar ? "الناتج: الدرجة من 100" : "Output: score out of 100"}</b><p>${ar ? "مجموع كل طبقة × وزنها، مقسوماً على مجموع الأوزان." : "Sum of each layer × its weight, divided by the total weight."}</p><ol>${top.map((r) => `<li><span>${esc(L(r.p.title))}</span><em class="mono">${r.score}</em></li>`).join("")}</ol>`; return; }
+  const info = (id) => { const box = $("#ls-info"); if (!box || !CUR) return; if (!id) { box.innerHTML = ar ? "كل طبقة تمثل معيارا، وكل مربع يمثل مشروعا. كلما كان لون المربع أفتح كان المشروع أقرب للمعيار. الطبقة السفلية تجمع النتائج حسب الأوزان وتعطي كل مشروع درجة من 100." : "Each layer is one of your criteria and each square is a project; the lighter the square, the better the project fits that criterion. The bottom layer sums the layers by your weights into a score out of 100."; return; }
+    if (id === "__out") { const top = CUR.ranked.slice(0, 3); box.innerHTML = `<b>${ar ? "الناتج: الدرجة من 100" : "Output: score out of 100"}</b><p>${ar ? "مجموع كل طبقة × وزنها، مقسوما على مجموع الأوزان." : "Sum of each layer × its weight, divided by the total weight."}</p><ol>${top.map((r) => `<li><span>${esc(L(r.p.title))}</span><em class="mono">${r.score}</em></li>`).join("")}</ol>`; return; }
     const g = CUR.groups.find((x) => x.id === id); if (!g) return; const w = CUR.weights[id] ?? 0; const top = [...CUR.ranked].map((r) => ({ r, m: (r.parts.find((x) => x.group.id === id) || { m: 0 }).m })).sort((a, b) => b.m - a.m).slice(0, 3);
-    box.innerHTML = `<b>${esc(L(g.title))}</b><p>${ar ? `الوزن الحالي ${w} من 5${w ? "" : " — الطبقة معطّلة ولا تؤثر في الناتج"}. الأفتح = مطابقة أعلى لهذا المعيار.` : `Current weight ${w} of 5${w ? "" : " — this layer is off and does not affect the output"}. Lighter = better fit for this criterion.`}</p><ol>${top.map(({ r, m }) => `<li><span>${esc(L(r.p.title))}</span><em class="mono">${Math.round(m * 100)}%</em></li>`).join("")}</ol>`; };
+    box.innerHTML = `<b>${esc(L(g.title))}</b><p>${ar ? `الوزن الحالي ${w} من 5${w ? "" : " — الطبقة معطلة ولا تؤثر في الناتج"}. الأفتح = مطابقة أعلى لهذا المعيار.` : `Current weight ${w} of 5${w ? "" : " — this layer is off and does not affect the output"}. Lighter = better fit for this criterion.`}</p><ol>${top.map(({ r, m }) => `<li><span>${esc(L(r.p.title))}</span><em class="mono">${Math.round(m * 100)}%</em></li>`).join("")}</ol>`; };
   const on = (id) => { planes.forEach((p) => p.classList.toggle("on", p.dataset.g === id)); stack.classList.toggle("has-focus", !!id); $$(".ll").forEach((b) => b.classList.toggle("on", b.dataset.ll === id)); $("#stage-clear").hidden = !sticky; info(id); };
   const hover = (id) => { if (!sticky) on(id); };
   $$("[data-w]").forEach((inp) => { const row = inp.closest(".wrow"); row.addEventListener("pointerenter", () => hover(inp.dataset.w)); row.addEventListener("focusin", () => hover(inp.dataset.w)); row.addEventListener("pointerleave", () => hover(null)); });
@@ -147,7 +147,7 @@ export function flip(container, selector, mutate) {
   if (reduce) return;
   $$(selector, container).forEach((e) => { const b = before.get(e.dataset.p); if (!b) { e.animate([{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }], { duration: 500, easing: "cubic-bezier(.16,.84,.24,1)" }); return; } const a = e.getBoundingClientRect(); const dy = b.top - a.top; if (Math.abs(dy) > 1) e.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }], { duration: 650, easing: "cubic-bezier(.16,.84,.24,1)" }); });
 }
-/* ── عدّاد ── */
+/* ── عداد ── */
 export function countUp(elm, to, dur = 900, suffix = "") {
   const from = +elm.dataset.v || 0; elm.dataset.v = to; if (reduce || from === to) { elm.firstChild ? (elm.firstChild.nodeValue = to) : (elm.textContent = to); return; }
   const t0 = performance.now(); const f = (t) => { const k = Math.min(1, (t - t0) / dur), v = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3))); if (elm.firstChild && elm.firstChild.nodeType === 3) elm.firstChild.nodeValue = v; else elm.textContent = v + suffix; if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f);
@@ -181,7 +181,7 @@ export function initProgress() {
 /* تأخير متدرج لبطاقات كل قسم */
 export function staggerCards(root = document) { for (const sel of [".cert-grid", ".poster-grid", ".timeline", ".svc-grid", ".services"]) root.querySelectorAll(sel).forEach((g) => [...g.children].forEach((el, i) => el.style.setProperty("--i", i))); }
 
-/* ── مقدمة قصيرة عند أول فتح (مرة لكل جلسة): الشعار يُرسم والراستر يمتلئ ── */
+/* ── مقدمة قصيرة عند أول فتح (مرة لكل جلسة): الشعار يرسم والراستر يمتلئ ── */
 export function introSplash(name, sub) {
   if (reduce || location.search.includes("nointro")) return;
   const r = rng(7), COLS = 20, ROWS = 12; const cells = Array.from({ length: COLS * ROWS }, (_, i) => { const cx = i % COLS, cy = Math.floor(i / COLS); const d = Math.hypot(cx - COLS / 2 + .5, (cy - ROWS / 2 + .5) * 1.6) / 11; return `<i class="h${Math.floor(r() * 5)}" style="--d:${(d * .55 + r() * .12).toFixed(2)}s"></i>`; }).join("");
@@ -190,7 +190,7 @@ export function introSplash(name, sub) {
   const d = document.createElement("div"); d.className = "splash"; d.id = "splash"; d.setAttribute("aria-hidden", "true");
   d.innerHTML = `<div class="sp-grid">${cells}</div><div class="sp-scan"></div><div class="sp-c"><svg class="sp-logo" viewBox="0 0 96 96"><defs><linearGradient id="spg" gradientUnits="userSpaceOnUse" x1="28" y1="22" x2="72" y2="78"><stop offset="0" stop-color="#7FE6CC"/><stop offset=".55" stop-color="#3FBFA0"/><stop offset="1" stop-color="#C9B23A"/></linearGradient><linearGradient id="spbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17313A"/><stop offset="1" stop-color="#0A1217"/></linearGradient><clipPath id="sprc"><rect width="96" height="96" rx="24"/></clipPath></defs><rect class="sp-bg" width="96" height="96" rx="24" fill="url(#spbg)"/><g clip-path="url(#sprc)" class="sp-ct" fill="none" stroke="#5FD1B4" stroke-opacity=".22" stroke-width="1.2"><path d="M-10 70c18-14 30-8 44-18s22-26 48-24"/><path d="M-10 80c20-16 34-10 50-22s24-28 52-26"/><path d="M-10 90c22-18 38-12 56-26s26-30 56-28"/><path d="M-10 60c16-12 26-6 38-14s20-24 44-22"/><path d="M-10 50c14-10 22-4 32-10s18-22 40-20"/></g>${F.map((p, i) => `<path class="sp-f" d="${p}" stroke="url(#spg)" style="--i:${i}"/>`).join("")}<path class="sp-dash" d="M32 70V30h32M34 49h22"/><circle class="sp-pin2" cx="70" cy="72" r="10"/><circle class="sp-pin" cx="70" cy="72" r="6"/><circle class="sp-pin3" cx="68" cy="70" r="2"/></svg><div class="sp-name">${esc(name).split(" ").map((w, i) => `<span style="--i:${i}">${w}</span>`).join(" ")}</div><div class="sp-sub">${esc(sub)}</div><ul class="sp-log mono">${layers.map((l, i) => `<li style="--i:${i}"><i></i>${esc(l)}</li>`).join("")}</ul><div class="sp-bar"><b></b></div></div><div class="sp-coord mono"><span>LAT</span> <b data-to="21.5433">0.0000</b>° N &nbsp; <span>LON</span> <b data-to="39.1728">0.0000</b>° E</div><button class="sp-skip" type="button">skip</button>`;
   document.body.prepend(d); const end = () => { if (d._done) return; d._done = true; d.classList.add("out"); setTimeout(() => d.remove(), 900); };
-  // عدّاد الإحداثيات نحو جدة
+  // عداد الإحداثيات نحو جدة
   const t0 = performance.now(); const cs = d.querySelectorAll(".sp-coord b"); const tick = (ts) => { const u = Math.min(1, (ts - t0) / 1700); const e = 1 - Math.pow(1 - u, 3); cs.forEach((b) => { b.textContent = (+b.dataset.to * e).toFixed(4); }); if (u < 1 && !d._done) requestAnimationFrame(tick); }; requestAnimationFrame(tick);
   d.querySelector(".sp-skip").addEventListener("click", end); d.addEventListener("click", end); setTimeout(end, 2600);
 }

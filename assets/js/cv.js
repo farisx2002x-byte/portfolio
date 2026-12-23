@@ -1,4 +1,4 @@
-/* صفحة السيرة الذاتية: تُولَّد من ملفات المحتوى نفسها، وجاهزة للطباعة */
+/* صفحة السيرة الذاتية: تولد من ملفات المحتوى نفسها، وجاهزة للطباعة */
 import { boot, state, t, L, has, esc, $, fmtDate, setMeta, drawQR, injectJsonLd, personLd } from "./core.js";
 import { gateBtn, bindRequests } from "./app-shared.js";
 
@@ -9,7 +9,7 @@ const PDFS = [
   { k: "en", file: "files/cv/Faris-AlAsmari-CV-EN.pdf", upd: { ar: "تحديث: 24 ديسمبر 2026", en: "Updated: 24 December 2026" }, img: "media/cv/cv-en.webp?v=1224", h: { ar: "الإنجليزية", en: "English" }, sub: { ar: "English", en: "الإنجليزية" } },
 ];
 const PDF_UI = {
-  ar: { kicker: "النسختان الرسميتان", h: "السيرة بصيغة PDF", lead: "نسختان جاهزتان للطباعة على صفحة A4 واحدة لكلٍّ منهما: اعرضها مباشرة أو نزّلها.", view: "عرض", dl: "تنزيل PDF", upd: "تحديث: نوفمبر 2026" },
+  ar: { kicker: "النسختان الرسميتان", h: "السيرة بصيغة PDF", lead: "نسختان جاهزتان للطباعة، كل نسخة صفحة A4 واحدة. يمكنك عرضها أو تنزيلها.", view: "عرض", dl: "تنزيل PDF", upd: "تحديث: نوفمبر 2026" },
   en: { kicker: "Official versions", h: "CV as PDF", lead: "Two print-ready versions, one A4 page each: open them directly or download.", view: "View", dl: "Download PDF", upd: "Updated: November 2026" },
 };
 function pdfBlock() {

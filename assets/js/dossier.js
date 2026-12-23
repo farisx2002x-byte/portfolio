@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────
-   الملفات: استعراض الشهادات كملفات على مكتب؛ افتح ملفاً فتتطاير شهاداته مروحةً أمامك،
+   الملفات: استعراض الشهادات كملفات على مكتب؛ افتح ملفا فتتطاير شهاداته مروحة أمامك،
    مع شريط سنوات يبرز ما حصل في كل سنة. (transform/opacity فقط، ويحترم تقليل الحركة)
    ───────────────────────────────────────────── */
 import { state, t, L, has, esc, $, $$, reduce, fmtDate } from "./core.js";
@@ -7,10 +7,10 @@ import { state, t, L, has, esc, $, $$, reduce, fmtDate } from "./core.js";
 const GROUPS = [
   { id: "honors", cats: ["honors"], ar: "تكريم وشكر", en: "Honours & thanks", tone: "gold" },
   { id: "volunteer", cats: ["volunteer"], ar: "التطوع", en: "Volunteering", tone: "teal" },
-  { id: "courses", cats: ["professional", "planning", "language", "other"], ar: "دورات وتعلّم", en: "Courses & learning", tone: "blue" },
+  { id: "courses", cats: ["professional", "planning", "language", "other"], ar: "دورات وتعلم", en: "Courses & learning", tone: "blue" },
 ];
 const UI = {
-  ar: { lead: "اختر ملفاً فتتطاير شهاداته أمامك؛ مرّر على أي شهادة لترفعها، واضغطها لتقرأها كاملة.", hint: "افتح ملفاً", close: "أغلق الملف", cert: "شهادة", certs: "شهادات", all: "كل السنوات", list: "عرض القائمة", fan: "عرض الملفات", nofile: "بلا ملف منشور" },
+  ar: { lead: "اختر ملفا لعرض شهاداته، واضغط أي شهادة لقراءتها كاملة.", hint: "افتح ملفا", close: "أغلق الملف", cert: "شهادة", certs: "شهادات", all: "كل السنوات", list: "عرض القائمة", fan: "عرض الملفات", nofile: "الملف غير منشور" },
   en: { lead: "Open a folder and its certificates fan out; hover one to lift it, click to read it in full.", hint: "Open a folder", close: "Close folder", cert: "certificate", certs: "certificates", all: "All years", list: "List view", fan: "Folders view", nofile: "no file published" },
 };
 const s = (k) => (UI[state.lang] || UI.ar)[k];

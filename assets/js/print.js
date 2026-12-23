@@ -1,11 +1,11 @@
-/* صفحة الطباعة: البورتفوليو كاملاً في نسخة مختصرة على A4 — تُولَّد من ملفات المحتوى نفسها.
-   الوصول: /print، أو زر «اطبع البورتفوليو»، أو Ctrl/⌘+P من الصفحة الرئيسية. ?auto يفتح نافذة الطباعة تلقائياً. */
+/* صفحة الطباعة: البورتفوليو كاملا في نسخة مختصرة على A4 — تولد من ملفات المحتوى نفسها.
+   الوصول: /print، أو زر «اطبع البورتفوليو»، أو Ctrl/⌘+P من الصفحة الرئيسية. ?auto يفتح نافذة الطباعة تلقائيا. */
 import { loadContent, initLang, state, t, L, has, esc, $, $$, fmtDate, drawQR, setMeta } from "./core.js";
 
 const UI = {
-  ar: { title: "البورتفوليو المختصر", kicker: "نسخة للطباعة", print: "اطبع / احفظ PDF", back: "العودة إلى الموقع", lang: "English", hint: "تُطبع على ورق A4 · الألوان والصور مضمّنة", pages: "صفحة", toc: "محتويات هذه النسخة", ready: "نزّل النسخة الجاهزة PDF",
+  ar: { title: "البورتفوليو المختصر", kicker: "نسخة للطباعة", print: "اطبع / احفظ PDF", back: "العودة إلى الموقع", lang: "English", hint: "مقاس A4 جاهز للطباعة", pages: "صفحة", toc: "محتويات هذه النسخة", ready: "نزل النسخة الجاهزة PDF",
     now: "أعمل الآن مع", exp: "الخبرات", edu: "التعليم", projects: "المشاريع", allp: "كل المشاريع", posters: "البوسترات واللوحات", videos: "الأعمال المرئية", skills: "المهارات", tools: "الأدوات", certs: "الشهادات والتكريمات", langs: "اللغات", services: "الخدمات", contact: "تواصل",
-    projects_n: "مشروعاً", posters_n: "بوستراً ولوحة", videos_n: "عملاً مرئياً", certs_n: "شهادة وتكريماً", orgs_n: "جهات أعمل معها", team: "عمل جماعي", individual: "فردي", ongoing: "مستمر", present: "حتى الآن", site: "الموقع الكامل", printed: "طُبعت في", of: "من", web: "النسخة التفاعلية مع كل الشرائح والفيديوهات والخرائط على", full: "الكاملة", from: "من", level: "المستوى" },
+    projects_n: "مشروعا", posters_n: "بوسترا ولوحة", videos_n: "عملا مرئيا", certs_n: "شهادة وتكريما", orgs_n: "جهات أعمل معها", team: "عمل جماعي", individual: "فردي", ongoing: "مستمر", present: "حتى الآن", site: "الموقع الكامل", printed: "طبعت في", of: "من", web: "النسخة التفاعلية مع كل الشرائح والفيديوهات والخرائط على", full: "الكاملة", from: "من", level: "المستوى" },
   en: { title: "Condensed portfolio", kicker: "Print edition", print: "Print / Save PDF", back: "Back to the site", lang: "العربية", hint: "Prints on A4 · colours and images included", pages: "pages", toc: "In this edition", ready: "Download the ready PDF",
     now: "Currently working with", exp: "Experience", edu: "Education", projects: "Projects", allp: "All projects", posters: "Posters & boards", videos: "Video works", skills: "Skills", tools: "Tools", certs: "Certificates & honours", langs: "Languages", services: "Services", contact: "Contact",
     projects_n: "projects", posters_n: "posters & boards", videos_n: "video works", certs_n: "certificates & honours", orgs_n: "organisations", team: "team work", individual: "individual", ongoing: "ongoing", present: "present", site: "Full site", printed: "Printed", of: "of", web: "The interactive version with every slide, video and map lives at", full: "full", from: "from", level: "level" },

@@ -19,7 +19,7 @@
     {
      "id": "tod",
      "name": {
-      "ar": "التطوير الموجّه بالنقل TOD",
+      "ar": "التطوير الموجه بالنقل TOD",
       "en": "Transit-oriented development"
      },
      "level": null
@@ -27,7 +27,7 @@
     {
      "id": "15-min-city",
      "name": {
-      "ar": "مدينة الـ15 دقيقة",
+      "ar": "مدينة 15 دقيقة",
       "en": "15-minute city"
      },
      "level": null
@@ -35,7 +35,7 @@
     {
      "id": "site-selection",
      "name": {
-      "ar": "دراسات الجدوى المقارنة للمواقع",
+      "ar": "المفاضلة بين المواقع",
       "en": "Comparative site feasibility"
      },
      "level": null
@@ -167,7 +167,7 @@
     {
      "id": "photogrammetry",
      "name": {
-      "ar": "التصوير المساحي Agisoft Metashape",
+      "ar": "المسح التصويري Agisoft Metashape",
       "en": "Photogrammetry (Agisoft Metashape)"
      },
      "level": null
@@ -225,7 +225,7 @@
     {
      "id": "rendering",
      "name": {
-      "ar": "الإظهار Lumion وD5",
+      "ar": "الإظهار المعماري Lumion وD5",
       "en": "Rendering (Lumion, D5)"
      },
      "level": null

@@ -3,7 +3,7 @@ import { boot, state, t, L, has, esc, $, setMeta, injectJsonLd } from "./core.js
 import { projectHref } from "./app-shared.js";
 
 let c;
-/* تنظيف HTML القادم من المحتوى: يُسمح بوسوم نصية بسيطة فقط */
+/* تنظيف HTML القادم من المحتوى: يسمح بوسوم نصية بسيطة فقط */
 function clean(html) {
   const d = document.createElement("div"); d.innerHTML = html || "";
   const ok = new Set(["P", "H2", "H3", "H4", "UL", "OL", "LI", "STRONG", "EM", "B", "I", "A", "CODE", "PRE", "BLOCKQUOTE", "BR", "IMG", "FIGURE", "FIGCAPTION", "TABLE", "THEAD", "TBODY", "TR", "TH", "TD"]);

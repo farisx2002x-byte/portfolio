@@ -1,7 +1,7 @@
 /* ─────────────────────────────────────────────
-   الافتتاحية: مدينة ثلاثية الأبعاد مثبّتة تتحوّل مع التمرير عبر مراحل العمل الأربع.
-   المشهد نفسه في scripts/city/city.js (يُجمَّع إلى assets/vendor/city.js) ويُحمَّل بعد ظهور النص.
-   بلا WebGL أو مع تقليل الحركة: صورة ثابتة من المشهد نفسه، والمراحل نصاً تحتها.
+   الافتتاحية: مدينة ثلاثية الأبعاد مثبتة تتحول مع التمرير عبر مراحل العمل الأربع.
+   المشهد نفسه في scripts/city/city.js (يجمع إلى assets/vendor/city.js) ويحمل بعد ظهور النص.
+   بلا WebGL أو مع تقليل الحركة: صورة ثابتة من المشهد نفسه، والمراحل نصا تحتها.
    ───────────────────────────────────────────── */
 import { state, L, has, esc, $, $$, reduce } from "./core.js";
 
@@ -9,7 +9,7 @@ const AR = () => state.lang !== "en";
 // مراكز المراحل على شريط التمرير (0–1): [بداية الظهور، نهايته، نقطة القفز]
 const RANGE = [[-1, .07], [.13, .33, .23], [.38, .55, .48], [.6, .74, .7], [.8, 2, .97]];
 const STEPS = {
-  ar: [["أرفع الموقع", "درون وأجهزة GNSS تحوّل المكان إلى سحابة نقاط.", "رفع"], ["أحلل الأرض", "أوزن المعايير في GIS، فتظهر القطع الأنسب بالألوان.", "تحليل"], ["أرسم المحور", "خط نقل ومحطات، وحول كل محطة مسافة مشي قريبة.", "تخطيط"], ["تنبني المدينة", "تعلو المباني عند المحطات وتهدأ في الأحياء. هذا هو التطوير الموجّه بالنقل.", "بناء"]],
+  ar: [["أرفع الموقع", "درون وأجهزة GNSS تحول المكان إلى سحابة نقاط.", "رفع"], ["أحلل الأرض", "أحدد أوزان المعايير في GIS، وتظهر الأراضي الأنسب بالألوان.", "تحليل"], ["أرسم المحور", "خط نقل عام ومحطات، ونطاق مشي حول كل محطة.", "تخطيط"], ["تكتمل المدينة", "تزيد الكثافة حول المحطات وتقل داخل الأحياء، وهذا مبدأ التطوير الموجه بالنقل.", "بناء"]],
   en: [["Survey the site", "Drones and GNSS turn the place into a point cloud.", "Survey"], ["Analyse the land", "Weighted criteria in GIS bring out the most suitable plots.", "Analyse"], ["Draw the corridor", "A transit line and its stations, each with a short walk around it.", "Plan"], ["The city rises", "Buildings climb at the stations and settle in the neighbourhoods: transit-oriented development.", "Build"]],
 };
 
@@ -23,7 +23,7 @@ export function cityHeroHtml(c) {
         <div class="city-acts"><a class="btn btn-accent" href="#model">${AR() ? "شاهد أعمالي" : "See my work"}</a><a class="btn btn-ghost" href="cv.html">${AR() ? "السيرة الذاتية" : "CV"}</a></div></div>
       ${s.map((x, i) => `<div class="cs cs-${i + 1}"><h2>${esc(x[0])}</h2><p>${esc(x[1])}</p>${i === 3 ? `<a class="btn btn-accent" href="#model">${AR() ? "شاهد أعمالي" : "See my work"}</a><small>${AR() ? "المدينة هنا مجسم تخيلي للتوضيح." : "The city here is an imagined model."}</small>` : ""}</div>`).join("")}
     </div>
-    <nav class="wrap city-rail" aria-label="${AR() ? "مراحل العمل" : "Work stages"}"><span class="city-hint">${AR() ? "مرّر وشاهد كيف أشتغل" : "Scroll to see how I work"}</span><ol>${s.map((x, i) => `<li><button type="button" data-cs="${i + 1}"><i><b></b></i>${esc(x[2])}</button></li>`).join("")}</ol></nav>
+    <nav class="wrap city-rail" aria-label="${AR() ? "مراحل العمل" : "Work stages"}"><span class="city-hint">${AR() ? "مرر وشاهد كيف أشتغل" : "Scroll to see how I work"}</span><ol>${s.map((x, i) => `<li><button type="button" data-cs="${i + 1}"><i><b></b></i>${esc(x[2])}</button></li>`).join("")}</ol></nav>
   </div></section>`;
 }
 

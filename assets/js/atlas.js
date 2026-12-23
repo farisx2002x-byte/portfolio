@@ -9,7 +9,7 @@ import { THEMES, MOTIFS } from "./themes.js";
 import { KSA_OUTLINE, KSA_PROVINCES } from "./ksa-regions.js";
 import { NEIGHBOURS } from "./region-land.js";
 
-/* حدود المملكة (مبسّطة، lon/lat) — رسم أسلوبي لا مرجعي */
+/* حدود المملكة (مبسطة، lon/lat) — رسم أسلوبي لا مرجعي */
 const KSA = KSA_OUTLINE;
 /* مناطق المملكة الثلاث عشرة (حدود تقريبية) */
 const LABEL_AT = { eastern: [49.4, 24.0], riyadh: [45.6, 23.6], makkah: [41.3, 22.3], madinah: [39.4, 25.3], tabuk: [37.2, 28.1], hail: [41.6, 27.4], qassim: [43.6, 26.2], north: [42.6, 30.1], jawf: [39.6, 30.2], asir: [43.0, 19.7], jazan: [42.7, 17.2], najran: [46.4, 18.3], bahah: [41.4, 20.0] };
@@ -17,7 +17,7 @@ const PROVINCES = KSA_PROVINCES.map((p) => ({ ...p, poly: p.rings[0], label: LAB
 /* مدن للسياق: الاسم، الإحداثيات، المنطقة، وهل التسمية تحت النقطة */
 const CITIES = [["جدة", "Jeddah", 39.17, 21.54, "makkah"], ["الرياض", "Riyadh", 46.68, 24.71, "riyadh"], ["مكة المكرمة", "Makkah", 39.83, 21.42, "makkah", 1], ["المدينة المنورة", "Madinah", 39.61, 24.47, "madinah", 1], ["الدمام", "Dammam", 50.1, 26.43, "eastern", 1], ["تبوك", "Tabuk", 36.57, 28.38, "tabuk"], ["أبها", "Abha", 42.5, 18.22, "asir", 1], ["حائل", "Hail", 41.69, 27.52, "hail"], ["جازان", "Jazan", 42.55, 16.89, "jazan"], ["العلا", "AlUla", 37.9, 26.6, "madinah"], ["الخبر", "Khobar", 50.2, 26.3, "eastern"], ["بريدة", "Buraidah", 43.97, 26.33, "qassim"], ["نجران", "Najran", 44.13, 17.49, "najran"], ["سكاكا", "Sakaka", 40.2, 29.97, "jawf"], ["عرعر", "Arar", 41.02, 30.98, "north"], ["الباحة", "Al-Bahah", 41.47, 20.01, "bahah"], ["الطائف", "Taif", 40.42, 21.27, "makkah", 1], ["ينبع", "Yanbu", 38.06, 24.09, "madinah"], ["الأحساء", "Al-Ahsa", 49.6, 25.38, "eastern", 1], ["الوجه", "Al Wajh", 36.46, 26.24, "tabuk"], ["ضباء", "Duba", 35.69, 27.35, "tabuk"]];
 
-/* إسقاط ميركاتور (مطابق لخرائط الويب) حتى تنطبق خريطة أساس حقيقية تحت الرسم تماماً. المقياس: ~46 وحدة لكل درجة عند خط عرض 24 */
+/* إسقاط ميركاتور (مطابق لخرائط الويب) حتى تنطبق خريطة أساس حقيقية تحت الرسم تماما. المقياس: ~46 وحدة لكل درجة عند خط عرض 24 */
 const W = 1100, H = 800, RAD = Math.PI / 180, SM = 46 * Math.cos(24 * RAD) / RAD, KXX = SM * RAD, S = 46;
 const merc = (lat) => Math.log(Math.tan(Math.PI / 4 + lat * RAD / 2)), imerc = (y) => (2 * Math.atan(Math.exp(y)) - Math.PI / 2) / RAD;
 const LON0 = 33.5, LAT0 = 33.2, M0 = merc(LAT0);
@@ -30,7 +30,7 @@ const provinceOf = (lon, lat) => PROVINCES.find((p) => p.rings.some((r) => inPol
 const bbox = (pts) => { const xs = pts.map((q) => q[0]), ys = pts.map((q) => q[1]); return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; };
 
 const UI = {
-  ar: { lead: "المملكة مجسّم، وكل مبنى عليه عمل من أعمالي، وارتفاعه عدد صفحات عرضه. اضغط مبنى لتطير إلى موقعه، أو منطقة لتقترب منها.", all: "الكل", tour: "جولة تلقائية", stop: "إيقاف الجولة", hint0: "اضغط مبنى أو منطقة", hint1: "اختر مشروعاً أو مجموعة مشاريع", hint2: "اضغط دبوساً لتقرأ الخلاصة، ومرة أخرى لتفتح المشروع", again: "اضغط الدبوس مرة أخرى لفتح المشروع", here: "أعمال", project: "عمل", projects: "أعمال", open: "افتح المشروع", reset: "عرض المملكة", kingdom: "المملكة", ksa: "المملكة العربية السعودية", redsea: "البحر الأحمر", gulf: "الخليج العربي", zoom: "ZOOM", timeline: "الرحلة عبر السنوات", upto: "حتى", play: "شغّل الرحلة", yearsAll: "كل السنوات", citywide: "على مستوى المدينة", back: "رجوع", wip: "قيد العمل", pages: "صفحة", none: "لا أعمال هنا بهذا التصنيف", zoomIn: "اضغط للاقتراب" },
+  ar: { lead: "كل مبنى على الخريطة يمثل مشروعا من مشاريعي، وارتفاعه حسب عدد صفحات العرض. اضغط أي مبنى للانتقال إلى موقعه.", all: "الكل", tour: "جولة تلقائية", stop: "إيقاف الجولة", hint0: "اختر مبنى أو منطقة", hint1: "اختر مشروعا أو مجموعة مشاريع", hint2: "اضغط العلامة لعرض الملخص، واضغطها مرة ثانية لفتح المشروع", again: "اضغط العلامة مرة ثانية لفتح المشروع", here: "أعمال", project: "عمل", projects: "أعمال", open: "افتح المشروع", reset: "عرض المملكة", kingdom: "المملكة", ksa: "المملكة العربية السعودية", redsea: "البحر الأحمر", gulf: "الخليج العربي", zoom: "ZOOM", timeline: "المشاريع حسب السنة", upto: "حتى", play: "تشغيل العرض الزمني", yearsAll: "كل السنوات", citywide: "على مستوى المدينة", back: "رجوع", wip: "قيد العمل", pages: "صفحة", none: "لا توجد أعمال بهذا التصنيف هنا", zoomIn: "اضغط للتقريب" },
   en: { lead: "The Kingdom as a model: every building is one of my works, as tall as its deck is long. Tap a building to fly to its site, or a province to move closer.", all: "All", tour: "Auto tour", stop: "Stop tour", hint0: "Tap a building or a province", hint1: "Pick a project or a group", hint2: "Tap a pin to read the summary, tap again to open it", again: "Tap the pin again to open the project", here: "works", project: "work", projects: "works", open: "Open project", reset: "Whole Kingdom", kingdom: "Kingdom", ksa: "Saudi Arabia", redsea: "Red Sea", gulf: "Arabian Gulf", zoom: "ZOOM", timeline: "The journey through the years", upto: "up to", play: "Play the journey", yearsAll: "All years", citywide: "city-wide", back: "Back", wip: "in progress", pages: "pages", none: "No works here in this category", zoomIn: "click to zoom in" },
 };
 const s = (k) => (UI[state.lang] || UI.ar)[k];
@@ -91,7 +91,7 @@ export function initAtlas(projects) {
   const motifOf = (p) => { const k = (FX[(p.categories || [])[0]] || FX.planning)[0]; return glyph(k) ? k : null; };
   /* حلقة الدونات: حصة كل مجال داخل المجموعة */
   const donut = (items) => { const R = 25, C = 2 * Math.PI * R; const cnt = new Map(); for (const it of items) { const k = themeKey(it); cnt.set(k, (cnt.get(k) || 0) + 1); } let off = 0; return `<g class="donut" transform="rotate(-90)">${[...cnt.entries()].map(([k, n]) => { const len = n / items.length * C; const h = `<circle r="${R}" fill="none" stroke="${THEMES[k].c}" stroke-width="5" stroke-dasharray="${(len - 1.5).toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}"/>`; off += len; return h; }).join("")}</g>`; };
-  /* المباني: كل عمل منشور متساوي القياس، ارتفاعه بعدد صفحات عرضه، وقيد العمل هيكل مفرّغ */
+  /* المباني: كل عمل منشور متساوي القياس، ارتفاعه بعدد صفحات عرضه، وقيد العمل هيكل مفرغ */
   const towersG = $("#atlas-towers"), pagesOf = (p) => p.fullDeck?.pages || (p.slides || []).length || (p.gallery || []).length || 4;
   const mix = (hex, to, k) => { const n = parseInt(hex.slice(1), 16), m = parseInt(to.slice(1), 16); return `rgb(${[16, 8, 0].map((sh) => Math.round(((n >> sh) & 255) * (1 - k) + ((m >> sh) & 255) * k)).join(",")})`; };
   const SPOT = (n) => { const out = []; for (let r = 0; out.length < n; r++) for (let i = -r; i <= r; i++) for (let j = -r; j <= r; j++) if (Math.max(Math.abs(i), Math.abs(j)) === r && out.length < n) out.push([i, j]); return out; };
@@ -101,7 +101,7 @@ export function initAtlas(projects) {
 
   /* التحويل بوحدات viewBox: transform واحد على المجموعة = حركة سلسة */
   const box = () => { const r = svg.getBoundingClientRect(); const sc = Math.max(r.width / W, r.height / H); return { r, sc, ox: (r.width - W * sc) / 2, oy: (r.height - H * sc) / 2 }; };
-  /* خريطة الأساس الحقيقية (MapLibre + OpenFreeMap) تحت الرسم: تُزامَن مع كل إطار حركة */
+  /* خريطة الأساس الحقيقية (MapLibre + OpenFreeMap) تحت الرسم: تزامن مع كل إطار حركة */
   let base = null, shownView = { ...view }, tweenId = 0;
   const syncBase = () => { if (!base) return; const { r, sc } = box(); const [mx, my] = [((r.width / 2) - (r.width - W * sc) / 2) / sc, ((r.height / 2) - (r.height - H * sc) / 2) / sc]; const cx = (mx - shownView.x) / shownView.k, cy = (my - shownView.y) / shownView.k; const z = Math.log2(SM * shownView.k * sc * 2 * Math.PI / 512); try { base.jumpTo({ center: [lonOf(cx), latOf(cy)], zoom: z }); } catch {} };
   const paint = () => { g.style.transform = `translate(${shownView.x}px, ${shownView.y}px) scale(${shownView.k})`; root.style.setProperty("--k", shownView.k); syncBase(); };
@@ -130,7 +130,7 @@ export function initAtlas(projects) {
        syncBase(); } catch { base = null; } };
   const toUser = (clientX, clientY) => { const { r, sc, ox, oy } = box(); return [(clientX - r.left - ox) / sc, (clientY - r.top - oy) / sc]; };
   const svgPt = (clientX, clientY) => { const [x, y] = toUser(clientX, clientY); return [(x - view.x) / view.k, (y - view.y) / view.k]; };
-  /* اللوحة الجانبية تغطي جزءاً من المشهد على الشاشات الواسعة: مركز العرض ينزاح عنها */
+  /* اللوحة الجانبية تغطي جزءا من المشهد على الشاشات الواسعة: مركز العرض ينزاح عنها */
   const side = () => { const pn = $(".atlas-panel"); if (innerWidth < 1000 || !pn) return 0; const w = pn.offsetWidth + 40; return (document.documentElement.dir === "rtl" ? -1 : 1) * w / 2 / box().sc; };
   const visibleSize = () => { const { r, sc } = box(); return [r.width / sc - Math.abs(side()) * 2, r.height / sc]; };
   const zoomAt = (cx, cy, k2) => { k2 = Math.min(90, Math.max(minK, k2)); view.x = cx - (cx - view.x) * (k2 / view.k); view.y = cy - (cy - view.y) * (k2 / view.k); view.k = k2; };
@@ -193,7 +193,7 @@ export function initAtlas(projects) {
       const R = 190; fabric.innerHTML = `<circle class="glow" cx="${cx}" cy="${cy}" r="${R + 60}" fill="url(#cityglow)"/><circle class="streets" cx="${cx}" cy="${cy}" r="${R + 40}" fill="url(#streets)"/>${[R * .35, R * .7, R + 40].map((r) => `<circle class="ring" cx="${cx}" cy="${cy}" r="${r}"/>`).join("")}${Array.from({ length: 8 }, (_, i) => { const a = i * Math.PI / 4 + .3; return `<line class="ray" x1="${cx}" y1="${cy}" x2="${(cx + Math.cos(a) * (R + 40)).toFixed(1)}" y2="${(cy + Math.sin(a) * (R + 40)).toFixed(1)}"/>`; }).join("")}${wide.length ? `<text class="wide-lbl" x="${cx}" y="${cy - R - 52}">${esc(s("citywide"))}</text>` : ""}`;
       // المشاريع المحلية في مواقعها، والمشاريع على مستوى المدينة على حلقة حولها
       groups = groupBy(local, 36 / view.k);
-      const rr = R / view.k; wide.forEach((p, i) => { const a = (-115 + i * Math.min(30, 120 / Math.max(1, wide.length - 1))) * Math.PI / 180; /* شمالاً ثم شرقاً: لا يقع دبوس في البحر */ groups.push({ x: cx + Math.cos(a) * rr, y: cy + Math.sin(a) * rr, items: [p], wide: true }); });
+      const rr = R / view.k; wide.forEach((p, i) => { const a = (-115 + i * Math.min(30, 120 / Math.max(1, wide.length - 1))) * Math.PI / 180; /* شمالا ثم شرقا: لا يقع دبوس في البحر */ groups.push({ x: cx + Math.cos(a) * rr, y: cy + Math.sin(a) * rr, items: [p], wide: true }); });
       pins.innerHTML = groups.map((gr, i) => gr.items.length === 1 ? pin(gr.items[0], gr.x, gr.y, i, !shown.has(gr.items[0].id), gr.wide) : cluster(gr, i)).join(""); c.items.forEach((p) => shown.add(p.id));
       const pts = groups.filter((g) => !g.wide).map((q) => [q.x, q.y]); $("#atlas-route").setAttribute("d", pts.length > 1 ? pts.map((q, i) => `${i ? "L" : "M"}${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join(" ") : "");
       bindPins();
@@ -239,18 +239,18 @@ export function initAtlas(projects) {
     const [mx, my] = svgPt(e.clientX, e.clientY); const lon = lonOf(mx), lat = latOf(my); read.innerHTML = `<span>LAT</span> ${lat.toFixed(4)}° N<br><span>LON</span> ${lon.toFixed(4)}° E<br><span>${esc(s("zoom"))}</span> <b>×${view.k.toFixed(1)}</b>`; });
   root.addEventListener("pointerup", () => { drag = null; setTimeout(() => { root._dragged = false; }, 0); });
   root.addEventListener("pointercancel", () => { drag = null; });
-  /* العجلة تكبّر فقط بعد الضغط على الخريطة أو مع Ctrl، حتى لا ينحبس تمرير الصفحة فوقها */
+  /* العجلة تكبر فقط بعد الضغط على الخريطة أو مع Ctrl، حتى لا ينحبس تمرير الصفحة فوقها */
   let armed = false; root.addEventListener("pointerdown", () => { armed = true; }); root.addEventListener("pointerleave", () => { armed = false; });
   root.addEventListener("wheel", (e) => { if (!armed && !e.ctrlKey && !e.metaKey) return; e.preventDefault(); const [cx, cy] = toUser(e.clientX, e.clientY); zoomAt(cx, cy, view.k * (e.deltaY < 0 ? 1.25 : .8)); apply(false); }, { passive: false });
   $$(".atlas-zoom button", root).forEach((b) => b.addEventListener("click", () => { const z = +b.dataset.z; if (!z) { setLevel(0); } else { zoomAt(W / 2 + side(), H / 2, view.k * (z > 0 ? 1.6 : .62)); apply(); } }));
   const setTheme = () => { root.classList.toggle("fx-on", filter !== "all"); root.dataset.theme = filter; root.style.setProperty("--tc", (THEMES[filter] || THEMES.planning).c); };
   $$("[data-af]").forEach((b) => b.addEventListener("click", () => { filter = b.dataset.af; setTheme(); $$("[data-af]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); if (level === 2 && !cityIndex().has(curCity.key)) setLevel(1, curProv); else { closeCard(); draw(); } }));
-  // الجولة التلقائية: تمرّ على المشاريع مدينةً مدينة
+  // الجولة التلقائية: تمر على المشاريع مدينة مدينة
   const tourBtn = $("#atlas-tour"); const stopTour = () => { clearInterval(tour); tour = null; tourBtn.textContent = "▸ " + s("tour"); tourBtn.setAttribute("aria-pressed", "false"); };
   tourBtn.addEventListener("click", () => { if (tour) { stopTour(); return; } const list = visible(); if (!list.length) return; tourBtn.textContent = "■ " + s("stop"); tourBtn.setAttribute("aria-pressed", "true"); const step = () => { goProject(list[tourStep % list.length]); tourStep++; }; step(); tour = setInterval(step, 5200); });
   root.addEventListener("pointerdown", () => { if (tour) stopTour(); }, true);
   document.addEventListener("langchange", () => { if (tour) stopTour(); });
-  // الرحلة عبر السنوات: منزلق + تشغيل تلقائي
+  // المشاريع حسب السنة: منزلق + تشغيل تلقائي
   const tlr = $("#tl-range"), tly = $("#tl-year"), tlp = $("#tl-play"); let tlTimer = null;
   const setYear = (i) => { i = +i; yearMax = i >= YEARS.length ? Infinity : (i <= 0 ? YEARS[0] - 1 : YEARS[i - 1]); tlr.value = i; tly.textContent = i >= YEARS.length ? s("yearsAll") : i <= 0 ? "—" : `${s("upto")} ${YEARS[i - 1]}`; $("#atlas-tl").style.setProperty("--p", i / YEARS.length); if (level === 2 && !cityIndex().has(curCity.key)) setLevel(1, curProv); else { closeCard(); draw(); } };
   const stopTl = () => { clearInterval(tlTimer); tlTimer = null; tlp.textContent = "▸"; tlp.setAttribute("aria-pressed", "false"); };
@@ -261,6 +261,6 @@ export function initAtlas(projects) {
   root.classList.add("boot"); const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { root.classList.add("in"); io.disconnect(); setTimeout(() => root.classList.remove("boot"), 3200); } }), { threshold: .2 }); io.observe(root);
   root._initBase = initBase;
   const io2 = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io2.disconnect(); initBase(); } }), { rootMargin: "600px" }); io2.observe(root);
-  // فتح مشروع من الخارج (مثلاً من بطاقة في قسم المشاريع)
+  // فتح مشروع من الخارج (مثلا من بطاقة في قسم المشاريع)
   document.addEventListener("atlas:open", (e) => { const p = projects.find((x) => x.id === e.detail); if (p && meta.has(p.id)) { root.scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => goProject(p), 500); } });
 }

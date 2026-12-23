@@ -1,6 +1,6 @@
 /* ─────────────────────────────────────────────
    ثيمات التصنيفات: لكل تصنيف لون ومشهد متحرك (Canvas) ودخول قصير.
-   تُستدعى في صفحة المشروع حسب التصنيف الأول، وفي الواجهة عند اختيار زر.
+   تستدعى في صفحة المشروع حسب التصنيف الأول، وفي الواجهة عند اختيار زر.
    كل المشاهد ترسم بخطوط خفيفة فوق خلفية الموقع، وتتوقف مع prefers-reduced-motion.
    ───────────────────────────────────────────── */
 import { state, t, $, el, reduce } from "./core.js";
@@ -55,7 +55,7 @@ export function projectTheme(cat, project) {
   return { ...base, key, c: shiftHue(base.c, deg, sat), c2: shiftHue(base.c2, -deg * .6, sat), seed: 3 + (h % 97), speed: .75 + ((h >> 5) % 5) * .12, density: .8 + ((h >> 8) % 4) * .15, mirror: !!((h >> 11) & 1), motifs: PROJECT_MOTIFS[project.id] || [], variant: v, secondary: (project.categories || []).slice(1).find((c) => SCENES[c] && c !== key) || null };
 }
 let motifPaths = {}; const motifPath = (k) => motifPaths[k] || (motifPaths[k] = new Path2D(MOTIFS[k]));
-/* طبقة الزخارف: رموز تطفو ببطء وتدور قليلاً */
+/* طبقة الزخارف: رموز تطفو ببطء وتدور قليلا */
 function drawMotifs(ctx, W, H, t, th) {
   if (!th.motifs || !th.motifs.length) return; const r = rng(th.seed * 7 + 1); const n = 18;
   for (let i = 0; i < n; i++) { const k = th.motifs[i % th.motifs.length]; const bx = r() * W, by = r() * H, sz = 1.6 + r() * 1.8, ph = r() * 6.28, sp = .5 + r();
@@ -63,11 +63,11 @@ function drawMotifs(ctx, W, H, t, th) {
     ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(sz, sz); ctx.translate(-12, -12); ctx.globalAlpha = .22 + .14 * Math.sin(t * .6 + ph); ctx.strokeStyle = i % 3 ? th.c : th.c2; ctx.lineWidth = 1.6 / sz; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.stroke(motifPath(k)); ctx.restore(); }
 }
 
-/* مولّد عشوائي ثابت */
+/* مولد عشوائي ثابت */
 const rng = (s) => () => { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; };
 const SEED = (th, d) => (th.seed || 1) * 31 + d;
 
-/* ── المشاهد: دالة ترسم إطاراً عند الزمن t (ثوانٍ) ── */
+/* ── المشاهد: دالة ترسم إطارا عند الزمن t (ثوان) ── */
 const SCENES = {
   /* تخطيط: كتل مدينة تنمو على شبكة شوارع */
   planning(ctx, W, H, t, th) {
@@ -114,7 +114,7 @@ const SCENES = {
       x += w + 8 + r() * 20; }
     ctx.globalAlpha = .3; ctx.strokeStyle = th.c2; ctx.setLineDash([3, 6]); ctx.beginPath(); ctx.moveTo(0, H - 2); ctx.lineTo(W, H - 2); ctx.stroke(); ctx.setLineDash([]);
   },
-  /* تراث: نقش هندسي يُرسم تدريجياً */
+  /* تراث: نقش هندسي يرسم تدريجيا */
   heritage(ctx, W, H, t, th) {
     const s = 72, prog = Math.min(1, t / 6); ctx.strokeStyle = th.c; ctx.lineWidth = 1; let n = 0, total = Math.ceil(W / s) * Math.ceil(H / s);
     for (let y = 0; y < H; y += s) for (let x = 0; x < W; x += s) { n++; if (n / total > prog + .02) continue; ctx.globalAlpha = .12 + .06 * Math.sin(t + x * .01 + y * .013);
@@ -146,7 +146,7 @@ const SCENES = {
 SCENES.regional = SCENES.planning;
 function bez(p, u) { const m = 1 - u; return [m * m * m * p[0] + 3 * m * m * u * p[2] + 3 * m * u * u * p[4] + u * u * u * p[6], m * m * m * p[1] + 3 * m * m * u * p[3] + 3 * m * u * u * p[5] + u * u * u * p[7]]; }
 
-/* ── مشغّل المشهد على لوحة ثابتة خلف الصفحة ── */
+/* ── مشغل المشهد على لوحة ثابتة خلف الصفحة ── */
 let runner = null;
 export function runScene(cat, host, opts = {}) {
   const key = K(typeof cat === "object" ? cat.key : cat), th = typeof cat === "object" ? cat : THEMES[key], scene = SCENES[key];
@@ -171,7 +171,7 @@ export function applyTheme(cat, { intro = true, project = null } = {}) {
   if (intro && !reduce) showIntro(th);
 }
 
-/* شاشة الدخول: اسم التصنيف يُكشف ثم تنزاح الستارة */
+/* شاشة الدخول: اسم التصنيف يكشف ثم تنزاح الستارة */
 export function showIntro(key) {
   const th = typeof key === "object" ? key : projectTheme(key); const label = state.lang === "ar" ? th.ar : th.en;
   const motifs = (th.motifs || []).map((m, i) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="--i:${i}"><path d="${MOTIFS[m]}"/></svg>`).join("");
@@ -181,7 +181,7 @@ export function showIntro(key) {
   ov.addEventListener("click", done, { once: true }); setTimeout(done, 1500);
 }
 
-/* نبضة الواجهة: عند اختيار زر في البطل يتغير وضع الخريطة مؤقتاً */
+/* نبضة الواجهة: عند اختيار زر في البطل يتغير وضع الخريطة مؤقتا */
 export function pulseHero(cat, origin) {
   const key = K(cat), th = THEMES[key]; const plan = $(".plan"); if (plan) { plan.dataset.mode = key; plan.style.setProperty("--tacc", th.c); }
   document.documentElement.style.setProperty("--tacc", th.c);

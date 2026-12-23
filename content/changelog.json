@@ -1,10 +1,10 @@
 [
  {
   "date": "2026-12-24",
-  "ar": "لوحات الوجه الخمس وعرض المشروع كاملاً، والخدمات صارت مرسومة، وخلفية الموقع بدقة أعلى",
+  "ar": "لوحات الوجه الخمس وعرض المشروع كاملا، ورسومات متحركة للخدمات، وخلفية بدقة أعلى",
   "en": "All five Al Wajh boards and the full deck, illustrated services, and a sharper background plan",
   "short": {
-   "ar": "الخدمات المرسومة",
+   "ar": "الخدمات",
    "en": "Illustrated services"
   },
   "href": "#services",
@@ -12,10 +12,10 @@
  },
  {
   "date": "2026-12-23",
-  "ar": "البوسترات صارت في قسم وحدها، وأضيف المخطط الهيكلي للوجه وفيلم الجمعية، والخريطة صارت مجسّماً، وغرفة للفيديو، وأرضية مرسومة للموقع",
+  "ar": "قسم مستقل للبوسترات، وإضافة المخطط الهيكلي للوجه وفيلم الجمعية، وخريطة ثلاثية الأبعاد، وغرفة للفيديو",
   "en": "Posters now have their own section; added the Al Wajh structure plan and the SPA film; the map is a 3D model, films play in a video room, and the site has a drawn city plan beneath it",
   "short": {
-   "ar": "الخريطة المجسّمة",
+   "ar": "الخريطة ثلاثية الأبعاد",
    "en": "The model map"
   },
   "href": "#atlas",
@@ -25,7 +25,7 @@
  },
  {
   "date": "2026-12-23",
-  "ar": "إخراج جديد كامل: افتتاحية ثلاثية الأبعاد تنبني فيها مدينة مع التمرير",
+  "ar": "إخراج جديد كامل: واجهة ثلاثية الأبعاد توضح مراحل التخطيط",
   "en": "A full redesign, opening with a 3D city that builds itself as you scroll",
   "short": {
    "ar": "المدينة ثلاثية الأبعاد",
@@ -36,7 +36,7 @@
  },
  {
   "date": "2026-12-07",
-  "ar": "أُضيف مشروع ممر الملك عبدالعزيز بأبحر: محاكاة SUMO للممر بين دوار الجمل ودوار الرضاعة، 22 شريحة وعرض تفاعلي بالمحاكاة الحية.",
+  "ar": "أضيف مشروع ممر الملك عبدالعزيز بأبحر: محاكاة SUMO للممر بين دوار الجمل ودوار الرضاعة، 22 شريحة وعرض تفاعلي بالمحاكاة الحية.",
   "en": "Added the King Abdulaziz corridor (Obhur) project: SUMO microsimulation between the Camel and Al-Radaa roundabouts, 22 slides plus an interactive live-simulation deck.",
   "short": {
    "ar": "مشروع ممر أبحر",
@@ -49,7 +49,7 @@
  },
  {
   "date": "2026-12-07",
-  "ar": "أُعيد تصميم التلفزيون في الأرشيف المرئي (إطار كروم، شاشة محدّبة، رقم القناة، توهج عند التشغيل)، وأُضيف تحته شريط فيلم متحرك بكل لقطات الفيديوهات — أي لقطة تشغّل شريطها مباشرة.",
+  "ar": "أعيد تصميم التلفزيون في الأرشيف المرئي (إطار كروم، شاشة محدبة، رقم القناة، توهج عند التشغيل)، وأضيف تحته شريط فيلم متحرك بكل لقطات الفيديوهات — أي لقطة تشغل شريطها مباشرة.",
   "en": "The TV in the video archive was restyled (chrome bezel, curved screen, channel digits, glow while playing), and a moving filmstrip of every video poster now runs under it — click any frame to play its tape.",
   "short": {
    "ar": "تلفزيون جديد وشريط فيلم",
@@ -103,7 +103,7 @@
  },
  {
   "date": "2026-11-13",
-  "ar": "الأرشيف المرئي (أشرطة VHS وتلفزيون قديم)، خدمة الذكاء الاصطناعي الثامنة، وزخارف أرشيفية في كل الأقسام.",
+  "ar": "الأرشيف المرئي (أشرطة VHS وتلفزيون قديم)، خدمة الذكاء الاصطناعي الثامنة، وتحسينات في التصميم.",
   "en": "Video archive (VHS tapes + CRT), eighth AI service, archival ornaments across sections.",
   "ids": [],
   "href": "#tapes",

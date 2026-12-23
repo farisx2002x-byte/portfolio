@@ -1,7 +1,7 @@
-/* صفحة المعاينة: تعرض تقرير آخر مزامنة (content/_sync-report.json): ما أُضيف وعُدّل وحُذف، وأخطاء التحقق */
+/* صفحة المعاينة: تعرض تقرير آخر مزامنة (content/_sync-report.json): ما أضيف وعدل وحذف، وأخطاء التحقق */
 import { boot, state, L, esc, $, base } from "./core.js";
 
-const S = { ar: { h: "معاينة آخر مزامنة", none: "لا يوجد تقرير مزامنة بعد. شغّل scripts/sync.mjs أو انتظر التشغيل اليومي.", ok: "نجح التحقق", fail: "فشل التحقق، لم يُنشر شيء", add: "أُضيف", mod: "عُدّل", del: "حُذف", errors: "ما يجب إصلاحه", warnings: "تنبيهات", when: "وقت المزامنة", nochange: "لا تغييرات منذ آخر نشر." },
+const S = { ar: { h: "معاينة آخر مزامنة", none: "لا يوجد تقرير مزامنة بعد. شغل scripts/sync.mjs أو انتظر التشغيل اليومي.", ok: "نجح التحقق", fail: "فشل التحقق، لم ينشر شيء", add: "أضيف", mod: "عدل", del: "حذف", errors: "ما يجب إصلاحه", warnings: "تنبيهات", when: "وقت المزامنة", nochange: "لا تغييرات منذ آخر نشر." },
   en: { h: "Last sync preview", none: "No sync report yet. Run scripts/sync.mjs or wait for the daily run.", ok: "Validation passed", fail: "Validation failed, nothing published", add: "added", mod: "modified", del: "deleted", errors: "To fix", warnings: "Warnings", when: "Synced at", nochange: "No changes since last publish." } };
 const s = (k) => (S[state.lang] || S.ar)[k];
 async function render() {

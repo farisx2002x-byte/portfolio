@@ -16,7 +16,7 @@
   "en": "Urban & Regional Planner · Student leadership & volunteering · Geomatics & GIS"
  },
  "tagline": {
-  "ar": "أخطّط المدن بالبيانات، وأبني الأدوات التي تجعلها أذكى.",
+  "ar": "أخطط المدن بالبيانات، وأطور الأدوات التي تخدمها.",
   "en": "Planning cities with data — and building the tools that make them smarter."
  },
  "bio": {
@@ -70,14 +70,14 @@
   {
    "value": "✓",
    "label": {
-    "ar": "متطوّع نشط في فعاليات الكلية والمجتمع",
+    "ar": "متطوع نشط في فعاليات الكلية والمجتمع",
     "en": "Active volunteer in faculty & community events"
    }
   },
   {
    "value": "14",
    "label": {
-    "ar": "مشروعاً بملخص جاهز",
+    "ar": "مشروعا بملخص جاهز",
     "en": "projects with a summary"
    }
   },
@@ -98,15 +98,15 @@
  },
  "drive": {
   "why": {
-   "ar": "أحب التخطيط لأنه يجمع ما أستمتع به: البيانات، والخريطة، والناس. حين أرى شارعاً يمشي فيه الناس براحة أو حياً خدماته قريبة، أعرف أن خلف ذلك قراراً تخطيطياً جيداً، وهذا ما أريد أن أتقنه.",
+   "ar": "اخترت التخطيط لأنه يجمع بين البيانات والخرائط واحتياجات الناس. الشارع المريح للمشاة والحي القريب من الخدمات نتيجة تخطيط جيد، وهذا ما أريد أن أعمل عليه.",
    "en": "I like planning because it joins what I enjoy most: data, the map, and people. When a street is comfortable to walk or a district has its services close by, there is a good planning decision behind it, and that is what I want to master."
   },
   "learn": {
-   "ar": "أتعلم بالتجربة: مشاريع المواد أطبّقها على مواقع حقيقية في جدة وتبوك والعلا، وأبني أدوات GIS صغيرة تحل مشكلة واحدة في كل مرة.",
+   "ar": "أتعلم بالتطبيق: أنفذ مشاريع المقررات على مواقع حقيقية في جدة وتبوك والعلا، وأطور أدوات GIS تسهل العمل.",
    "en": "I learn by doing: course projects on real sites in Jeddah, Tabuk and AlUla, and small GIS tools that solve one problem at a time."
   },
   "give": {
-   "ar": "أشارك في تنظيم فعاليات الكلية والجامعة وأقدّم العروض لفرق وزوار، وأحب أن أشرح التخطيط لمن هم خارج التخصص بلغة بسيطة.",
+   "ar": "أشارك في تنظيم فعاليات الكلية والجامعة وأقدم العروض للفرق والزوار، وأشرح التخطيط لغير المتخصصين بلغة بسيطة.",
    "en": "I help organise faculty and university events, present to teams and visitors, and enjoy explaining planning to people outside the field in plain language."
   },
   "next": [

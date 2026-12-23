@@ -21,7 +21,7 @@
    "site-selection"
   ],
   "summary": {
-   "ar": "تحليل جغرافي لـ 19 مستودعاً للنقل المدرسي تخدم 4,097 مدرسة، ودراسات مواقع وتخطيط مرافق النقل، وعرض النتائج على الفريق.",
+   "ar": "تحليل مكاني لمستودعات النقل المدرسي (19 مستودعا تخدم 4,097 مدرسة)، ودراسة المواقع وتخطيط مرافق النقل، وعرض النتائج على الفريق.",
    "en": "GIS analysis of 19 school-transport depots serving 4,097 schools, site studies and transport-facility planning, presenting results to the team."
   },
   "logo": "media/orgs/hafil.png",
@@ -50,7 +50,7 @@
    "en": "Jeddah"
   },
   "summary": {
-   "ar": "مشاريع استكشاف تعديني ومسوحات جيوفيزيائية في الدرع العربي: مسح مغناطيسي بالطائرات المسيّرة، تصوير جوي فوتوغرامتري، ونماذج ارتفاع رقمية وقواعد بيانات GIS سحابية — إلى جانب الدراسة.",
+   "ar": "مشاريع استكشاف تعديني ومسوحات جيوفيزيائية في الدرع العربي: مسح مغناطيسي بالطائرات بدون طيار، وتصوير جوي فوتوغرامتري، ونماذج ارتفاع رقمية وقواعد بيانات GIS سحابية — إلى جانب الدراسة.",
    "en": "Mining-exploration and geophysical survey projects in the Arabian Shield: drone magnetic surveys, photogrammetric aerial imaging, digital elevation models and cloud-GIS exploration databases — alongside study."
   },
   "skills": [
@@ -84,7 +84,7 @@
    "en": "Saudi Arabia"
   },
   "summary": {
-   "ar": "التصوير الجوي بالطائرات المسيّرة، والمسح التصويري، والاستشعار عن بعد، والنمذجة ثلاثية الأبعاد لجهات حكومية وهندسية وبحثية — إلى جانب الدراسة.",
+   "ar": "التصوير الجوي بالطائرات بدون طيار، والمسح التصويري (الفوتوغرامتري)، والاستشعار عن بعد، والنمذجة ثلاثية الأبعاد لجهات حكومية وهندسية وبحثية — إلى جانب الدراسة.",
    "en": "Drone aerial photography, photogrammetry, remote sensing and 3D modelling for government, engineering and research clients — alongside study."
   },
   "skills": [
@@ -143,7 +143,7 @@
   "start": "2025-10",
   "end": "present",
   "summary": {
-   "ar": "عضو لجنة المناطق في «أكتوبر الحضري 2025» و«ملتقى الدراسات العليا» و«يوم الهندسة والعمران 26» مع تكريم من الجامعة في كل فعالية، وإدارة سير العمل في معرض «عبق الماضي»، ومشارك في كابستون 2025، وتطوع موثق عبر المنصة الوطنية للعمل التطوعي.",
+   "ar": "عضو لجنة المناطق في «أكتوبر الحضري 2025» و«ملتقى الدراسات العليا» و«يوم الهندسة والعمران 26» مع تكريم من الجامعة في كل فعالية. نظمت وأدرت سير العمل في معرض «عبق الماضي»، وشاركت في كابستون 2025، وعملي التطوعي موثق في المنصة الوطنية للعمل التطوعي.",
    "en": "Zones-committee member for Urban October 2025, the Graduate Studies Forum and Engineering & Urban Day 26 (honoured at each), ran operations for the \"Fragrance of the Past\" exhibition, Capstone 2025 participant, and documented volunteering via the National Volunteer Platform."
   },
   "skills": []

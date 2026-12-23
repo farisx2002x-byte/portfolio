@@ -1,12 +1,12 @@
 /* ─────────────────────────────────────────────
    غرفة الفيديو: تلفزيون على خزانة خشب، والأشرطة على رفها. الشاشة تستعرض اللقطات وهي مطفأة،
-   والضغط على لقطة أو شريط أو الشاشة يُدخل الشريط ويشغّله؛ فتخفت الغرفة ويضيء الجدار بألوان الفيديو نفسه.
+   والضغط على لقطة أو شريط أو الشاشة يدخل الشريط ويشغله؛ فتخفت الغرفة ويضيء الجدار بألوان الفيديو نفسه.
    البيانات من content/videos.json: { id, title{ar,en}, year, kind, youtube | src | drive, poster, note }
    ───────────────────────────────────────────── */
 import { state, L, has, esc, $, $$, reduce } from "./core.js";
 
 const UI = {
-  ar: { h: "غرفة <em>الفيديو</em>.", lead: "أفلام صنعتها للجامعة وفعالياتها وللجمعية. اضغط الشاشة أو أي شريط يشتغل.", eject: "إخراج", play: "شغّل", next: "القناة التالية", vol: "الصوت", demo: "عينة", film: "لقطات من الأشرطة", kinds: { promo: "ترويجي", event: "فعالية", doc: "توثيقي", edu: "تعليمي", aerial: "جوي" } },
+  ar: { h: "غرفة <em>الفيديو</em>.", lead: "أفلام من إعدادي للجامعة وفعالياتها وللجمعية السعودية للمخططين العمرانيين. اضغط الشاشة أو أي شريط للتشغيل.", eject: "إخراج", play: "شغل", next: "القناة التالية", vol: "الصوت", demo: "عينة", film: "لقطات من الأشرطة", kinds: { promo: "ترويجي", event: "فعالية", doc: "توثيقي", edu: "تعليمي", aerial: "جوي" } },
   en: { h: "The <em>video</em> room.", lead: "Films I made for the university, its events and the planners' association. Press the screen or any tape to play.", eject: "Eject", play: "Play", next: "Next channel", vol: "Volume", demo: "sample", film: "Frames from the tapes", kinds: { promo: "promo", event: "event", doc: "documentary", edu: "tutorial", aerial: "aerial" } },
 };
 const s = (k) => (UI[state.lang] || UI.ar)[k];
@@ -58,7 +58,7 @@ export function initTapes(videos) {
   const load = (id) => { const i = ix(id), v = vids[i], el = tapes.find((t) => t.dataset.tape === id); if (!v || busy || loaded === id) return; if (loaded) stop(); busy = true; show(i); loaded = id; tapes.forEach((t) => t.classList.remove("cue"));
     const a = el.getBoundingClientRect(), b = slot.getBoundingClientRect(); el.style.setProperty("--dx", `${(b.left + b.width / 2) - (a.left + a.width / 2)}px`); el.style.setProperty("--dy", `${(b.top + b.height / 2) - (a.top + a.height / 2)}px`); el.classList.add("flying"); slot.classList.add("busy");
     const r = $("#tv").getBoundingClientRect(); if (r.top < 70 || r.bottom > innerHeight) $("#tv").scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
-    /* الفيديو يُنشأ داخل نقرة الزائر نفسها حتى يسمح المتصفح بالصوت */
+    /* الفيديو ينشأ داخل نقرة الزائر نفسها حتى يسمح المتصفح بالصوت */
     media.innerHTML = embedOf(v); const vd = $("video", media); if (vd) { vd.volume = vol; vd.muted = vol === 0; vd.addEventListener("ended", () => { if (loaded === id) { stop(); lights(false); show(i + 1); cycle(); } }); vd.play?.().catch(() => {}); }
     setTimeout(() => { el.classList.add("in-vcr"); el.classList.remove("flying"); tv.classList.add("on"); lights(true); txt.textContent = "PLAY"; eject.disabled = false; note.textContent = has(v.note) ? L(v.note) : ""; startAmb(vd); setTimeout(() => { tv.classList.add("playing"); busy = false; }, reduce ? 0 : 420); }, reduce ? 0 : 560); };
   const out = () => { if (!loaded || busy) return; const i = ix(loaded); stop(); lights(false); show(i); cycle(); };

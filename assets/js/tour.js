@@ -1,27 +1,27 @@
 /* ─────────────────────────────────────────────
-   الجولة الموجَّهة: زر «جولة» يأخذ الزائر (أو لجنة التقييم) قسماً قسماً،
+   الجولة الموجهة: زر «جولة» يأخذ الزائر (أو لجنة التقييم) قسما قسما،
    مع شرح قصير لكل قسم وتشغيل تلقائي لتفاعله (اختيار زر، فتح منطقة على الخريطة، سحب كتاب، فتح ملف…).
    ───────────────────────────────────────────── */
 import { state, $, $$, esc, reduce } from "./core.js";
 
 const STEPS = [
-  { id: "top", sel: "#hero", ar: ["البداية", "المدينة تنبني مع التمرير بنفس مراحل شغلي: رفع، ثم تحليل، ثم تخطيط، ثم بناء."], en: ["Start", "The city builds itself as you scroll, in the order I work: survey, analyse, plan, build."] },
-  { id: "now", sel: "#now", ar: ["الآن", "ثلاث جهات أعمل معها إلى جانب الدراسة: حافل للنقل وحلول المعلومات الجوية وORE X. الشريط يبدأ من بداية كل عقد والعدّاد يحسب المدة حتى اليوم."], en: ["Now", "Three ongoing roles alongside my studies: Hafil, Air Information Solutions and ORE X. Each bar starts at the contract start and the counter runs to today."] },
-  { id: "model", sel: "#model", ar: ["النموذج", "خمس طبقات (معايير) بأوزان من 0 إلى 5؛ كل مربع مشروع، والطبقة السفلية تجمعها مرجّحة لتعطي الدرجة من 100. جرّب تحريك وزن."], en: ["The model", "Five weighted layers; every square is a project and the bottom layer sums them into a score out of 100."],
+  { id: "top", sel: "#hero", ar: ["البداية", "انزل في الصفحة وستظهر مراحل العمل: رفع الموقع، ثم التحليل، ثم التخطيط، ثم البناء."], en: ["Start", "The city builds itself as you scroll, in the order I work: survey, analyse, plan, build."] },
+  { id: "now", sel: "#now", ar: ["الآن", "ثلاث جهات أعمل معها إلى جانب الدراسة: حافل للنقل وحلول المعلومات الجوية وORE X. وتظهر مدة العمل في كل جهة حتى اليوم."], en: ["Now", "Three ongoing roles alongside my studies: Hafil, Air Information Solutions and ORE X. Each bar starts at the contract start and the counter runs to today."] },
+  { id: "model", sel: "#model", ar: ["النموذج", "خمسة معايير بأوزان من 0 إلى 5، والنتيجة درجة من 100 لكل مشروع. جرب تغيير أحد الأوزان."], en: ["The model", "Five weighted layers; every square is a project and the bottom layer sums them into a score out of 100."],
     demo: () => { const b = $$(".ll")[1]; if (b) b.click(); } },
-  { id: "projects", sel: "#projects", ar: ["المشاريع", "البطاقات مرتبة بالدرجة الحالية؛ افتح أي مشروع لتتصفح ملخصه صفحة صفحة، والعرض الكامل يُرسل بإذن."], en: ["Projects", "Cards ranked by the current score; open one to flip its summary, full decks on request."] },
-  { id: "atlas", sel: "#atlas", ar: ["الخريطة", "المملكة مجسّم، وكل مبنى عمل ارتفاعه بعدد صفحات عرضه. اضغط مبنى لتطير إلى موقعه."], en: ["The atlas", "The Kingdom as a model; every building is one work, as tall as its deck. Tap one to fly there."],
+  { id: "projects", sel: "#projects", ar: ["المشاريع", "المشاريع مرتبة حسب الدرجة. افتح أي مشروع لتصفح شرائحه، والملف الكامل يرسل بعد الموافقة."], en: ["Projects", "Cards ranked by the current score; open one to flip its summary, full decks on request."] },
+  { id: "atlas", sel: "#atlas", ar: ["الخريطة", "كل مبنى يمثل مشروعا، وارتفاعه حسب عدد صفحات العرض. اضغط أي مبنى للانتقال إلى موقعه."], en: ["The atlas", "The Kingdom as a model; every building is one work, as tall as its deck. Tap one to fly there."],
     demo: () => { const p = $('.prov[data-prov="makkah"]'); if (p) { p.dispatchEvent(new MouseEvent("click", { bubbles: true })); } } },
-  { id: "library", sel: "#library-sec", ar: ["المكتبة", "كل عرض تقديمي كتاب على رفّ مجاله: لون الكعب من ثيمه، وسُمكه من صفحاته. اسحب كتاباً."], en: ["The library", "Every deck is a book on its field's shelf; pull one out."],
+  { id: "library", sel: "#library-sec", ar: ["المكتبة", "العروض التقديمية مرتبة على الرفوف حسب المجال. اضغط أي كتاب لتصفحه."], en: ["The library", "Every deck is a book on its field's shelf; pull one out."],
     demo: () => { const b = $$(".book").find((x) => !x.classList.contains("wip")) || $(".book"); if (b) b.click(); } },
-  { id: "tapes", sel: "#tapes", ar: ["غرفة الفيديو", "اضغط الشاشة أو أي شريط فيدخل الجهاز ويشتغل، والغرفة تخفت ويضيء الجدار بألوان الفيديو."], en: ["Video room", "Press the screen or a tape: it loads, the room dims and the wall glows with the film's own colours."] },
-  { id: "posters", sel: "#posters", ar: ["البوسترات", "البوسترات واللوحات وحدها على جدار واحد. اسحب، واضغط أي لوحة لتقرأها كبيرة."], en: ["Posters", "Posters and boards on one wall. Drag along and open any sheet to read it full size."] },
-  { id: "certificates", sel: "#certificates", ar: ["الشهادات", "ملفات على مكتب: افتح ملفاً فتتطاير شهاداته، والبيانات الشخصية مغطّاة في الصور."], en: ["Certificates", "Folders on a desk: open one and the certificates fan out; personal data is masked."],
+  { id: "tapes", sel: "#tapes", ar: ["غرفة الفيديو", "اضغط الشاشة أو أي شريط لتشغيل الفيديو."], en: ["Video room", "Press the screen or a tape: it loads, the room dims and the wall glows with the film's own colours."] },
+  { id: "posters", sel: "#posters", ar: ["البوسترات", "بوسترات ولوحات المشاريع. اضغط أي لوحة لعرضها بحجم كبير."], en: ["Posters", "Posters and boards on one wall. Drag along and open any sheet to read it full size."] },
+  { id: "certificates", sel: "#certificates", ar: ["الشهادات", "افتح أي ملف لعرض شهاداته. البيانات الشخصية مخفية في الصور."], en: ["Certificates", "Folders on a desk: open one and the certificates fan out; personal data is masked."],
     demo: () => { const f = $(".folder"); if (f) f.click(); } },
-  { id: "journey", sel: "#experience-section", ar: ["خط الرحلة", "محطات مرتبة بالتاريخ: دراسة وعمل وتطوع وتكريم، كلها مأخوذة من ملفات الموقع نفسها. مرّر على أي محطة."], en: ["The journey line", "Stations in date order — study, work, volunteering, honours — all drawn from the site's own data."],
+  { id: "journey", sel: "#experience-section", ar: ["المسيرة", "الدراسة والعمل والتطوع والتكريم بالترتيب الزمني."], en: ["The journey line", "Stations in date order — study, work, volunteering, honours — all drawn from the site's own data."],
     demo: () => { const st = $$(".journey .st"); const g = st[Math.max(0, st.length - 3)]; if (g) g.dispatchEvent(new Event("pointerenter")); } },
-  { id: "skills", sel: "#skills", ar: ["المهارات", "كل مهارة مربوطة بدليلها: المشاريع والشهادات التي استُخدمت فيها."], en: ["Skills", "Every skill linked to its evidence: the projects and certificates behind it."] },
-  { id: "contact", sel: "#contact", ar: ["تواصل", "واتساب وبريد، وطلب أي ملف يصل إليّ للموافقة. شكراً لوقتكم."], en: ["Contact", "WhatsApp and email; any file request comes to me for approval. Thank you."] },
+  { id: "skills", sel: "#skills", ar: ["المهارات", "اضغط أي مهارة لعرض المشاريع والشهادات المرتبطة بها."], en: ["Skills", "Every skill linked to its evidence: the projects and certificates behind it."] },
+  { id: "contact", sel: "#contact", ar: ["تواصل", "للتواصل عبر الواتساب أو البريد. شكرا لوقتكم."], en: ["Contact", "WhatsApp and email; any file request comes to me for approval. Thank you."] },
 ];
 const UI = { ar: { tour: "جولة", of: "من", next: "التالي", prev: "السابق", end: "إنهاء", auto: "تلقائي", hint: "← → للتنقل · Esc للخروج" }, en: { tour: "Tour", of: "of", next: "Next", prev: "Back", end: "End", auto: "Auto", hint: "← → to move · Esc to exit" } };
 const s = (k) => (UI[state.lang] || UI.ar)[k];

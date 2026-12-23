@@ -9,7 +9,7 @@
    "en": "King Abdulaziz corridor, Obhur: corridor microsimulation between the Camel and Al-Radaa roundabouts"
   },
   "summary": {
-   "ar": "محاكاة SUMO لساعة ذروة الصباح على 8.5 كم من الضفة الشرقية لشرم أبحر: شبكة 5,800 وصلة مقطوعة من نموذج جدة و39 ألف رحلة. التشخيص أن الطابور يبدأ عند مدخلي الدوارين لا في منتصف الطريق، واختُبرت ثلاثة بدائل بمحاكاة قبل وبعد؛ الحل الموصى به رابطان حران عند الدوارين مع إبقاء الحلقتين والمعلمين كما هما: 35% حركة أكثر بتأخير أقل 13%.",
+   "ar": "محاكاة SUMO لساعة ذروة الصباح على 8.5 كم من الضفة الشرقية لشرم أبحر: شبكة من 5,800 وصلة مأخوذة من نموذج جدة، و39 ألف رحلة. أظهر التحليل أن الازدحام يبدأ عند مدخلي الدوارين وليس في منتصف الطريق. تمت مقارنة ثلاثة بدائل، والبديل الموصى به هو رابطان حران عند الدوارين مع المحافظة على الدوارين كما هما، والنتيجة زيادة الحركة 35% وتقليل التأخير 13%.",
    "en": "SUMO morning-peak microsimulation of 8.5 km along the east bank of Obhur creek: a 5,800-link network cut from the Jeddah model with 39k trips. Diagnosis: queues start at the two roundabout entries, not mid-corridor. Three alternatives were tested before/after; the recommended scheme adds free-flow links at both roundabouts while keeping both rings and landmarks untouched: 35% more traffic served with 13% less delay."
   },
   "categories": [
@@ -40,14 +40,14 @@
    {
     "value": "+35%",
     "label": {
-     "ar": "حركة أكثر يمررها الممر",
+     "ar": "زيادة في حركة الممر",
      "en": "more traffic served"
     }
    },
    {
     "value": "−13%",
     "label": {
-     "ar": "تأخير أقل داخل الممر",
+     "ar": "انخفاض التأخير في الممر",
      "en": "less delay in the corridor"
     }
    },
@@ -169,7 +169,7 @@
    {
     "src": "media/projects/kaz-corridor-abhur/slides/slide-15.webp",
     "caption": {
-     "ar": "الحل الموصى به: الرابطان معاً والحلقتان كما هما",
+     "ar": "الحل الموصى به: الرابطان معا والحلقتان كما هما",
      "en": ""
     }
    },
@@ -256,7 +256,7 @@
    "en": "Relieving congestion at Jeddah's Camel Roundabout"
   },
   "summary": {
-   "ar": "محاكاة مرورية دقيقة لدوار الجمل شمال جدة في ذروة الصباح عبر خمس مناطق 1×1 كم في PTV Vissim: تشخيص الطوابير وأسبابها، واختبار خمسة حلول تحافظ على الدوار والمعلم، واختيار الحل المدمج.",
+   "ar": "محاكاة مرورية دقيقة لدوار الجمل شمال جدة في ذروة الصباح عبر خمس مناطق 1×1 كم في PTV Vissim: تحليل أسباب الازدحام، ومقارنة خمسة حلول تحافظ على الدوار ومعلمه، ثم اختيار حل يدمج بينها.",
    "en": "Microsimulation of the Camel Roundabout in north Jeddah at the morning peak across five 1×1 km zones in PTV Vissim: diagnosing queues and their causes, testing five roundabout-preserving solutions and selecting a combined free-flow scheme."
   },
   "categories": [
@@ -482,7 +482,7 @@
    "en": "Al Wajh structure plan: one region, four cities"
   },
   "summary": {
-   "ar": "الوجه وضباء والبداء وأشواق مدن متباعدة بخدمات غير متوازنة. الدراسة تقرأ وضعها الراهن، ثم تقترح إقليماً حضرياً متعدد المراكز يربطها بقطار إقليمي ويعطي كل مدينة دوراً وخريطة استعمالات حتى 2050.",
+   "ar": "الوجه وضباء والبداء وأشواق مدن متباعدة، والخدمات بينها غير متوازنة. تحلل الدراسة الوضع الراهن، ثم تقترح إقليما حضريا متعدد المراكز يرتبط بقطار إقليمي، مع تحديد دور كل مدينة وخريطة استعمالات الأراضي حتى 2050.",
    "en": "Al Wajh, Duba, Al Bad' and Ashwaq are far apart and unevenly served. The study reads today's conditions, then proposes a polycentric region linked by regional rail, with a role and a 2050 land-use map for each city."
   },
   "categories": [
@@ -526,7 +526,7 @@
    {
     "value": "8",
     "label": {
-     "ar": "معايير لاختيار المدينة القائدة",
+     "ar": "معايير لاختيار المدينة الرئيسية",
      "en": "criteria for choosing the lead city"
     }
    }
@@ -710,7 +710,7 @@
     "src": "media/projects/multipolar-development/slides/s-019.webp",
     "thumb": "media/projects/multipolar-development/slides/s-019-t.webp",
     "caption": {
-     "ar": "بيانات المشروع حالياً وبحلول 2050",
+     "ar": "بيانات المشروع حاليا وبحلول 2050",
      "en": "Slide 19"
     }
    },
@@ -1536,7 +1536,7 @@
    "en": "Structural critique of south-east Jeddah inside the expressway ring"
   },
   "summary": {
-   "ar": "نقد هيكلي لمنطقة 75.7 كم² جنوب شرق جدة: أربعة أنماط تخطيطية، تدرج هرمي مختل، شوارع مقاسة من 25,834 قطعة، واختناق على المداخل؛ ثم ثلاثة بدائل لإعادة الهيكلة بمقياس 5×5 كم مقارنة بستة معايير.",
+   "ar": "نقد هيكلي لمنطقة مساحتها 75.7 كم² جنوب شرق جدة. يوضح التحليل أربعة أنماط تخطيطية، وخللا في التدرج الهرمي، وازدحاما عند المداخل، مع قياس عروض الشوارع من 25,834 قطعة أرض. بعدها تم اقتراح ثلاثة بدائل لإعادة الهيكلة ومقارنتها بستة معايير.",
    "en": "Structural critique of a 75.7 km² area in south-east Jeddah: four street-pattern types, a broken road hierarchy, street widths measured from 25,834 parcels and entrance congestion; then three restructuring alternatives at the 5×5 km scale compared on six criteria."
   },
   "categories": [
@@ -1584,7 +1584,7 @@
    {
     "value": "410",
     "label": {
-     "ar": "خللاً في التدرج الهرمي",
+     "ar": "خللا في التدرج الهرمي",
      "en": "hierarchy violations"
     }
    },
@@ -1786,7 +1786,7 @@
    "en": "Al-Harazat: infrastructure at three scales"
   },
   "summary": {
-   "ar": "دراسة استدامة لحي الحرازات تتتبع الماء والسيل والكهرباء من جدة إلى الحي إلى الشارع: مسح بالدرون متعدد الأطياف، نموذج سطح، استخراج بقع تجمع المطر، مقطع قناة السيل، ومصفوفة أولويات أثر/جهد.",
+   "ar": "دراسة استدامة لحي الحرازات تحلل شبكات المياه وتصريف السيول والكهرباء على مستوى المدينة والحي والشارع. شملت مسحا بالدرون متعدد الأطياف، ونموذج سطح رقمي، وتحديد مواقع تجمع مياه الأمطار، ومقطعا لقناة السيل، ومصفوفة أولويات حسب الأثر والجهد.",
    "en": "Sustainability study of Al-Harazat tracing water, flood and power from city to district to street: multispectral drone survey, surface model, rain-ponding detection, flood-channel section and an impact-vs-effort priority matrix."
   },
   "categories": [
@@ -1837,7 +1837,7 @@
    {
     "value": "128",
     "label": {
-     "ar": "بقعة تجمع مطر في الشوارع",
+     "ar": "موقعا لتجمع مياه الأمطار في الشوارع",
      "en": "street ponding spots"
     }
    },
@@ -2011,7 +2011,7 @@
    "en": "Al-Harazat walkway: an urban reading, 2024 vs 2026"
   },
   "summary": {
-   "ar": "دراسة ميدانية لممشى الحرازات بطول 1.1 كم تقارن زيارة 2024 بزيارة 2026 عبر عناصر لينش ومعايير يان جيل الاثني عشر ومؤشر جودة مركب والمؤشر الأممي 11.7.1: ممشى قوي كمسار، ضعيف عند مداخله، وبلا ظل فوق الجلوس.",
+   "ar": "دراسة ميدانية لممشى الحرازات بطول 1.1 كم تقارن زيارة 2024 بزيارة 2026 عبر عناصر لينش ومعايير يان جيل الاثني عشر ومؤشر جودة مركب والمؤشر الأممي 11.7.1: المسار جيد للمشي، لكن المداخل ضعيفة وأماكن الجلوس بدون ظل.",
    "en": "Field study of the 1.1 km Al-Harazat walkway comparing 2024 and 2026 visits through Lynch's elements, Gehl's 12 criteria, a composite quality index and SDG indicator 11.7.1: strong as a path, weak at its entrances, with no shade over seating."
   },
   "categories": [
@@ -2327,7 +2327,7 @@
    "en": "School distance standards and catchment areas"
   },
   "summary": {
-   "ar": "مراجعة نقدية لضوابط إحداث المدارس ولائحة النقل التعليمي تبيّن غياب أي حد لمسافة البيت عن المدرسة داخل المدن، وتقترح بنداً محدثاً بنطاق خدمة لكل مرحلة يُقاس مشياً على شبكة الشوارع.",
+   "ar": "مراجعة نقدية لضوابط إحداث المدارس ولائحة النقل التعليمي توضح أن الأنظمة لا تحدد أقصى مسافة بين المنزل والمدرسة داخل المدن، وتقترح إضافة نطاق خدمة لكل مرحلة دراسية يقاس بمسافة المشي على شبكة الشوارع.",
    "en": "A critical review of school-establishment rules and the school-transport bylaw showing no home-to-school distance standard exists inside cities, proposing an updated clause with per-stage walking catchments measured on the street network."
   },
   "categories": [
@@ -2363,7 +2363,7 @@
    {
     "value": "64%",
     "label": {
-     "ar": "من دائرة 800 م يصلها الطالب مشياً فعلياً",
+     "ar": "من نطاق 800 م يمكن للطالب الوصول إليها مشيا",
      "en": "of an 800 m circle actually walkable"
     }
    },
@@ -2522,7 +2522,7 @@
    "en": "Climate action and life on land (SDG 13 & 15)"
   },
   "summary": {
-   "ar": "عرض عن الهدفين 13 و15 من أهداف التنمية المستدامة: عشر سنوات من القياس بين تقريري 2016 و2026 عالمياً وفي المملكة، مقارنة المستهدفات بما تحقق، وعشر توصيات عالمية ومحلية.",
+   "ar": "عرض عن الهدفين 13 و15 من أهداف التنمية المستدامة: مقارنة بين تقريري 2016 و2026 على مستوى العالم والمملكة، وما تحقق من المستهدفات، مع عشر توصيات عالمية ومحلية.",
    "en": "A deck on SDG 13 and 15: ten years of measurement between the 2016 and 2026 SDG reports, globally and in Saudi Arabia, comparing targets with delivery, closing with ten global and local recommendations."
   },
   "categories": [
@@ -2801,7 +2801,7 @@
    "en": "Professional office profile: ORE X Mining Exploration"
   },
   "summary": {
-   "ar": "بوستر وصفحة تعريفية لمكتب مهني ضمن مقرر مهارات سوق العمل: تاريخ المكتب وتخصصاته وشركاؤه وآلية عمله وممارساته، مع معرض من مخرجات المسح المغناطيسي بالطائرات المسيّرة.",
+   "ar": "بوستر وصفحة تعريفية لمكتب مهني ضمن مقرر مهارات سوق العمل: تاريخ المكتب وتخصصاته وشركاؤه وآلية عمله وممارساته، مع نماذج من مخرجات المسح المغناطيسي بالدرون.",
    "en": "A poster and one-pager profiling a professional office for the labour-market skills course: history, specialisations, partners, workflow and practices, with a gallery of drone magnetic-survey outputs."
   },
   "categories": [
@@ -2881,7 +2881,7 @@
    "en": "Al-Jamiah: a local unit that breathes"
   },
   "summary": {
-   "ar": "مخطط سكني بمساحة 22.2 هكتار في قلب جدة، صُمّم ليتجاوب مع حرارة المدينة ورياحها الشمالية، ويجمع الخدمات والمسجد والحدائق في قلب الحي.",
+   "ar": "مخطط سكني بمساحة 22.2 هكتار في وسط جدة، تم تصميمه ليناسب مناخ المدينة ورياحها الشمالية، مع تجميع الخدمات والمسجد والحدائق في وسط الحي.",
    "en": "A 22.2-ha residential local unit in Jeddah designed to respond to heat and northerly winds, with services, the mosque and parks at its heart."
   },
   "categories": [
@@ -2926,7 +2926,7 @@
    {
     "value": "3",
     "label": {
-     "ar": "نماذج مبانٍ",
+     "ar": "نماذج مبان",
      "en": "building types"
     }
    },
@@ -3005,15 +3005,15 @@
    "lon": 39.256
   },
   "problem": {
-   "ar": "أرض أُزيلت ضمن مشاريع الإزالة على طريق مكة القديم قرب الجامعة، تحتاج إعادة تخطيط تراعي مناخ جدة: حرارة عالية، رياح شمالية وشمالية غربية سائدة، وتعرّض للسيول.",
+   "ar": "أرض أزيلت ضمن مشاريع الإزالة على طريق مكة القديم قرب الجامعة، تحتاج إعادة تخطيط تراعي مناخ جدة: حرارة عالية، رياح شمالية وشمالية غربية سائدة، وتعرض للسيول.",
    "en": "A cleared site on Old Makkah Road near the university that needed re-planning for Jeddah's climate: heat, prevailing north/north-west winds and flash-flood exposure."
   },
   "method": {
-   "ar": "قراءة الموقع والمناخ (الرياح، الحرارة، الأمطار، الشمس، المناسيب) ثم ترجمتها إلى أربعة قرارات: التوجيه، المواد، التصريف، والظل. تطوّرت الفكرة على ثلاث مراحل من رسم يدوي إلى محور قطري يشبه الرقم 8 يربط الحدائق.",
+   "ar": "قراءة الموقع والمناخ (الرياح، الحرارة، الأمطار، الشمس، المناسيب) ثم ترجمتها إلى أربعة قرارات: التوجيه، المواد، التصريف، والظل. تطورت الفكرة على ثلاث مراحل من رسم يدوي إلى محور قطري يشبه الرقم 8 يربط الحدائق.",
    "en": "Site and climate reading (wind, heat, rain, sun, levels) translated into four decisions: orientation, materials, drainage and shade. The concept evolved in three stages from a hand sketch to a figure-8 diagonal axis linking the parks."
   },
   "result": {
-   "ar": "شوارع متدرجة بعروض 10 و15 و20 م، نسبة بناء 70%، ثلاثة نماذج مبانٍ (مستطيل، شبه مربع، سداسي) تلتف حول الحدائق، وخدمات ومسجد جامع في القلب. التقرير الكامل 42 صفحة.",
+   "ar": "شوارع متدرجة بعروض 10 و15 و20 م، نسبة بناء 70%، ثلاثة نماذج مبان (مستطيل، شبه مربع، سداسي) تلتف حول الحدائق، وخدمات ومسجد جامع في القلب. التقرير الكامل 42 صفحة.",
    "en": "Hierarchical streets of 10/15/20 m, 70% building ratio, three building types (rectangular, near-square, hexagonal) wrapped around parks, with services and the main mosque at the centre. Full report: 42 pages."
   },
   "summaryDriveId": "1LJyuhr7sB-0GQ97VGfaKaXgf3AopIxuv",
@@ -3039,7 +3039,7 @@
    "en": "Image of the City: Obhur waterfront"
   },
   "summary": {
-   "ar": "تطبيق عناصر لينش الخمسة على ممشى الواجهة البحرية في شرم أبحر: رصد ميداني بـ 351 صورة بموقع GPS و9 مقاطع 360°، قاعدة GIS، تحليل الظل والضوضاء والرؤية، ومصفوفة موزونة مع توصيات لتعزيز الصورة الذهنية.",
+   "ar": "تطبيق عناصر لينش الخمسة على ممشى الواجهة البحرية في شرم أبحر: رصد ميداني شمل 351 صورة بإحداثيات GPS و9 مقاطع 360°، وقاعدة بيانات GIS، وتحليل الظل والضوضاء والرؤية، ومصفوفة تقييم موزونة، مع توصيات لتحسين الصورة الذهنية للموقع.",
    "en": "Lynch's five elements applied to the Obhur Creek waterfront promenade: a field survey with 351 GPS-tagged photos and nine 360° sections, a GIS base, shade/noise/visibility studies and a weighted legibility matrix with recommendations."
   },
   "categories": [
@@ -3097,7 +3097,7 @@
    {
     "value": "17%",
     "label": {
-     "ar": "ظل الممشى عصراً صيفاً",
+     "ar": "ظل الممشى عصرا صيفا",
      "en": "summer afternoon shade"
     }
    }
@@ -3610,11 +3610,11 @@
   "featured": true,
   "added": "2026-10-23",
   "title": {
-   "ar": "مجاورة سكنية تدور حول النقل (TOD)",
+   "ar": "مجاورة سكنية موجهة بالنقل (TOD)",
    "en": "Transit-oriented residential neighbourhood (TOD)"
   },
   "summary": {
-   "ar": "تصميم حي بمبادئ التنمية الموجّهة بالنقل: كثافة حول المحطات، شبكة مشاة ودراجات، ومركبات PRT ذاتية بدل الاعتماد الكلي على السيارة.",
+   "ar": "تصميم حي بمبادئ التنمية الموجهة بالنقل: كثافة حول المحطات، شبكة مشاة ودراجات، ومركبات PRT ذاتية القيادة لتقليل الاعتماد على السيارة.",
    "en": "A neighbourhood designed on TOD principles: density around stations, a walking and cycling network, and autonomous PRT vehicles instead of full car dependence."
   },
   "categories": [
@@ -3627,7 +3627,7 @@
   "year": 2026,
   "status": "completed",
   "role": {
-   "ar": "عضو فريق من ستة طلاب: صمّمت المنطقة الفرعية رقم 2 (الركن الشمالي الشرقي) وشاركت في المخطط العام ودليل PRT",
+   "ar": "عضو فريق من ستة طلاب: صممت المنطقة الفرعية رقم 2 (الركن الشمالي الشرقي) وشاركت في المخطط العام ودليل PRT",
    "en": "Member of a six-student team: designed sub-area 2 (north-east corner) and contributed to the master plan and PRT guide"
   },
   "team": {
@@ -3741,15 +3741,15 @@
   ],
   "links": [],
   "problem": {
-   "ar": "كيف نصمم مجاورة بمساحة 168 هكتاراً لنحو 40 ألف نسمة دون أن تكون السيارة الخاصة هي الوسيلة الوحيدة؟",
+   "ar": "كيف نصمم مجاورة بمساحة 168 هكتارا لنحو 40 ألف نسمة بحيث لا تكون السيارة الخاصة هي الوسيلة الوحيدة؟",
    "en": "How to design a 168-ha neighbourhood for ~40,000 residents without the private car as the only mode?"
   },
   "method": {
-   "ar": "أربع غايات وثمانية مبادئ TOD (المشي، الدراجات، الربط، النقل العام، المزيج، التكثيف، التضام، التحول). قُسّم المخطط إلى ست مناطق فرعية، صمّم كل طالب واحدة، وتلتقي كلها على شبكة PRT واحدة.",
+   "ar": "أربع غايات وثمانية مبادئ TOD (المشي، الدراجات، الربط، النقل العام، المزيج، التكثيف، التضام، التحول). قسم المخطط إلى ست مناطق فرعية، صمم كل طالب واحدة، وتلتقي كلها على شبكة PRT واحدة.",
    "en": "Four goals and the eight TOD principles (walk, cycle, connect, transit, mix, densify, compact, shift). The plan was split into six sub-areas, one per student, all meeting on a single PRT network."
   },
   "result": {
-   "ar": "مخطط نهائي بنحو 8,100 وحدة سكنية و240 نسمة/هكتار و195 خدمة، ومحطات PRT في قلب الحي. منطقتي (25 هكتاراً): 66 مبنى و1,188 وحدة حول ساحة مركزية وحدائق متصلة، وشارع رئيسي يعطي 12 م للمشاة والدراجات مقابل 8 م للسيارات.",
+   "ar": "مخطط نهائي بنحو 8,100 وحدة سكنية و240 نسمة/هكتار و195 خدمة، ومحطات PRT في وسط الحي. منطقتي (25 هكتارا): 66 مبنى و1,188 وحدة حول ساحة مركزية وحدائق متصلة، وشارع رئيسي يعطي 12 م للمشاة والدراجات مقابل 8 م للسيارات.",
    "en": "Final plan of ~8,100 units, 240 p/ha and 195 services with PRT stations at the core. My sub-area (25 ha): 66 buildings and 1,188 units around a central square and linked parks; the main street gives 12 m to pedestrians/cyclists versus 8 m to cars."
   },
   "summaryDriveId": "1t2pcqKFIEKb0QXIB8SumUbpX8h-jm7xW",
@@ -3771,7 +3771,7 @@
   "featured": true,
   "added": "2026-10-23",
   "title": {
-   "ar": "هاكاثون الخبر: نعيد وصل الحي ببحره",
+   "ar": "هاكاثون الخبر: ربط الحي بالواجهة البحرية",
    "en": "Khobar hackathon: reconnecting the district to its sea"
   },
   "summary": {
@@ -3894,15 +3894,15 @@
    "lon": 50.21
   },
   "problem": {
-   "ar": "ضعف الترابط العمراني والحركي بين وسط المدينة والكورنيش بسبب طريق شرياني بعرض 80 م يعطي الأولوية للسيارة؛ والجذر، بتحليل «لماذا» الخمس، رؤية تخطيطية وظيفية بحتة لا تقوم على مدينة صديقة للمشاة.",
+   "ar": "ضعف الترابط العمراني والحركي بين وسط المدينة والكورنيش بسبب طريق شرياني بعرض 80 م يعطي الأولوية للسيارة؛ والسبب الرئيسي حسب تحليل الأسباب الخمسة (5 Whys) أن التخطيط ركز على حركة السيارات أكثر من المشاة.",
    "en": "Weak urban and movement links between the centre and the corniche because of an 80-m car-first arterial; the root cause (five-whys) is a purely functional planning vision rather than a walkable city."
   },
   "method": {
-   "ar": "قراءة الموقع طبقة طبقة، تحليل SWOT على الخريطة، معايير لاختيار المحاور (لا تعطل المداخل، شوارع حيوية، استثمار الأراضي الفضاء، توزيع متوازن)، ثم تقييم ثلاثة بدائل بستة معايير من 5: معابر سطحية 25/30، ممر معلق ونفق 23/30، جسر مشاة 21/30.",
+   "ar": "تحليل طبقات الموقع، وتحليل SWOT على الخريطة، معايير لاختيار المحاور (لا تعطل المداخل، شوارع حيوية، استثمار الأراضي الفضاء، توزيع متوازن)، ثم تقييم ثلاثة بدائل بستة معايير من 5: معابر سطحية 25/30، ممر معلق ونفق 23/30، جسر مشاة 21/30.",
    "en": "Layered site reading, mapped SWOT, criteria for choosing the axes, then three alternatives scored on six criteria: at-grade crossings 25/30, deck and tunnel 23/30, pedestrian bridge 21/30."
   },
   "result": {
-   "ar": "البديل المختار: أربعة محاور مشاة نحو البحر، بولاردات هيدروليكية تحوّل شارع الكورنيش إلى ممشى في نهاية الأسبوع، أرصفة 3–4 م، عبور مرتفع عند التقاطعات، وتشجير خطي. الأثر المقدّر من الفريق: اتصالية ×4 و20 ألف م² مسارات مشاة.",
+   "ar": "البديل المختار: أربعة محاور مشاة نحو البحر، حواجز متحركة (Bollards) تحول شارع الكورنيش إلى ممشى في نهاية الأسبوع، أرصفة 3–4 م، عبور مرتفع عند التقاطعات، وتشجير خطي. الأثر المقدر من الفريق: مضاعفة الترابط 4 مرات، و20 ألف م² من مسارات المشاة.",
    "en": "Chosen alternative: four pedestrian axes to the sea, hydraulic bollards turning the corniche street into a weekend promenade, 3–4 m sidewalks, raised crossings and linear planting. Team-estimated impact: ×4 connectivity and 20,000 m² of pedestrian paths."
   },
   "summaryDriveId": "1DQPjlyteQ6SgVR-7AdPYnvUgWry0mtMm",
@@ -3924,11 +3924,11 @@
   "featured": false,
   "added": "2026-10-23",
   "title": {
-   "ar": "حي الرويس: تجديد بلا محو الهوية",
+   "ar": "حي الرويس: تجديد مع الحفاظ على الهوية",
    "en": "Al-Ruwais: regeneration without erasing identity"
   },
   "summary": {
-   "ar": "نسيج عمراني متدهور وبنية تحتية قاصرة وفراغات عامة قليلة؛ المشروع يعيد تنظيم الحي ويضيف الخدمات والحدائق مع الحفاظ على طابعه المحلي.",
+   "ar": "يعاني الحي من تدهور المباني وضعف البنية التحتية وقلة الفراغات العامة. المشروع يعيد تنظيم الحي ويضيف الخدمات والحدائق مع الحفاظ على طابعه المحلي.",
    "en": "A deteriorating fabric with weak infrastructure and few public spaces; the project reorganises the district and adds services and parks while keeping its local character."
   },
   "categories": [
@@ -3968,7 +3968,7 @@
    {
     "value": "34 ألف",
     "label": {
-     "ar": "نسمة تقريباً",
+     "ar": "نسمة تقريبا",
      "en": "residents approx."
     }
    },
@@ -3982,7 +3982,7 @@
    {
     "value": "76.5%",
     "label": {
-     "ar": "من المباني حُفظت في منطقتنا",
+     "ar": "من المباني حفظت في منطقتنا",
      "en": "buildings kept in our area"
     }
    }
@@ -4075,15 +4075,15 @@
    "lon": 39.17
   },
   "problem": {
-   "ar": "حي سكني بنسبة 80.4% إيجار، مبانٍ متوسطة الحالة في الوسط، طرق داخلية مختنقة، تكدس نفايات في الأراضي الفضاء، وضعف إنارة وتشجير.",
+   "ar": "حي سكني بنسبة 80.4% إيجار، مبان متوسطة الحالة في الوسط، طرق داخلية مختنقة، تكدس نفايات في الأراضي الفضاء، وضعف إنارة وتشجير.",
    "en": "A largely rental district (80.4%), mid-condition buildings at the core, congested internal streets, waste on vacant land, poor lighting and greenery."
   },
   "method": {
-   "ar": "مسح ميداني واستبيان وعدّ مروري (6,210 مركبة/س على طريق المدينة)، ثم تحليل رباعي موقّع على الخريطة، وثلاثة قرارات للمباني: إزالة، ترميم، إعادة إعمار.",
+   "ar": "مسح ميداني واستبيان وعد مروري (6,210 مركبة/س على طريق المدينة)، ثم تحليل رباعي موقع على الخريطة، وثلاثة قرارات للمباني: إزالة، ترميم، إعادة إعمار.",
    "en": "Field survey, questionnaire and traffic counts (6,210 veh/h on Madinah Road), a mapped SWOT, and three building decisions: demolish, restore, rebuild."
   },
   "result": {
-   "ar": "خدمات أكثر (17 حديقة جديدة) وارتفاعات تتدرج 4–12 دوراً نحو الواجهة البحرية، وشارع السيد ممراً عمرانياً. في منطقة مجموعتنا حُفظ 76.5% من المباني وأُزيل 23.5% لصالح الفراغات والخدمات، مع ممشى ومسار دراجات في كل اتجاه.",
+   "ar": "خدمات أكثر (17 حديقة جديدة) وارتفاعات تتدرج 4–12 دورا نحو الواجهة البحرية، وتطوير شارع السيد كمحور عمراني. في منطقة مجموعتنا حفظ 76.5% من المباني وأزيل 23.5% لصالح الفراغات والخدمات، مع ممشى ومسار دراجات في كل اتجاه.",
    "en": "More services (17 new parks), heights stepping 4–12 floors towards the waterfront, Al-Sayed Street as an urban corridor. In our group's area 76.5% of buildings were kept and 23.5% removed for open space and services, with walking and cycling paths in each direction."
   },
   "summaryDriveId": "1Chi9gu2tLxeRmsL-uD10hdUBpsiPgIVb",
@@ -4105,11 +4105,11 @@
   "featured": false,
   "added": "2026-10-23",
   "title": {
-   "ar": "حي الأمير فواز: قراءة حي من الداخل",
+   "ar": "حي الأمير فواز: المسح العمراني",
    "en": "Prince Fawaz district: reading a district from within"
   },
   "summary": {
-   "ar": "مسح ميداني شامل لجزء من الحي: كل قطعة وكل مبنى، مقابلات مع الأسر، عدّ للحركة المرورية، وقراءة لصورته البصرية.",
+   "ar": "مسح ميداني شامل لجزء من الحي: يشمل القطع والمباني، ومقابلات الأسر، والعد المروري، والتحليل البصري.",
    "en": "A comprehensive field survey of part of the district: every plot and building, household interviews, traffic counts and a visual reading."
   },
   "categories": [
@@ -4141,7 +4141,7 @@
    {
     "value": "176",
     "label": {
-     "ar": "قطعة أرض مُسحت",
+     "ar": "قطعة أرض مسحت",
      "en": "plots surveyed"
     }
    },
@@ -4155,7 +4155,7 @@
    {
     "value": "88%",
     "label": {
-     "ar": "حدائق مخططة لم تُنفّذ",
+     "ar": "حدائق مخططة لم تنفذ",
      "en": "planned parks not built"
     }
    },
@@ -4226,11 +4226,11 @@
    "lon": 39.27
   },
   "method": {
-   "ar": "أربعة مسوح: عمراني (176 قطعة، 13 تحليلاً)، اقتصادي واجتماعي (90 أسرة و321 فرداً)، مروري (562 موقفاً، 29 تقاطعاً، أوقات الذروة الأربع)، وبصري (خط السماء والطرز ونطاقات الخدمة).",
+   "ar": "أربعة مسوح: عمراني (176 قطعة، 13 تحليلا)، اقتصادي واجتماعي (90 أسرة و321 فردا)، مروري (562 موقفا، 29 تقاطعا، أوقات الذروة الأربع)، وبصري (خط السماء والطرز ونطاقات الخدمة).",
    "en": "Four surveys: urban (176 plots, 13 analyses), socio-economic (90 households, 321 people), traffic (562 parking spaces, 29 junctions, four peaks) and visual (skyline, styles, service catchments)."
   },
   "result": {
-   "ar": "82% استعمال سكني و81% مبانٍ قديمة بحالة ممتازة غالباً؛ 88% من الحدائق المخططة لم تُنشأ؛ منطقة العمائر الجنوبية بلا مواقف؛ و71% غير راضين عن الطرق بسبب الحفريات. التوصيات: إكمال الحدائق، مواقف نظامية، صيانة الشوارع، ورفع الوعي المالي للأسر.",
+   "ar": "82% استعمال سكني و81% مبان قديمة بحالة ممتازة غالبا؛ 88% من الحدائق المخططة لم تنشأ؛ منطقة العمائر الجنوبية بلا مواقف؛ و71% غير راضين عن الطرق بسبب الحفريات. التوصيات: إكمال الحدائق، مواقف نظامية، صيانة الشوارع، ورفع الوعي المالي للأسر.",
    "en": "82% residential and 81% older buildings mostly in excellent condition; 88% of planned parks never built; the southern apartment zone has no parking; 71% dissatisfied with roads due to works. Recommendations: complete the parks, formal parking, street maintenance and household financial awareness."
   },
   "summaryDriveId": "1Y01J8rD4V2YtoYUjGscWjKdu4e43DLGi",
@@ -4252,11 +4252,11 @@
   "featured": false,
   "added": "2026-10-23",
   "title": {
-   "ar": "بلوك سكني مكثّف (معامل بناء 2)",
+   "ar": "بلوك سكني مكثف (معامل بناء 2)",
    "en": "Dense residential block (FAR 2)"
   },
   "summary": {
-   "ar": "تمرين تصميم على قطعة 100×100 م: استيعاب 77 وحدة سكنية مع استعمالات أخرى، وترك معظم الأرض مفتوحة للمشاة والخضرة.",
+   "ar": "تمرين تصميم على قطعة 100×100 م: استيعاب 77 وحدة سكنية مع استعمالات أخرى، وترك معظم الأرض مفتوحة للمشاة والمساحات الخضراء.",
    "en": "A design exercise on a 100×100 m plot: fitting 77 units plus other uses while leaving most of the ground open for pedestrians and greenery."
   },
   "categories": [
@@ -4346,11 +4346,11 @@
   ],
   "links": [],
   "method": {
-   "ar": "الكثافة ترتفع بالارتفاع لا بالانتشار: نوعان من المباني بمسطح 210 م² للدور حول ساحة مركزية حرة، ومحاور مشاة تربط المداخل بالساحة من كل الجهات.",
+   "ar": "زيادة الكثافة بالارتفاع وليس بالتوسع الأفقي: نوعان من المباني بمسطح 210 م² للدور حول ساحة مركزية حرة، ومحاور مشاة تربط المداخل بالساحة من كل الجهات.",
    "en": "Density goes up, not out: two building types of 210 m² per floor around a free central square, with pedestrian axes linking every entrance to it."
   },
   "result": {
-   "ar": "معامل بناء 2 ونسبة تغطية 0.37: المباني تغطي ثلث الأرض تقريباً و62.7% من القطعة مفتوحة (مشاة 17.4%، خضرة 25.7%، مواقف 19.5%). إجمالي مسطحات البناء 20,060 م².",
+   "ar": "معامل بناء 2 ونسبة تغطية 0.37: المباني تغطي ثلث الأرض تقريبا و62.7% من القطعة مفتوحة (مشاة 17.4%، مساحات خضراء 25.7%، مواقف 19.5%). إجمالي مسطحات البناء 20,060 م².",
    "en": "FAR 2 with 0.37 coverage: buildings cover about a third, 62.7% of the plot is open (paths 17.4%, green 25.7%, parking 19.5%). Total floor area 20,060 m²."
   },
   "summaryDriveId": "1MkD4pI6IFhtUPhnsyyjmBMBltlnDikLj",
@@ -4379,7 +4379,7 @@
    "en": "Quiet residential block (FAR 0.7)"
   },
   "summary": {
-   "ar": "القطعة نفسها 100×100 م بكثافة أقل: 20 وحدة سكنية في مبانٍ منخفضة تلتف حول ساحة خضراء ومسار مشاة متفرع.",
+   "ar": "القطعة نفسها 100×100 م بكثافة أقل: 20 وحدة سكنية في مبان منخفضة تلتف حول ساحة خضراء ومسار مشاة متفرع.",
    "en": "The same 100×100 m plot at lower density: 20 units in low buildings wrapped around a green square with a branching path."
   },
   "categories": [
@@ -4469,11 +4469,11 @@
   ],
   "links": [],
   "method": {
-   "ar": "ثلاثة نماذج مبانٍ بعمق 18–19 م، سكني بالكامل (6,760 م²)، ومسار مشاة واحد متفرع يجمع كل المداخل في ساحة وسطى.",
+   "ar": "ثلاثة نماذج مبان بعمق 18–19 م، سكني بالكامل (6,760 م²)، ومسار مشاة واحد متفرع يجمع كل المداخل في ساحة وسطى.",
    "en": "Three building types 18–19 m deep, fully residential (6,760 m²), and one branching path gathering every entrance into a central square."
   },
   "result": {
-   "ar": "معامل بناء 0.7 ونسبة تغطية 0.45 — أعلى من السيناريو المكثف رغم بناء أقل لأن المباني منخفضة وممتدة؛ ثلث الأرض خضرة (32.5%) والمواقف أقل من 7%.",
+   "ar": "معامل بناء 0.7 ونسبة تغطية 0.45 — أعلى من السيناريو المكثف رغم بناء أقل لأن المباني منخفضة وممتدة؛ ثلث الأرض مساحات خضراء (32.5%) والمواقف أقل من 7%.",
    "en": "FAR 0.7 with 0.45 coverage — higher than the dense scenario despite less floor area, because the buildings are low and spread; a third of the plot is green (32.5%) and parking under 7%."
   },
   "summaryDriveId": "18vg8wyk1d23iyuYwDZ3RhivUKu5jKdnd",
@@ -4502,7 +4502,7 @@
    "en": "Asir architecture & Hawra village"
   },
   "summary": {
-   "ar": "عملان عن المكان نفسه: قراءة لهوية العمارة الجبلية بالحجر والطين والخشب، ثم قرية الهورة في جبال بللسمر نموذجاً للسياحة القائمة على الطبيعة والتراث.",
+   "ar": "عملان عن منطقة عسير: الأول يحلل هوية العمارة الجبلية بالحجر والطين والخشب، والثاني يقدم قرية الهورة في جبال بللسمر كنموذج للسياحة الطبيعية والتراثية.",
    "en": "Two works on the same place: a reading of mountain architecture in stone, mud and wood, then Hawra village in the Ballasmar mountains as a nature-and-heritage tourism model."
   },
   "categories": [
@@ -4536,7 +4536,7 @@
    {
     "value": "4",
     "label": {
-     "ar": "مبانٍ حُللت واجهاتها",
+     "ar": "مبان حللت واجهاتها",
      "en": "facades analysed"
     }
    },
@@ -4607,11 +4607,11 @@
    "lon": 42.28
   },
   "method": {
-   "ar": "تحليل أربعة مبانٍ في رجال ألمع والمجاردة: نسبة العرض إلى الارتفاع، نسبة الحجر إلى الفراغ (8.9–15% فراغ)، والتقسيم الثلاثي للواجهة (قاعدة سميكة، وسط بنوافذ مزخرفة، تاج من الشرفات المسننة). ثم قراءة الهورة: موقعها على الكنتور ومواقعها التراثية الأربعة ومواسمها.",
+   "ar": "تحليل أربعة مبان في رجال ألمع والمجاردة: نسبة العرض إلى الارتفاع، نسبة الحجر إلى الفراغ (8.9–15% فراغ)، والتقسيم الثلاثي للواجهة (قاعدة سميكة، وسط بنوافذ مزخرفة، تاج من الشرفات المسننة). ثم دراسة الهورة: موقعها على خطوط الكنتور، ومواقعها التراثية الأربعة، والمواسم المناسبة لزيارتها.",
    "en": "Analysis of four buildings in Rijal Almaa and Al-Majardah: width-to-height, stone-to-void (8.9–15% void) and the tripartite facade. Then Hawra: its contour setting, four heritage sites and four seasons."
   },
   "result": {
-   "ar": "تحديد عناصر الهوية العسيرية القابلة للترجمة بمواد اليوم، واقتراح الهورة وجهة سياحة مستدامة: بئران (110 و120 سنة)، مطحنة (90 سنة)، ومدرجات زراعية على مسار زيارة واحد.",
+   "ar": "تحديد عناصر الهوية العسيرية التي يمكن تطبيقها بمواد حديثة، واقتراح الهورة كوجهة سياحية مستدامة: بئران (110 و120 سنة)، مطحنة (90 سنة)، ومدرجات زراعية على مسار زيارة واحد.",
    "en": "Identified Asiri identity elements translatable into today's materials, and proposed Hawra as a sustainable destination: two wells (110 and 120 years), a mill (90 years) and terraces on one visitor route."
   },
   "summaryDriveId": "1Yr0t_LHgKdYgY8D_16PLkwpPvWcw13-2",
@@ -4634,11 +4634,11 @@
   "featured": false,
   "added": "2026-10-23",
   "title": {
-   "ar": "بوستر A1: قرية الهورة الأثرية نموذجاً للسياحة المتكاملة",
+   "ar": "بوستر A1: قرية الهورة الأثرية كنموذج للسياحة المتكاملة",
    "en": "A1 poster: Hawra heritage village as an integrated-tourism model"
   },
   "summary": {
-   "ar": "قرية جبلية يلتقي فيها التاريخ والطبيعة والآثار والجيولوجيا. البوستر يقرأ موقعها ومواقعها التراثية ومناخها، ويقترحها وجهة سياحة مستدامة.",
+   "ar": "قرية جبلية تجمع بين التاريخ والطبيعة والآثار والجيولوجيا. يحلل البوستر موقعها ومناخها ومواقعها التراثية، ويقترحها كوجهة سياحية مستدامة.",
    "en": "A mountain village where history, nature, archaeology and geology meet. The poster reads its setting, heritage sites and climate and proposes it as a sustainable destination."
   },
   "categories": [
@@ -4741,7 +4741,7 @@
    "en": "Boundary map on 1-m contours, an aerial view of the four sites, and a climate table defining each season's experience."
   },
   "result": {
-   "ar": "الماء والحبوب والزراعة على مسافة مشي داخل القرية: المدرجات تربط المواقع في مسار واحد، والقرية تستقبل الزوار طوال السنة.",
+   "ar": "المواقع التراثية قريبة من بعضها ويمكن زيارتها مشيا عبر المدرجات الزراعية في مسار واحد، والقرية مناسبة للزيارة طوال السنة.",
    "en": "Water, grain and farming within walking distance: terraces link the sites on one route and the village welcomes visitors year-round."
   },
   "summaryDriveId": "1jSr1iaPQkm9RNKfAYtdtd6PD-MUYaoLB",
@@ -4771,7 +4771,7 @@
    "en": "Al-Balad: historic Jeddah before and after regeneration"
   },
   "summary": {
-   "ar": "بوستر يقارن حال جدة التاريخية قبل برنامج التجديد الحضري وبعده، بصور التقطتها بنفسي في الموقع.",
+   "ar": "بوستر يقارن وضع جدة التاريخية قبل برنامج التجديد الحضري وبعده، بصور التقطتها بنفسي في الموقع.",
    "en": "A poster comparing historic Jeddah before and after the regeneration programme, with my own site photography."
   },
   "categories": [
@@ -4805,7 +4805,7 @@
    {
     "value": "600+",
     "label": {
-     "ar": "مبنى تاريخي رُمّم",
+     "ar": "مبنى تاريخي رمم",
      "en": "historic buildings restored"
     }
    },
@@ -4822,7 +4822,7 @@
    {
     "src": "media/posters/poster-albalad.webp",
     "caption": {
-     "ar": "البوستر كاملاً (A3)",
+     "ar": "البوستر كاملا (A3)",
      "en": "Full poster (A3)"
     }
    }
@@ -4870,11 +4870,11 @@
    "lon": 39.1863
   },
   "problem": {
-   "ar": "قبل التطوير: رواشين متهالكة، مبانٍ مهددة بالانهيار، ضعف المياه والصرف والإنارة، واستثمار سياحي قليل.",
+   "ar": "قبل التطوير: رواشين متهالكة، مبان مهددة بالانهيار، ضعف المياه والصرف والإنارة، واستثمار سياحي قليل.",
    "en": "Before: decaying rawashin, buildings at risk of collapse, weak utilities and lighting, little tourism investment."
   },
   "result": {
-   "ar": "بعد برنامج تطوير جدة التاريخية: ترميم أكثر من 600 مبنى تاريخي، تحسين الشبكات، مسارات مشاة وساحات، ومتاحف ومقاهٍ تحافظ على لغة المكان. ملاحظتي: المحل الجديد الذي يُصمَّم بلغة المكان يصير جزءاً من المشهد لا دخيلاً عليه.",
+   "ar": "بعد برنامج تطوير جدة التاريخية: ترميم أكثر من 600 مبنى تاريخي، تحسين الشبكات، مسارات مشاة وساحات، ومتاحف ومقاه تحافظ على طابع المكان. ملاحظتي: المباني الجديدة التي تحترم الطابع التاريخي تنسجم مع المنطقة.",
    "en": "After the programme: 600+ historic buildings restored, better networks, walkways and squares, and museums and cafés that keep the place's language. My observation: a new shop designed in the local idiom becomes part of the scene, not an intruder."
   },
   "summaryDriveId": "11_RhAQogRXMl4OqtT3I4JRbaqLyiy6Ve",
@@ -4884,7 +4884,7 @@
    "onRequest": true,
    "pages": 1,
    "note": {
-    "ar": "البوستر كاملاً بجودة الطباعة.",
+    "ar": "البوستر كاملا بجودة الطباعة.",
     "en": "The full poster at print quality."
    },
    "email": "farisx2002x@gmail.com"
@@ -4901,7 +4901,7 @@
    "en": "From sky to map: a UAV survey office profile"
   },
   "summary": {
-   "ar": "دراسة لمكتب سعودي متخصص في المسح الجوي: كيف يجمع البيانات بالطائرات المسيّرة، وكيف يحوّلها إلى خرائط ونماذج ثلاثية الأبعاد وتقارير.",
+   "ar": "دراسة لمكتب سعودي متخصص في المسح الجوي: كيف يجمع البيانات بالدرون، وكيف يحولها إلى خرائط ونماذج ثلاثية الأبعاد وتقارير.",
    "en": "A profile of a Saudi aerial-survey office: how it collects data with UAVs and turns it into maps, 3D models and reports."
   },
   "categories": [
@@ -4984,7 +4984,7 @@
    "en": "Three stages from field to deliverables: capture (cameras, LiDAR, thermal, spectral and magnetic sensors), processing (GNSS corrections, photogrammetry, GIS fusion) and outputs (KMZ, SHP, GeoTIFF)."
   },
   "result": {
-   "ar": "ستة مجالات تخصص (المسح الجوي، الأثري، الجيولوجيا والتعدين، الرصد البيئي، النمذجة ثلاثية الأبعاد، التخطيط والبنية التحتية) ولماذا تهم المخطط: بيانات أساس دقيقة وسريعة لأي دراسة موقع.",
+   "ar": "ستة مجالات تخصص (المسح الجوي، الأثري، الجيولوجيا والتعدين، الرصد البيئي، النمذجة ثلاثية الأبعاد، التخطيط والبنية التحتية) وفائدتها للمخطط: بيانات أساسية دقيقة وسريعة لأي دراسة موقع.",
    "en": "Six specialisms and why they matter to a planner: fast, accurate base data for any site study."
   },
   "summaryDriveId": "1yrevi3T6Dc6Ac7WGebHNT_dv5m9hmC4Y",
@@ -5011,7 +5011,7 @@
    "en": "Water saving in residential environments"
   },
   "summary": {
-   "ar": "أربعة محاور تقلل استهلاك المياه في الحي: أدوات الصرف المنزلي، المياه المعالجة، الري الذكي، وإعادة استخدام المياه الرمادية.",
+   "ar": "أربعة محاور تقلل استهلاك المياه في الحي: الأدوات الصحية الموفرة، المياه المعالجة، الري الذكي، وإعادة استخدام المياه الرمادية.",
    "en": "Four levers that cut neighbourhood water use: efficient fixtures, treated water, smart irrigation and greywater reuse."
   },
   "categories": [
@@ -5094,7 +5094,7 @@
    "en": "Review of official references (MEWA, Saudi Building Code, FAO, GORD) to estimate each lever's effect, then linking technology with regulation and awareness."
   },
   "result": {
-   "ar": "وفورات مرجعية: أدوات الصرف حتى 50%، المياه المعالجة 30%، الري بالتنقيط 60%، والمياه الرمادية 50–70% من صرف البيت. توصيات: تعميم الأدوات الموفرة، نباتات محلية كالسدر والأثل، فصل تام لشبكة المياه المعالجة، وحملات توعية.",
+   "ar": "نسب التوفير حسب المراجع: الأدوات الصحية حتى 50%، المياه المعالجة 30%، الري بالتنقيط 60%، والمياه الرمادية 50–70% من صرف البيت. توصيات: تعميم الأدوات الموفرة، نباتات محلية كالسدر والأثل، فصل تام لشبكة المياه المعالجة، وحملات توعية.",
    "en": "Reference savings: fixtures up to 50%, treated water 30%, drip irrigation 60%, greywater 50–70% of household discharge. Recommendations: efficient fixtures, native plants, full separation of treated-water networks and awareness campaigns."
   },
   "summaryDriveId": "1fQ18zDcBorEIcLmLwGKabw-7rUC62zV1",
@@ -5116,11 +5116,11 @@
   "featured": false,
   "added": "2026-10-23",
   "title": {
-   "ar": "رفع فراغ حضري باليد: من القياس إلى المجسم",
+   "ar": "رفع فراغ حضري يدويا: من القياس إلى الرسم",
    "en": "Hand survey of an urban space: from measurement to model"
   },
   "summary": {
-   "ar": "قياس ورسم الفراغ الخارجي حول مباني كلية الاقتصاد والإدارة ومعهد الاقتصاد الإسلامي في جامعة الملك عبدالعزيز، في ست لوحات مرسومة يدوياً.",
+   "ar": "قياس ورسم الفراغ الخارجي حول مباني كلية الاقتصاد والإدارة ومعهد الاقتصاد الإسلامي في جامعة الملك عبدالعزيز، في ست لوحات مرسومة يدويا.",
    "en": "Measuring and drawing the outdoor space around the Economics faculty and the Islamic Economics institute at KAU, in six hand-drawn boards."
   },
   "categories": [
@@ -5237,7 +5237,7 @@
    "en": "Photograph → tape measurement → on-site sketch → boards: master plan, site plan, sections and elevations, isometric, oblique, and an enlarged detail."
   },
   "result": {
-   "ar": "قراءة المقياس والقياس الدقيق في الميدان، والتحويل بين المسقط والقطاع والمنظور، وإخراج لوحات بإطار ومعلومات ومقياس موحد.",
+   "ar": "التعامل مع مقياس الرسم والقياس الدقيق في الميدان، والتحويل بين المسقط والقطاع والمنظور، وإخراج لوحات بإطار ومعلومات ومقياس موحد.",
    "en": "Reading scale and measuring precisely in the field, converting between plan, section and perspective, and producing boards with a consistent frame, title block and scale."
   },
   "summaryDriveId": "1-porl1xZOVgfcU8PceL4vXMalBy2FvpT",
@@ -5259,11 +5259,11 @@
   "featured": false,
   "added": "2026-10-23",
   "title": {
-   "ar": "فيلا سكنية: من الخط إلى الإظهار",
+   "ar": "فيلا سكنية: من الرسم إلى الإظهار المعماري",
    "en": "Villa: from line to render"
   },
   "summary": {
-   "ar": "رسم المساقط في AutoCAD، ثم بناء النموذج ثلاثي الأبعاد في Revit، ثم إخراجه بإظهارات واقعية في Lumion على نسختين: أولى ومعدّلة.",
+   "ar": "رسم المساقط في AutoCAD، ثم بناء النموذج ثلاثي الأبعاد في Revit، ثم إخراجه بصور واقعية في Lumion على نسختين: أولى ومعدلة.",
    "en": "Plans in AutoCAD, a 3D model in Revit, then realistic renders in Lumion, in two versions: first and revised."
   },
   "categories": [
@@ -5347,11 +5347,11 @@
   ],
   "links": [],
   "method": {
-   "ar": "ثلاث أدوات، كل واحدة تبني على التي قبلها: مساقط ثنائية الأبعاد ← نموذج BIM بواجهات وقطاعين ومناظير من نموذج واحد ← إظهار بالإضاءة والمواد والتشجير.",
+   "ar": "ثلاث مراحل متتابعة: مساقط ثنائية الأبعاد ← نموذج BIM بواجهات وقطاعين ومناظير من نموذج واحد ← إظهار بالإضاءة والمواد والتشجير.",
    "en": "Three tools, each building on the last: 2D plans → a BIM model with elevations, two sections and perspectives → renders with lighting, materials and planting."
   },
   "result": {
-   "ar": "بيت من دورين مع الحوش والسطح، بنسختين أولى ومعدّلة، في ملف من 34 صفحة.",
+   "ar": "بيت من دورين مع الحوش والسطح، بنسختين أولى ومعدلة، في ملف من 34 صفحة.",
    "en": "A two-storey house with courtyard and roof, in first and revised versions, in a 34-page file."
   },
   "summaryDriveId": "1Tda8luP-7TwI5joWAHFLTX8fBR_H6InD",
@@ -5477,7 +5477,7 @@
    "en": "Madinah GIS database"
   },
   "summary": {
-   "ar": "بناء قاعدة بيانات مكانية تفصيلية للمدينة المنورة كاملة انطلاقاً من قاعدة بيانات الأمانة.",
+   "ar": "بناء قاعدة بيانات مكانية تفصيلية للمدينة المنورة كاملة انطلاقا من قاعدة بيانات الأمانة.",
    "en": "Building a detailed spatial database for all of Madinah from the municipality's database."
   },
   "categories": [
@@ -5524,7 +5524,7 @@
    "en": "Jeddah removals & reclaimed lands"
   },
   "summary": {
-   "ar": "دراسة لعمليات الإزالة في جدة مع التركيز على الأراضي المستعادة وفرص إعادة توظيفها.",
+   "ar": "دراسة لعمليات الإزالة في جدة مع التركيز على الأراضي المستعادة وفرص إعادة تطويرها.",
    "en": "A study of Jeddah's demolitions focusing on reclaimed land and reuse opportunities."
   },
   "categories": [
@@ -5572,7 +5572,7 @@
    "en": "Jeddah taxi-rank prioritisation"
   },
   "summary": {
-   "ar": "تصنيف مواقف عامة وخاصة بفئات A/B/C واختيار خمسة مواقع لكل فئة.",
+   "ar": "تصنيف المواقف العامة والخاصة إلى فئات A وB وC واختيار خمسة مواقع لكل فئة.",
    "en": "Classifying public and private ranks into A/B/C and picking five sites per class."
   },
   "categories": [

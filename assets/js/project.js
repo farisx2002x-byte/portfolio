@@ -1,6 +1,6 @@
 /* ─────────────────────────────────────────────
    صفحة المشروع: project.html?id=…
-   الملخص، الخطوات الثلاث، الموقع (خريطة حية إن وُجدت طبقات)، المعرض،
+   الملخص، الخطوات الثلاث، الموقع (خريطة حية إن وجدت طبقات)، المعرض،
    العرض المصغر، الملفات، الروابط، الأدوات والمهارات، القصة، السابق/التالي.
    ───────────────────────────────────────────── */
 import { boot, state, t, L, has, esc, $, $$, isNew, openModal, injectJsonLd, setMeta, initReveal, drawQR, toast, reduce } from "./core.js";
@@ -55,7 +55,7 @@ function render() {
 
 function initDeck(slides) {
   const d = $("#deck"); if (!d || !slides.length) return; let k = 0; const stage = $(".stage", d), strip = $(".thumbs", d), made = new Map(), dir = state.lang === "ar" ? -1 : 1;
-  /* لا تُحمَّل إلا الشريحة الحالية وجارتاها، مهما كان طول العرض */
+  /* لا تحمل إلا الشريحة الحالية وجارتاها، مهما كان طول العرض */
   const need = (i) => { i = (i + slides.length) % slides.length; if (!made.has(i)) { const im = new Image(); im.decoding = "async"; im.alt = L(slides[i].caption) || `${i + 1}`; im.src = slides[i].src; made.set(i, im); stage.append(im); } return made.get(i); };
   const go = (n) => { k = (n + slides.length) % slides.length; const on = need(k); need(k + 1); need(k - 1); made.forEach((im) => im.classList.toggle("on", im === on)); $$("button", strip).forEach((b, i) => b.setAttribute("aria-current", String(i === k)));
     const b = strip.children[k]; if (b) strip.scrollBy({ left: b.getBoundingClientRect().left + b.offsetWidth / 2 - strip.getBoundingClientRect().left - strip.clientWidth / 2, behavior: "smooth" });

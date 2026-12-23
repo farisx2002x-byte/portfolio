@@ -144,7 +144,7 @@
  {
   "id": "board-far2",
   "title": {
-   "ar": "لوحة بلوك كثافة عالية FAR 2",
+   "ar": "لوحة بلوك سكني عالي الكثافة FAR 2",
    "en": "High-density block board (FAR 2)"
   },
   "kind": "board",
@@ -161,7 +161,7 @@
  {
   "id": "board-far07",
   "title": {
-   "ar": "لوحة بلوك كثافة متوسطة FAR 0.7",
+   "ar": "لوحة بلوك سكني متوسط الكثافة FAR 0.7",
    "en": "Medium-density block board (FAR 0.7)"
   },
   "kind": "board",
@@ -195,7 +195,7 @@
  {
   "id": "boards-urp111",
   "title": {
-   "ar": "سبع لوحات يدوية: رفع ورسم فراغ حضري (كلية الاقتصاد)",
+   "ar": "سبع لوحات يدوية: رفع فراغ حضري ورسمه (كلية الاقتصاد)",
    "en": "Seven hand-drawn boards: urban-space survey & drawing (Economics faculty)"
   },
   "kind": "hand",

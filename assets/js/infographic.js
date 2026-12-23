@@ -1,14 +1,14 @@
 /* ─────────────────────────────────────────────
    إنفوجرافيك: أرقام محسوبة من المحتوى (لا أرقام مكتوبة باليد)، رادار المعايير،
-   خط الرحلة (محطات مترو زمنية)، ملاحة جانبية بالنقاط، وعدّادات ذكية.
-   كل شيء يُشتق من ملفات content/ وقت التشغيل.
+   المسيرة (محطات مترو زمنية)، ملاحة جانبية بالنقاط، وعدادات ذكية.
+   كل شيء يشتق من ملفات content/ وقت التشغيل.
    ───────────────────────────────────────────── */
 import { state, t, L, has, esc, $, $$, reduce, fmtDate } from "./core.js";
 import { cityOf } from "./atlas.js";
 import { MOTIFS, THEMES } from "./themes.js";
 
 const UI = {
-  ar: { now_k: "حالياً", now_h: "أعمل الآن <em>مع</em>", now_lead: "ثلاث جهات بالتوازي مع الدراسة.", ongoing: "مستمر حتى الآن", site: "موقع الشركة", since: "منذ", months: "شهراً", month: "شهر", years: "سنوات", year: "سنة", and: "و", two_years: "سنتان", two_months: "شهران", projects: "مشروعاً", cities: "مدناً على الخريطة", videos: "أعمال مرئية", boards: "بوستراً ولوحة", certs: "شهادة وتكريماً", honors: "تكريماً", tools: "أداة", years: "سنوات نشاط", since: "منذ", journey_k: "خط الرحلة", journey_h: "محطات <em>الرحلة</em>.", journey_lead: "كل محطة تاريخ: دراسة، عمل، تطوع، أو تكريم. مرّر على المحطة لتقرأها.", details: "التفاصيل الكاملة", work: "عمل", study: "دراسة", volunteer: "تطوع", honor: "تكريم", course: "دورة", future: "متوقع", radar_h: "خريطة المعايير", radar_sub: "حجم الدليل لكل معيار: مشاريع وشهادات وخبرات", more: "المزيد", less: "أقل", now: "الآن" },
+  ar: { now_k: "حاليا", now_h: "أعمل الآن <em>مع</em>", now_lead: "ثلاث جهات إلى جانب الدراسة.", ongoing: "مستمر حتى الآن", site: "موقع الشركة", since: "منذ", months: "شهرا", month: "شهر", years: "سنوات", year: "سنة", and: "و", two_years: "سنتان", two_months: "شهران", projects: "مشروعا", cities: "مدنا على الخريطة", videos: "أعمال مرئية", boards: "بوسترا ولوحة", certs: "شهادة وتكريما", honors: "تكريما", tools: "أداة", years: "سنوات نشاط", since: "منذ", journey_k: "المسيرة", journey_h: "المسيرة <em>الدراسية والمهنية</em>.", journey_lead: "الدراسة والعمل والتطوع والتكريم بالترتيب الزمني. اختر أي محطة لقراءة تفاصيلها.", details: "التفاصيل الكاملة", work: "عمل", study: "دراسة", volunteer: "تطوع", honor: "تكريم", course: "دورة", future: "متوقع", radar_h: "خريطة المعايير", radar_sub: "عدد المشاريع والشهادات والخبرات في كل مجال", more: "المزيد", less: "أقل", now: "الآن" },
   en: { now_k: "Now", now_h: "Currently working <em>with</em>", now_lead: "Three organisations alongside my studies.", ongoing: "ongoing", site: "Company website", since: "since", months: "months", month: "month", years: "years", year: "year", and: "and", two_years: "2 years", two_months: "2 months", projects: "projects", cities: "cities on the map", videos: "video works", boards: "posters & boards", certs: "certificates & honours", honors: "honours", tools: "tools", years: "years active", since: "since", journey_k: "The journey line", journey_h: "Stations of <em>the journey</em>.", journey_lead: "Every station is a date: study, work, volunteering or an honour. Hover a station to read it.", details: "Full details", work: "work", study: "study", volunteer: "volunteer", honor: "honour", course: "course", future: "expected", radar_h: "Criteria map", radar_sub: "Evidence per criterion: projects, certificates, experience", more: "more", less: "less", now: "now" },
 };
 const s = (k) => (UI[state.lang] || UI.ar)[k];
@@ -41,7 +41,7 @@ export function heroNumsHtml(c) {
   return `<div class="hero-nums rv">${ns.map((n) => `<span><b class="mono" data-count="${n.v}">0</b> ${esc(s(n.k))}</span>`).join('<i class="sep"></i>')}</div>`;
 }
 
-/* ═══ العدّادات: تعمل عند الظهور، وتفهم الفواصل والنسب ═══ */
+/* ═══ العدادات: تعمل عند الظهور، وتفهم الفواصل والنسب ═══ */
 export function initCounters(root = document) {
   const els = $$("[data-count]", root); if (!els.length) return;
   const run = (el) => { if (el.dataset.done) return; el.dataset.done = "1"; const raw = String(el.dataset.count); const m = /^([^\d-]*)(-?[\d,]*\.?\d+)(.*)$/.exec(raw.trim()); if (!m) { el.textContent = raw; return; }
@@ -76,7 +76,7 @@ export function radarHtml(groups, graph) {
       <text class="rc mono" x="${cx}" y="${cy + 4}" text-anchor="middle">${vals.reduce((a, b) => a + b, 0)}</text></svg></div>`;
 }
 
-/* ═══ خط الرحلة ═══ */
+/* ═══ المسيرة ═══ */
 const KIND = { job: "work", training: "work", freelance: "work", volunteer: "volunteer", honors: "honor", professional: "course", planning: "course", language: "course", other: "course", edu: "study" };
 export function journeyItems(c) {
   const items = [];
@@ -114,7 +114,7 @@ export function initJourney(c) {
   const show = (i) => { const it = items[i]; if (!it) return; $$(".st", root).forEach((g) => g.classList.toggle("on", +g.dataset.j === i)); card.hidden = false; card.className = `journey-card in jc-${it.kind}`;
     card.innerHTML = `<div class="jc-k mono">${esc(fmtDate(it.d))}${it.end ? ` → ${esc(it.end === "present" ? s("now") : fmtDate(it.end))}` : ""} · ${esc(s(it.kind))}</div><h4>${esc(it.title)}</h4>${it.org ? `<div class="jc-o">${esc(it.org)}</div>` : ""}${it.sum ? `<p>${esc(it.sum)}</p>` : ""}`; };
   $$(".st", root).forEach((g) => { g.addEventListener("pointerenter", () => show(+g.dataset.j)); g.addEventListener("focus", () => show(+g.dataset.j)); g.addEventListener("click", () => show(+g.dataset.j)); });
-  // افتراضياً: آخر محطة فعلية
+  // افتراضيا: آخر محطة فعلية
   const last = items.map((it, i) => [it, i]).filter(([it]) => !it.future).pop(); if (last) show(last[1]);
   if ("IntersectionObserver" in window) { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { root.classList.add("go"); io.disconnect(); } }), { threshold: .3 }); io.observe(root); } else root.classList.add("go");
 }
@@ -132,7 +132,7 @@ export function initDotsNav() {
   links.forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); const sc = document.getElementById(a.dataset.s); if (sc) scrollTo({ top: sc.getBoundingClientRect().top + scrollY - 64, behavior: reduce ? "auto" : "smooth" }); }));
 }
 
-/* ═══ طيّ القوائم الطويلة: أول 5 ثم «المزيد» ═══ */
+/* ═══ طي القوائم الطويلة: أول 5 ثم «المزيد» ═══ */
 export function collapseLists(sel, keep = 5) {
   $$(sel).forEach((ul) => { const li = [...ul.children]; if (li.length <= keep + 1) return; li.slice(keep).forEach((x) => x.classList.add("folded")); const b = document.createElement("button"); b.type = "button"; b.className = "fold-btn"; b.textContent = `+${li.length - keep} ${s("more")}`;
     b.addEventListener("click", () => { const open = ul.classList.toggle("open"); b.textContent = open ? s("less") : `+${li.length - keep} ${s("more")}`; }); ul.after(b); });
@@ -144,7 +144,7 @@ const monthsBetween = (a, b) => (b.y - a.y) * 12 + (b.m - a.m);
 const nthYear = (n) => { const ar = state.lang === "ar"; const A = ["", "الأولى", "الثانية", "الثالثة", "الرابعة", "الخامسة", "السادسة"]; return ar ? `في السنة ${A[n] || n}` : `in year ${n}`; };
 const durText = (n) => { const ar = state.lang === "ar"; const y = Math.floor(n / 12), m = n % 12; const parts = [];
   if (y) parts.push(ar ? (y === 1 ? "سنة" : y === 2 ? "سنتان" : `${y} ${y <= 10 ? "سنوات" : "سنة"}`) : `${y} ${y === 1 ? "year" : "years"}`);
-  if (m) parts.push(ar ? (m === 1 ? "شهر" : m === 2 ? "شهران" : `${m} ${m <= 10 ? "أشهر" : "شهراً"}`) : `${m} ${m === 1 ? "month" : "months"}`);
+  if (m) parts.push(ar ? (m === 1 ? "شهر" : m === 2 ? "شهران" : `${m} ${m <= 10 ? "أشهر" : "شهرا"}`) : `${m} ${m === 1 ? "month" : "months"}`);
   return parts.join(ar ? " و" : " and ") || (ar ? "أقل من شهر" : "< 1 month"); };
 export function nowHtml(c) {
   const items = (c.experience || []).filter((e) => e.end === "present" && (e.type === "job" || e.type === "freelance") && e.start); if (!items.length) return "";
@@ -155,18 +155,18 @@ export function nowHtml(c) {
     return `<article class="card now rv" data-org="${esc(e.id)}" style="--i:${i};--p0:${p0.toFixed(3)}"><div class="now-logo">${e.url ? `<a class="now-logo-link" href="${esc(e.url)}" target="_blank" rel="noopener" aria-label="${esc(L(e.orgShort || e.org))}">` : ""}<img src="${esc(e.logo || "")}" alt="${esc(L(e.orgShort || e.org))}" loading="lazy" decoding="async">${e.url ? "</a>" : ""}${e.url ? `<a class="now-site" href="${esc(e.url)}" target="_blank" rel="noopener" title="${esc(s("site"))}" aria-label="${esc(s("site"))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></a>` : ""}</div>
       <div class="now-b"><div class="now-k"><span class="live"><i></i>${esc(s("ongoing"))}</span><span class="mono">${esc(s("since"))} ${esc(fmtDate(e.since || e.start))}</span></div><h3>${esc(L(e.orgShort || e.org))}</h3><div class="now-role">${esc(L(e.role))}</div>
       <div class="now-bar" aria-hidden="true"><i class="fill"></i><b class="head"></b>${yearTicks.map((tk) => `<span class="tick" style="--p:${tk.p.toFixed(3)}"><small class="mono">${tk.y}</small></span>`).join("")}</div>
-      <div class="now-dur">${yearOnly[i] ? `+<b class="mono" data-count="${cur.y - st.y}">0</b> ${esc(s("year"))} · ${esc(nthYear(cur.y - st.y + 1))}` : (len >= 12 ? `<b class="mono" data-count="${Math.floor(len / 12)}">0</b> ${esc(Math.floor(len / 12) === 1 ? s("year") : s("years"))} · ${esc(durText(len))}` : `<b class="mono" data-count="${len}">0</b> ${esc(state.lang === "ar" ? (len === 1 ? "شهر" : len === 2 ? "شهران" : len <= 10 ? "أشهر" : "شهراً") : (len === 1 ? "month" : "months"))}`)}</div></div></article>`; }).join("")}</div>`;
+      <div class="now-dur">${yearOnly[i] ? `+<b class="mono" data-count="${cur.y - st.y}">0</b> ${esc(s("year"))} · ${esc(nthYear(cur.y - st.y + 1))}` : (len >= 12 ? `<b class="mono" data-count="${Math.floor(len / 12)}">0</b> ${esc(Math.floor(len / 12) === 1 ? s("year") : s("years"))} · ${esc(durText(len))}` : `<b class="mono" data-count="${len}">0</b> ${esc(state.lang === "ar" ? (len === 1 ? "شهر" : len === 2 ? "شهران" : len <= 10 ? "أشهر" : "شهرا") : (len === 1 ? "month" : "months"))}`)}</div></div></article>`; }).join("")}</div>`;
 }
 
 
-/* ═══ مزيج الأعمال: حصة كل مجال من المشاريع (شريط مكدّس تفاعلي) + مشاريع كل سنة ═══ */
+/* ═══ مزيج الأعمال: حصة كل مجال من المشاريع (شريط مكدس تفاعلي) + مشاريع كل سنة ═══ */
 export function mixHtml(c) {
   const ps = (c.projects || []).filter((p) => (p.categories || []).length); if (ps.length < 3) return "";
   const ar = state.lang === "ar"; const cnt = new Map(); for (const p of ps) { const k = p.categories[0]; cnt.set(k, (cnt.get(k) || 0) + 1); }
   const cats = [...cnt.entries()].sort((a, b) => b[1] - a[1]); const total = ps.length;
   const years = new Map(); for (const p of ps) if (p.year) years.set(+p.year, (years.get(+p.year) || 0) + 1); const ys = [...years.entries()].sort((a, b) => a[0] - b[0]); const ymax = Math.max(...ys.map((y) => y[1]), 1);
   const col = (k) => (THEMES[k] || THEMES.planning).c;
-  return `<div class="card mix rv"><div class="kicker" style="margin-bottom:6px">${esc(ar ? "مزيج الأعمال" : "Work mix")}</div><div class="mix-h">${esc(ar ? `${total} مشروعاً، ${Math.round(cats[0][1] / total * 100)}٪ منها تخطيط` : `${total} projects, ${Math.round(cats[0][1] / total * 100)}% planning`)}</div>
+  return `<div class="card mix rv"><div class="kicker" style="margin-bottom:6px">${esc(ar ? "مزيج الأعمال" : "Work mix")}</div><div class="mix-h">${esc(ar ? `${total} مشروعا، ${Math.round(cats[0][1] / total * 100)}٪ منها تخطيط` : `${total} projects, ${Math.round(cats[0][1] / total * 100)}% planning`)}</div>
     <div class="mix-bar" role="img" aria-label="${esc(ar ? "حصة كل مجال" : "Share by field")}">${cats.map(([k, n], i) => `<span class="seg${k === "planning" ? " prime" : ""}" style="--w:${(n / total * 100).toFixed(2)}%;--c:${col(k)};--i:${i}" data-k="${esc(k)}" tabindex="0"><b>${n}</b></span>`).join("")}</div>
     <div class="mix-legend">${cats.map(([k, n]) => `<button type="button" class="mk" data-k="${esc(k)}" style="--c:${col(k)}"><i></i>${k === "planning" ? "★ " : ""}${esc(t("cat." + k) === "cat." + k ? k : t("cat." + k))} <small class="mono">${n}</small></button>`).join("")}</div>
     <div class="mix-years"><div class="kicker" style="margin:14px 0 8px">${esc(ar ? "مشاريع كل سنة" : "Projects per year")}</div><div class="ybars">${ys.map(([y, n], i) => `<div class="yb" style="--h:${(n / ymax * 100).toFixed(1)}%;--i:${i}"><b class="mono" data-count="${n}">0</b><i></i><span class="mono">${y}</span></div>`).join("")}</div></div></div>`;

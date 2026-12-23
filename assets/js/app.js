@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────
-   الصفحة الرئيسية: تُبنى الأقسام من content/ حسب ترتيب site.sections،
+   الصفحة الرئيسية: تبنى الأقسام من content/ حسب ترتيب site.sections،
    ويختفي أي قسم بياناته فارغة.
    ───────────────────────────────────────────── */
 import { boot, state, t, L, has, esc, el, $, $$, fmtDate, isNew, openModal, closeModal, toast, initReveal, injectJsonLd, personLd, setMeta, drawQR, vcard, reduce } from "./core.js";
@@ -25,7 +25,7 @@ function sw(w) { const vals = Object.values(w || {}).slice(0, 4); while (vals.le
 
 /* ═════ أعمل الآن مع ═════ */
 function now() { const h = nowHtml(c); if (!h) return ""; return `<section class="wrap" id="now">${kicker(t("now_kicker"))}<h2 class="h2 rv">${t("now_h")}</h2><p class="lead">${esc(t("now_lead"))}</p>${h}</section>`; }
-/* ═════ ما الذي يحرّكني: شغف وطموح بكلمات قليلة ═════ */
+/* ═════ ما الذي يحركني: شغف وطموح بكلمات قليلة ═════ */
 function drive() {
   const d = c.profile.drive; if (!d || !has(d.why)) return "";
   const ic = { why: "M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 7v3M12 13h.01", learn: "M4 19V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14M4 19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2M8 7h8M8 11h6", give: "M12 3v12M7 10l5 5 5-5M4 19h16" };
@@ -237,7 +237,8 @@ function services() {
 }
 function renderServicesList() {
   const host = $("#svc-host"); if (!host) return;
-  host.innerHTML = c.services.map((s) => `<button type="button" class="sv" data-order="${esc(s.id)}" title="${esc(L(s.description) || "")}">${serviceArt(s.id)}<b>${esc(L(s.title))}</b></button>`).join("");
+  host.innerHTML = c.services.map((s) => `<button type="button" class="sv sv-${esc(s.id)}" data-order="${esc(s.id)}" title="${esc(L(s.description) || "")}">${serviceArt(s.id)}<b>${esc(L(s.title))}</b></button>`).join("");
+  if ("IntersectionObserver" in window) new IntersectionObserver((e) => host.classList.toggle("live", e[0].isIntersecting), { rootMargin: "80px" }).observe(host); else host.classList.add("live");
   $$("[data-order]", host).forEach((b) => b.addEventListener("click", () => { const sel = $("#svc"); if (sel) sel.value = b.dataset.order; updateWa(); $("#contact")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); setTimeout(() => $("#name")?.focus({ preventScroll: true }), 700); }));
 }
 
@@ -286,7 +287,7 @@ function bindContact() {
 const SECTIONS = { hero: () => cityHeroHtml(c), now, model, about, drive, atlas, tapes: () => tapesHtml(c.videos), projects: () => "", library, posters, skills, certificates, experience, education: () => "", gis, stats, datasets, notes, services, testimonials, contact };
 function render() {
   const order = (c.site.sections || Object.keys(SECTIONS)).filter((s) => SECTIONS[s]);
-  for (const k of Object.keys(SECTIONS)) if (!order.includes(k)) {} // أقسام غير مذكورة لا تُعرض
+  for (const k of Object.keys(SECTIONS)) if (!order.includes(k)) {} // أقسام غير مذكورة لا تعرض
   app.innerHTML = order.map((k) => SECTIONS[k]()).join("");
   // ترقيم الأقسام الظاهرة فقط بالتسلسل (الأقسام الفارغة تختفي فلا تترك فجوات)
   let n = 0; $$("#app > section > .kicker").forEach((k) => { if (/^\d\d\s*·/.test(k.textContent)) k.textContent = k.textContent.replace(/^\d\d/, String(++n).padStart(2, "0")); });

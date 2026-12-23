@@ -9,44 +9,44 @@ root.classList.add("js");
 /* ── نصوص الواجهة (عربي/إنجليزي) ── */
 export const UI = {
   ar: {
-    nav_model: "النموذج", nav_atlas: "الخريطة", on_map: "اعرضه على الخريطة", cert_list_view: "كل الشهادات كقائمة", lib_kicker: "00 · المكتبة", lib_h: "مكتبة <em>الأعمال</em>.", nav_library: "المكتبة", nav_video: "الفيديو", nav_posters: "البوسترات", wip_h: "قيد العمل", atlas_kicker: "00 · الأطلس", atlas_h: "خريطة <em>الأعمال</em>.", nav_about: "عني", nav_projects: "المشاريع", nav_skills: "المهارات", nav_certs: "الشهادات",
+    nav_model: "النموذج", nav_atlas: "الخريطة", on_map: "اعرضه على الخريطة", cert_list_view: "كل الشهادات كقائمة", lib_kicker: "00 · المكتبة", lib_h: "مكتبة <em>الأعمال</em>.", nav_library: "المكتبة", nav_video: "الفيديو", nav_posters: "البوسترات", wip_h: "قيد العمل", atlas_kicker: "00 · الخريطة", atlas_h: "خريطة <em>الأعمال</em>.", nav_about: "عني", nav_projects: "المشاريع", nav_skills: "المهارات", nav_certs: "الشهادات",
     nav_exp: "الخبرات", nav_gis: "مختبر GIS", nav_services: "الخدمات", nav_contact: "تواصل", nav_tools: "أدوات", nav_cv: "السيرة الذاتية", nav_print: "اطبع البورتفوليو", print_hint: "نسخة مختصرة A4 من كل شيء", nav_notes: "الدفتر",
-    theme: "تبديل الوضع الداكن والفاتح", lang: "EN", skip: "تخطّ إلى المحتوى",
-    hero_kicker: "نموذج ملاءمة · Weighted Overlay", ask: "ماذا تبحث عنه؟", ask_lead: "اختر ما يهمك، فتترتب مشاريعي أمامك من الأقرب لطلبك.", how_h: "كيف يصير الترتيب؟", custom: "أحدد الأوزان بنفسي",
-    available: "متاح لمشاريع جديدة", unavailable: "مشغول حالياً",
-    model_kicker: "01 · الطبقات والأوزان", model_h: "رتّب أعمالي <em>حسب ما تحتاجه</em>.",
-    model_lead: "كل مهارة معيار بوزن، وكل مشروع موقع مرشّح. حرّك الأوزان فيتغيّر الترتيب — كما في تحليل الملاءمة الحقيقي.",
-    weights_h: "أوزان المعايير", weights_sub: "من 0 (مهمل) إلى 5 (حاسم)", reset: "أوزان متساوية", equal: "متساوية",
-    overlay_h: "التراكب المرجّح", overlay_sub: "كل صف معيار، وكل عمود مشروع. الصف الأخير هو الناتج.",
+    theme: "تبديل الوضع الداكن والفاتح", lang: "EN", skip: "تخط إلى المحتوى",
+    hero_kicker: "نموذج ملاءمة · Weighted Overlay", ask: "ماذا تبحث عنه؟", ask_lead: "اختر ما يهمك، فتترتب مشاريعي أمامك من الأقرب لطلبك.", how_h: "كيف يتم الترتيب؟", custom: "أحدد الأوزان بنفسي",
+    available: "متاح لمشاريع جديدة", unavailable: "مشغول حاليا",
+    model_kicker: "01 · الطبقات والأوزان", model_h: "رتب أعمالي <em>حسب ما تحتاجه</em>.",
+    model_lead: "حدد أهمية كل مجال، ويتغير ترتيب المشاريع حسب اختيارك. الفكرة نفسها المستخدمة في تحليل الملاءمة بنظم المعلومات الجغرافية.",
+    weights_h: "أوزان المعايير", weights_sub: "من 0 (غير مهم) إلى 5 (مهم جدا)", reset: "أوزان متساوية", equal: "متساوية",
+    overlay_h: "التراكب الموزون", overlay_sub: "كل صف يمثل معيارا، وكل عمود يمثل مشروعا، والصف الأخير هو النتيجة.",
     total: "الناتج", legend_low: "منخفض", legend_high: "مرتفع", eq: "النتيجة = Σ (الوزن × المطابقة) ÷ Σ الوزن × 100",
     ranked_h: "المشاريع مرتبة بالملاءمة", all: "الكل", why: "لماذا هذه الدرجة؟", show_more: "عرض الباقي", show_less: "عرض أقل",
     fit: "ملاءمة لطلبك", no_projects: "لا توجد مشاريع بهذا التصنيف.",
     cat: { planning: "تخطيط", transport: "نقل", gis: "GIS", "urban-design": "تصميم حضري", regional: "إقليمي", geomatics: "جيوماتكس", digital: "رقمي", heritage: "تراث", design: "تصميم", sustainability: "استدامة" },
     type: { graduation: "مقرر التخرج URP477", course: "مشروع مقرر", personal: "مشروع شخصي", freelance: "عمل حر", competition: "مسابقة" },
     status: { completed: "مكتمل", "in-progress": "قيد التنفيذ" },
-    now_kicker: "02 · الآن", drive_kicker: "03 · ما يحرّكني", drive_h: "شغف <em>بسيط</em> وطموح واضح.", drive_lead: "بلا مبالغة: لماذا اخترت التخطيط، كيف أتعلم، وكيف أفيد.", drive_why: "لماذا التخطيط؟", drive_learn: "كيف أتعلم", drive_give: "كيف أفيد", drive_next: "الخطوات التالية", now_h: "أعمل الآن <em>مع</em>", now_lead: "ثلاث جهات أعمل معها بالتوازي مع الدراسة، والعدّاد يحسب المدة من بداية كل عقد إلى اليوم.", about_kicker: "02 · المحلل", about_h: "مخطط يفكر بالخرائط <em>ويكتب الكود</em>.", languages: "اللغات", highlights: "أرقام",
-    skills_kicker: "03 · المعايير", skills_h: "المهارات، <em>والدليل خلفها</em>.", skills_lead: "كل مهارة معيار في النموذج. اضغط الدليل لترى المشاريع والشهادات التي تثبتها.",
-    core: "أساسي", primary: "التخصص الأساسي", primary_chip: "التخطيط · تخصصي الأساسي", addition: "إضافة مكمّلة", support: "مساند", tools_h: "الأدوات", evidence_projects: "مشروع", evidence_certs: "شهادة", evidence_exp: "خبرة", level: "المستوى",
+    now_kicker: "02 · الآن", drive_kicker: "03 · اهتمامي", drive_h: "اهتمامي <em>بالتخطيط</em>.", drive_lead: "لماذا اخترت التخطيط، وكيف أتعلم، وماذا أقدم.", drive_why: "لماذا التخطيط؟", drive_learn: "كيف أتعلم", drive_give: "ماذا أقدم", drive_next: "الخطوات التالية", now_h: "أعمل الآن <em>مع</em>", now_lead: "ثلاث جهات أعمل معها إلى جانب الدراسة، مع مدة العمل في كل جهة حتى اليوم.", about_kicker: "02 · المحلل", about_h: "مخطط يفكر بالخرائط <em>ويكتب الكود</em>.", languages: "اللغات", highlights: "أرقام",
+    skills_kicker: "03 · المعايير", skills_h: "المهارات <em>والمشاريع المرتبطة بها</em>.", skills_lead: "اضغط أي مهارة لعرض المشاريع والشهادات المرتبطة بها.",
+    core: "أساسي", primary: "التخصص الأساسي", primary_chip: "التخطيط · تخصصي الأساسي", addition: "مهارة مساندة", support: "مساند", tools_h: "الأدوات", evidence_projects: "مشروع", evidence_certs: "شهادة", evidence_exp: "خبرة", level: "المستوى",
     certs_kicker: "05 · التحقق", certs_h: "الشهادات والتكريم.", cert_cat: { honors: "تكريم", volunteer: "تطوع", gis: "GIS", planning: "تخطيط", software: "برمجيات", language: "لغة", professional: "مهني", other: "أخرى" },
-    verify: "تحقق", pdf: "PDF", covers: "تغطي", credential: "المعرّف", cert_nofile: "الملف غير منشور حماية للبيانات الشخصية", req_title: "طلب إذن التحميل", req_p: "الملفات لا تُحمَّل مباشرة من الموقع. اكتب بياناتك وسبب الطلب، وبعد الموافقة أرسل لك الملف على بريدك أو واتسابك.", req_file: "الملف المطلوب", req_why: "سبب الطلب", req_why_ph: "مثال: أدرس حالة مشابهة وأرغب في الاطلاع على المنهجية", req_send: "أرسل الطلب", req_sent: "وصل طلبك، وسأرد عليك بعد المراجعة.", req_mail: "سيُفتح بريدك لإرسال الطلب.", gate_tag: "بإذن", req_need: "اكتب اسمك ووسيلة تواصل.", guide_h: "كيف تستخدم هذه الصفحة؟", guide_1: "اختر ما تبحث عنه من الأزرار في الأعلى، أو حرّك المنزلقات بنفسك.", guide_2: "الموقع يعيد ترتيب المشاريع فوراً حسب الأقرب لطلبك، ويعطي كل مشروع درجة من 100.", guide_3: "افتح أي مشروع لتتصفح ملخصه صفحة صفحة، ثم اطلب العرض الكامل إن أردت.", guide_plain: "ببساطة: هذا الموقع يرتّب أعمالي حسب حاجتك، بالطريقة نفسها التي يرتّب بها المخططون المواقع المناسبة لمشروع ما.", posters_kicker: "04 · اللوحات", posters_h: "البوسترات <em>واللوحات</em>.", posters_lead: "البوسترات واللوحات في مكان واحد. اسحب الجدار، واضغط أي لوحة لتقرأها كبيرة.", poster_kinds: { poster: "بوستر", board: "لوحة", hand: "لوحات يدوية", mural: "جدارية" }, poster_withheld: "لا يُنشر", view_project: "المشروع", request_full: "اطلب العرض الكامل", full_on_request: "العرض الكامل عند الطلب", full_pages: "صفحة", summary_pdf: "ملخص المشروع (PDF)", team_note: "عمل جماعي: يُعرض دوري فقط، ولا تُنشر صور الزملاء أو أسماؤهم.", no_summary_yet: "قيد العمل: لا ملخص منشور بعد.", level_unset: "المستوى غير محدد بعد",
-    exp_kicker: "06 · خط الرحلة", exp_h: "محطات <em>الرحلة</em>.", exp_lead: "كل محطة تاريخ: دراسة أو عمل أو تطوع أو تكريم. مرّر على محطة لتقرأها، والتفاصيل الكاملة تحتها.", exp_details: "التفاصيل الكاملة", exp_types: { training: "تدريب", job: "وظيفة", volunteer: "تطوع", freelance: "عمل حر" }, present: "حتى الآن", expected: "التخرج المتوقع", education: "التعليم", experience: "الخبرات والتدريب",
+    verify: "تحقق", pdf: "PDF", covers: "تغطي", credential: "المعرف", cert_nofile: "الملف غير منشور لحماية البيانات الشخصية", req_title: "طلب إذن التحميل", req_p: "التحميل يحتاج موافقة. اكتب بياناتك وسبب الطلب، وبعد الموافقة يصلك الملف على البريد أو الواتساب.", req_file: "الملف المطلوب", req_why: "سبب الطلب", req_why_ph: "مثال: أدرس حالة مشابهة وأرغب في الاطلاع على المنهجية", req_send: "أرسل الطلب", req_sent: "وصل طلبك، وسأرد عليك بعد المراجعة.", req_mail: "سيفتح بريدك لإرسال الطلب.", gate_tag: "بإذن", req_need: "اكتب اسمك ووسيلة تواصل.", guide_h: "كيف تستخدم هذه الصفحة؟", guide_1: "اختر المجال الذي تبحث عنه من الأزرار في الأعلى، أو حدد الأوزان بنفسك.", guide_2: "يعيد الموقع ترتيب المشاريع حسب الأقرب لطلبك، ويعطي كل مشروع درجة من 100.", guide_3: "افتح أي مشروع لتصفح شرائحه، ويمكنك طلب الملف الكامل.", guide_plain: "باختصار: الموقع يرتب أعمالي حسب حاجتك، بنفس الطريقة التي يختار بها المخطط الموقع الأنسب للمشروع.", posters_kicker: "04 · اللوحات", posters_h: "البوسترات <em>واللوحات</em>.", posters_lead: "بوسترات ولوحات من مشاريعي. اضغط أي لوحة لعرضها بحجم كبير.", poster_kinds: { poster: "بوستر", board: "لوحة", hand: "لوحات يدوية", mural: "جدارية" }, poster_withheld: "لا ينشر", view_project: "المشروع", request_full: "اطلب العرض الكامل", full_on_request: "العرض الكامل عند الطلب", full_pages: "صفحة", summary_pdf: "ملخص المشروع (PDF)", team_note: "عمل جماعي. الموضح هنا هو دوري في المشروع.", no_summary_yet: "المشروع قيد العمل، ولم ينشر الملخص بعد.", level_unset: "المستوى غير محدد بعد",
+    exp_kicker: "06 · المسيرة", exp_h: "المسيرة <em>الدراسية والمهنية</em>.", exp_lead: "الدراسة والعمل والتطوع والتكريم بالترتيب الزمني. اختر أي محطة لقراءة تفاصيلها.", exp_details: "التفاصيل الكاملة", exp_types: { training: "تدريب", job: "وظيفة", volunteer: "تطوع", freelance: "عمل حر" }, present: "حتى الآن", expected: "التخرج المتوقع", education: "التعليم", experience: "الخبرات والتدريب",
     gis_kicker: "07 · مختبر GIS", gis_h: "طبقات حية، <em>لا صور ثابتة</em>.", gis_lead: "خرائط ويب تفاعلية لطبقات المشاريع، مع مفتاح تلقائي ونافذة بيانات وشريط مقارنة.",
     layers: "الطبقات", metadata: "بطاقة البيانات الوصفية", swipe: "مقارنة", tilt: "عرض مائل ثلاثي الأبعاد", fit_layers: "ملاءمة العرض للطبقات",
-    md_source: "المصدر", md_crs: "نظام الإحداثيات", md_date: "التاريخ", md_acc: "الدقة", md_con: "القيود", map_unavail: "تعذّر تحميل خريطة الأساس (يلزم اتصال بالإنترنت).",
+    md_source: "المصدر", md_crs: "نظام الإحداثيات", md_date: "التاريخ", md_acc: "الدقة", md_con: "القيود", map_unavail: "تعذر تحميل خريطة الأساس (يلزم اتصال بالإنترنت).",
     stats_kicker: "08 · أرقام مرجعية", stats_h: "قبل أي مخطط: <em>الأرقام</em>.", stats_lead: "إحصاءات عامة ذات صلة بالتخطيط، ولكل رقم مصدره وتاريخه.", source: "المصدر",
     ds_kicker: "09 · بيانات مفتوحة", ds_h: "بيانات <em>للتنزيل</em>.", ds_lead: "مجموعات البيانات التي أتيحها بترخيص واضح.", download: "تنزيل", license: "الترخيص",
     notes_kicker: "10 · دفتر المخطط", notes_h: "ملاحظات <em>ومقالات قصيرة</em>.", read_min: "دقائق قراءة", related_projects: "مشاريع مرتبطة",
     services_kicker: "11 · الوجهة", services_h: "الخدمات.", services_lead: "اضغط أي خدمة لتطلبها.", recommended: "الأنسب لك", order: "اطلب", from: "يبدأ من", on_request: "السعر حسب الطلب", delivery: "التسليم",
     testi_kicker: "12 · آراء", testi_h: "ما قاله <em>من عملت معهم</em>.",
-    contact_kicker: "13 · لنبدأ", contact_h: "لنعمل <em>معاً</em>.", name: "الاسم", phone: "الجوال أو البريد", service: "نوع الخدمة", details: "التفاصيل", other: "شيء آخر", send: "أرسل الطلب",
+    contact_kicker: "13 · لنبدأ", contact_h: "لنعمل <em>معا</em>.", name: "الاسم", phone: "الجوال أو البريد", service: "نوع الخدمة", details: "التفاصيل", other: "شيء آخر", send: "أرسل الطلب",
     name_ph: "اسمك الكريم", phone_ph: "05xxxxxxxx أو بريدك", details_ph: "صف ما تحتاجه والموعد المطلوب",
-    wa_h: "الأسرع: واتساب", wa_p: "رسالة جاهزة تذكر الخدمة التي اخترتها.", wa_btn: "افتح واتساب", wa_msg: "السلام عليكم، أرغب في طلب خدمة: {service}.",
-    form_demo: "عند الإرسال يُفتح بريدك برسالة جاهزة، أو تواصل مباشرة عبر واتساب.", form_sent: "تم إرسال الطلب، شكراً لك.", form_err: "تعذّر الإرسال، جرّب واتساب.", form_req: "أدخل الاسم ووسيلة التواصل.",
-    booking: "احجز موعداً", vcard: "بطاقة عمل (vCard)", qr_cv: "رمز QR لصفحة السيرة", qr_this: "رمز QR لهذه الصفحة", copy_link: "نسخ الرابط", copied: "تم النسخ",
-    based_in: "المقر", remote: "أعمل عن بُعد مع أي مدينة", last_update: "آخر تحديث", new: "جديد", owner: "المالك", nav: "الأعلى", rev: "النسخة",
+    wa_h: "الأسرع: واتساب", wa_p: "تفتح لك رسالة جاهزة باسم الخدمة التي اخترتها.", wa_btn: "افتح واتساب", wa_msg: "السلام عليكم، أرغب في طلب خدمة: {service}.",
+    form_demo: "عند الإرسال يفتح بريدك برسالة جاهزة، أو تواصل مباشرة عبر واتساب.", form_sent: "تم إرسال الطلب، شكرا لك.", form_err: "تعذر الإرسال، جرب واتساب.", form_req: "أدخل الاسم ووسيلة التواصل.",
+    booking: "احجز موعدا", vcard: "بطاقة عمل (vCard)", qr_cv: "رمز QR لصفحة السيرة", qr_this: "رمز QR لهذه الصفحة", copy_link: "نسخ الرابط", copied: "تم النسخ",
+    based_in: "المقر", remote: "أعمل عن بعد مع أي مدينة", last_update: "آخر تحديث", new: "جديد", owner: "المالك", nav: "الأعلى", rev: "النسخة",
     project: "المشروع", projects: "المشاريع", back: "كل المشاريع", summary: "الملخص", problem: "المشكلة", method: "المنهجية", result: "النتيجة", location: "الموقع", gallery: "معرض الصور", deck: "عرض مصغر", files: "الملفات المرفقة", links: "روابط", tools_skills: "الأدوات والمهارات", prev: "السابق", next: "التالي", year: "السنة", course: "المقرر", role: "الدور", team: "الفريق", print_case: "طباعة دراسة الحالة", live_map: "خريطة حية", story: "القصة بالتمرير", of: "من",
     cv_title: "السيرة الذاتية", cv_print: "طباعة / حفظ PDF", cv_download: "تنزيل ملف CV", cv_skills: "المهارات", cv_tools: "الأدوات", cv_projects: "مشاريع مختارة", cv_certs: "الشهادات",
-    not_found: "لم يتم العثور على هذا العنصر.", loading: "جارٍ التحميل…",
+    not_found: "لم يتم العثور على هذا العنصر.", loading: "جار التحميل…",
   },
   en: {
     nav_model: "Model", nav_atlas: "Map", on_map: "Show on the map", cert_list_view: "All certificates as a list", lib_kicker: "00 · Library", lib_h: "The <em>library</em>.", nav_library: "Library", nav_video: "Video", nav_posters: "Posters", wip_h: "In progress", atlas_kicker: "00 · Atlas", atlas_h: "The project <em>atlas</em>.", nav_about: "About", nav_projects: "Projects", nav_skills: "Skills", nav_certs: "Certificates",
@@ -95,7 +95,7 @@ export const state = { lang: "ar", content: null, graph: null };
 export const t = (k) => { const d = UI[state.lang] || UI.ar; return k.split(".").reduce((o, p) => (o && o[p] != null ? o[p] : null), d) ?? k; };
 /* نص ثنائي اللغة: يعرض لغة الواجهة، ويعود للعربية إن غابت */
 export const L = (o) => { if (o == null) return ""; if (typeof o !== "object") return String(o); return (o[state.lang] && String(o[state.lang]).trim()) || o.ar || o.en || ""; };
-/* هل الحقل موجود فعلاً؟ (نص فارغ أو مصفوفة فارغة أو {ar:"",en:""} = غائب) */
+/* هل الحقل موجود فعلا؟ (نص فارغ أو مصفوفة فارغة أو {ar:"",en:""} = غائب) */
 export const has = (v) => {
   if (v == null) return false;
   if (typeof v === "string") return v.trim() !== "";
@@ -223,7 +223,7 @@ export function renderFooter() {
   const upd = c.meta?.lastSync ? new Date(c.meta.lastSync) : null;
   f.innerHTML = `<div class="wrap foot"><div class="foot-row"><b>${esc(name)}</b><nav><a href="${base()}index.html#model">${esc(t("nav_projects"))}</a><a href="${base()}cv.html">${esc(t("nav_cv"))}</a><a href="${base()}print.html" title="${esc(t("print_hint"))}">${esc(t("nav_print"))}</a><a href="#top">${esc(t("nav"))}</a></nav><small class="updated" title="${esc(c.meta?.build || "")}">${upd ? `${esc(t("last_update"))} <span class="mono">${upd.toISOString().slice(0, 10)}</span>` : `© ${new Date().getFullYear()}`}</small></div>${changelogHtml(c)}</div>`;
 }
-/* سجل التحديثات في التذييل: آخر ثلاث إضافات، حتى يرى الزائر أن الموقع حيّ */
+/* سجل التحديثات في التذييل: آخر ثلاث إضافات، حتى يرى الزائر أن الموقع حي */
 function changelogHtml(c) {
   const items = (c.changelog || []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 3); if (!items.length) return "";
   return `<details class="changelog"><summary><span class="live"><i></i>${esc(state.lang === "ar" ? "سجل التحديثات" : "Changelog")}</span><span class="mono">${esc(items[0].date)}</span></summary><ol>${items.map((x) => `<li><span class="mono">${esc(x.date)}</span><a href="${esc(x.href || "#top")}">${esc(L(x))}</a></li>`).join("")}</ol></details>`;

@@ -1,6 +1,6 @@
 /* ─────────────────────────────────────────────
    المكتبة: كل عرض تقديمي كتاب على رف؛ الرف = المجال، لون الكعب = التصنيف،
-   سُمك الكتاب = عدد صفحاته. اسحب كتاباً (بالنقر) فيفتح أمامك غلافه وخلاصته.
+   سمك الكتاب = عدد صفحاته. اسحب كتابا (بالنقر) فيفتح أمامك غلافه وخلاصته.
    ───────────────────────────────────────────── */
 import { state, t, L, has, esc, $, $$, reduce } from "./core.js";
 import { projectHref } from "./app-shared.js";
@@ -14,7 +14,7 @@ const SHELVES = [
 ];
 const micon = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${MOTIFS[k]}"/></svg>`;
 const UI = {
-  ar: { lead: "كل عرض تقديمي كتاب على رفّه: الرف هو المجال، ولون الكعب تصنيف المشروع، وسُمك الكتاب عدد صفحاته. اضغط كتاباً فيُسحب ويُفتح أمامك بالعرض: الغلاف ثم صفحات الملخص، وتقلّب بالسهمين أو بالضغط على الصفحة.", hint: "اضغط كتاباً يُفتح أمامك", pages: "صفحة", open: "افتح المشروع", map: "على الخريطة", wip: "قيد العمل", team: "عمل جماعي", close: "أعد الكتاب", books: "كتاب", shelf: "رف" },
+  ar: { lead: "كل كتاب يمثل عرضا تقديميا. الرف حسب المجال، واللون حسب التصنيف، والسمك حسب عدد الصفحات. اضغط أي كتاب لتصفحه.", hint: "اضغط أي كتاب لتصفحه", pages: "صفحة", open: "افتح المشروع", map: "على الخريطة", wip: "قيد العمل", team: "عمل جماعي", close: "إغلاق الكتاب", books: "كتاب", shelf: "رف" },
   en: { lead: "Every presentation is a book on its shelf: the shelf is the field, the spine colour the category, the thickness its page count. Click a book: it pulls out and opens in front of you — cover, then summary pages; flip with the arrows or by clicking a page.", hint: "Pull a book from the shelf", pages: "pages", open: "Open project", map: "On the map", wip: "in progress", team: "team work", close: "Put it back", books: "books", shelf: "shelf" },
 };
 const s = (k) => (UI[state.lang] || UI.ar)[k];
@@ -31,7 +31,7 @@ const shelfOf = (p) => SHELVES.find((sh) => (p.categories || []).some((c) => sh.
 
 export function shelfHtml(projects) {
   const byShelf = SHELVES.flatMap((sh) => { const items = projects.filter((p) => shelfOf(p).id === sh.id); if (!items.length) return []; const per = items.length; const chunks = []; for (let i = 0; i < items.length; i += per) chunks.push(items.slice(i, i + per)); return chunks.map((it, k) => ({ ...sh, items: it, part: chunks.length > 1 ? k + 1 : 0 })); });
-  /* عرض الرف بقدر كتبه: الكبير صف كامل، والصغار تتقاسم صفاً */
+  /* عرض الرف بقدر كتبه: الكبير صف كامل، والصغار تتقاسم صفا */
   const small = byShelf.filter((x) => x.items.length < 9), sum = small.reduce((a, x) => a + Math.max(3, x.items.length), 0) || 1; let left = 12; small.forEach((x, k) => { x.sp = k === small.length - 1 ? left : Math.max(3, Math.min(left - 3 * (small.length - 1 - k), Math.round(Math.max(3, x.items.length) / sum * 12))); left -= x.sp; });
   const book = (p, i) => { const th = projectTheme(catOf(p), p); const h = hash(p.id); const w = Math.round(Math.min(78, Math.max(42, 34 + pagesOf(p) * .5))); const ht = 196 + (h % 5) * 9; const lean = i === 0 && h % 3 === 0; const motif = (th.motifs || [])[0]; const v = th.variant || 0;
     return `<button class="book v${v}${lean ? " lean" : ""}${p.noSummary ? " wip" : ""}" type="button" data-book="${esc(p.id)}" style="--w:${w}px;--h:${ht}px;--c:${th.c};--c2:${th.c2};--i:${i}" aria-label="${esc(L(p.title))}"><span class="spine">${has(p.cover) ? `<span class="cov" style="background-image:url('${esc(p.cover)}')"></span>` : `<span class="cov none"></span>`}${motif ? `<span class="mo">${micon(motif)}</span>` : ""}<span class="ttl">${esc(L(p.title))}</span><span class="yr mono">${esc(String(p.year || ""))}</span><i class="mark">F</i></span><span class="top"></span>${p.noSummary ? `<span class="slip">${esc(s("wip"))}</span>` : ""}</button>`; };
