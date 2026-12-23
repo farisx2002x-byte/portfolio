@@ -1,8 +1,19 @@
 [
  {
+  "date": "2026-12-24",
+  "ar": "لوحات الوجه الخمس وعرض المشروع كاملاً، والخدمات صارت مرسومة، وخلفية الموقع بدقة أعلى",
+  "en": "All five Al Wajh boards and the full deck, illustrated services, and a sharper background plan",
+  "short": {
+   "ar": "الخدمات المرسومة",
+   "en": "Illustrated services"
+  },
+  "href": "#services",
+  "ids": []
+ },
+ {
   "date": "2026-12-23",
-  "ar": "البوسترات صارت في قسم وحدها، وأضيف المخطط الهيكلي للوجه وجدارية الجامعة وفيلم الجمعية، والخريطة صارت مجسّماً، وغرفة للفيديو، وأرضية مرسومة للموقع",
-  "en": "Posters now have their own section; added the Al Wajh structure plan, the KAU mural and the SPA film; the map is a 3D model, films play in a video room, and the site has a drawn city plan beneath it",
+  "ar": "البوسترات صارت في قسم وحدها، وأضيف المخطط الهيكلي للوجه وفيلم الجمعية، والخريطة صارت مجسّماً، وغرفة للفيديو، وأرضية مرسومة للموقع",
+  "en": "Posters now have their own section; added the Al Wajh structure plan and the SPA film; the map is a 3D model, films play in a video room, and the site has a drawn city plan beneath it",
   "short": {
    "ar": "الخريطة المجسّمة",
    "en": "The model map"

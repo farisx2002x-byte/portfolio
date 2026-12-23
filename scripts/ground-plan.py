@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""خلفية الموقع: مخطط مدينة من الأعلى (ساحل، محور، أحياء، مزارع، جبال) يُرسم مرة واحدة ويُحفظ صورتين نهاراً وليلاً.
+"""خلفية الموقع: مخطط مدينة من الأعلى (ساحل، محور، أحياء، مزارع، جبال) يُرسم بضعف الدقة ويُحفظ شرائح (٨ لكل وضع) تُحمَّل عند الاقتراب منها، نهاراً وليلاً.
 الاستخدام: python3 scripts/ground-plan.py  (يحتاج shapely و cairocffi و Pillow)"""
 import math, random, os
 import cairocffi as cairo
@@ -8,6 +8,7 @@ from shapely.affinity import rotate, translate
 from shapely.ops import unary_union
 from PIL import Image
 W, H = 1800, 6400
+K, N = 2, 8  # معامل الدقة وعدد الشرائح
 OUT = os.path.join(os.path.dirname(__file__), "..", "media", "ground")
 os.makedirs(OUT, exist_ok=True)
 rnd = random.Random(7)
@@ -61,17 +62,29 @@ for y0, y1, ang, bw, bh in bands:
                         elif k < .38: s = s.difference(box(px+w*.32,py+h*.32,px+w*.68,py+h*.68))
                         s = rotate(s, ang, origin=(cx,cy))
                         if inner.contains(s): blds.append((s, rnd.choice([3,4,5,6,9])))
-farms = []
-for _ in range(900):
-    r = rnd.choice([34,46,58,72]); p = Point(rnd.uniform(40,W-40), rnd.uniform(4520,5560)); c = p.buffer(r, 40)
-    if c.distance(roads) < 12 or any(c.distance(f[0]) < 9 for f in farms) or c.distance(water) < 20: continue
-    farms.append((c, rnd.uniform(0,math.tau), rnd.uniform(.9,5.4), rnd.random()))
-    if len(farms) > 58: break
+# المزارع: قطع مستطيلة متراصّة بصفوف زراعة ونخيل على الحدود، تقلّ كلما اقتربنا من الجبال
+farms, palms = [], []
+fz = box(-20,4470,W+20,5760).difference(roads.buffer(9)).difference(water.buffer(30))
+for i in range(-9, 10):
+    for j in range(-6, 7):
+        cx, cy, fw, fh = W/2, 5110, 176, 104
+        x, y = cx+i*(fw+14)+(j%2)*46, cy+j*(fh+12)
+        if rnd.random() < .06+max(0,(y-5150)/760): continue
+        cut, xs = rnd.choice([1,1,2,2,3]), x
+        for k in range(cut):
+            w = fw/cut-(4 if cut>1 else 0); q = rotate(box(xs,y,xs+w,y+fh), 9, origin=(cx,cy)).intersection(fz).buffer(-3).buffer(3); xs += fw/cut
+            if q.is_empty or q.geom_type != 'Polygon' or q.area < 1200: continue
+            farms.append((q, rnd.random(), rnd.choice([99, 9, 9, 99]), rnd.choice([5,7,9])))
+        if rnd.random() < .55:
+            n = 13
+            for k in range(n):
+                p = rotate(Point(x+4+k*(fw-8)/(n-1), y-6), 9, origin=(cx,cy))
+                if fz.contains(p.buffer(6)): palms.append((p.x,p.y,3.6))
 def terrain(x, y):
-    k = max(0, (y-5100)/1000)
+    k = max(0, (y-5250)/900)
     return k*(math.sin(x*.0062+1.2)+math.sin(y*.0071+x*.002)+.6*math.sin(x*.013-y*.011)+.35*math.sin(x*.027+y*.019)+1.2)
 def contours():
-    st = 14; nx, ny = W//st+2, (H-5000)//st+2
+    st = 6; nx, ny = W//st+2, (H-5000)//st+2
     g = [[terrain(i*st, 5000+j*st) for i in range(nx)] for j in range(ny)]; segs = []
     for lv in [l*.22 for l in range(1,26)]:
         for j in range(ny-1):
@@ -83,8 +96,27 @@ def contours():
                         t = a/(a-b); p, q = c[e], c[(e+1)%4]; pts.append(((p[0]+t*(q[0]-p[0]))*st, 5000+(p[1]+t*(q[1]-p[1]))*st))
                 if len(pts) >= 2: segs.append((pts[0], pts[1], round(lv/.22) % 5 == 0))
     return segs
-CT = contours()
-trees = []
+def chain(segs):
+    """يصل القطع المتجاورة في خطوط متصلة حتى يخرج المنسوب ناعماً بلا تكسّر"""
+    from collections import defaultdict
+    key = lambda p: (round(p[0], 2), round(p[1], 2)); at = defaultdict(list); used = [False]*len(segs)
+    for i, (p, q, _) in enumerate(segs): at[key(p)].append(i); at[key(q)].append(i)
+    out = []
+    for i, (p, q, big) in enumerate(segs):
+        if used[i]: continue
+        used[i] = True; line = [p, q]
+        for end in (1, 0):
+            while True:
+                tip = line[-1] if end else line[0]; nx_ = next((j for j in at[key(tip)] if not used[j] and segs[j][2] == big), None)
+                if nx_ is None: break
+                used[nx_] = True; a, b, _ = segs[nx_]; o = b if key(a) == key(tip) else a
+                line.append(o) if end else line.insert(0, o)
+        if len(line) > 14: out.append((line, big))
+    return out
+CT = chain(contours())
+lanes = [ave] + cross
+bays = [(b, rnd.random()) for b, h in blds]
+trees = list(palms)
 for p in parks:
     if p.is_empty: continue
     x0,y0,x1,y1 = p.bounds; n = int(p.area/420)
@@ -96,12 +128,12 @@ for d in range(0, int(ave.length), 30):
     a, b = ave.interpolate(d), ave.interpolate(d+1); dx, dy = b.x-a.x, b.y-a.y
     trees.append((a.x-dy*0, a.y+dx*0, 4.4))
 PAL = {
- "day": dict(bg="#EDF3F1", block="#F4F8F6", road="#E2EBE8", bld="#FFFFFF", sh=(3/255,75/255,87/255,.115), edge=(3/255,75/255,87/255,.07), water="#D3E6E2", wl="#C4DCD7", park="#DFECE1", tree="#CADFCF", farm=["#DDEADC","#E8EBD6","#E3EDE6"], ct=(3/255,75/255,87/255,.13), sand="#F3EFE2"),
- "night": dict(bg="#04222A", block="#07282F", road="#0A3039", bld="#0D3640", sh=(0,0,0,.34), edge=(190/255,232/255,226/255,.05), water="#031A21", wl="#0A3440", park="#08302F", tree="#0D403B", farm=["#0A3230","#10352E","#093036"], ct=(190/255,232/255,226/255,.12), sand="#0A2E35"),
+ "day": dict(bg="#EDF3F1", block="#F4F8F6", road="#E2EBE8", bld="#FFFFFF", sh=(3/255,75/255,87/255,.115), edge=(3/255,75/255,87/255,.07), water="#D3E6E2", wl="#C4DCD7", park="#DFECE1", tree="#CADFCF", farm=["#DDEADC","#E8EBD6","#E3EDE6"], ct=(3/255,75/255,87/255,.13), sand="#F3EFE2", lane="#CBD9D5", roof="#DCE7E4", row="#CFE0D3"),
+ "night": dict(bg="#04222A", block="#07282F", road="#0A3039", bld="#0D3640", sh=(0,0,0,.34), edge=(190/255,232/255,226/255,.05), water="#031A21", wl="#0A3440", park="#08302F", tree="#0D403B", farm=["#0A3230","#10352E","#093036"], ct=(190/255,232/255,226/255,.12), sand="#0A2E35", lane="#184650", roof="#174751", row="#114139"),
 }
 def hexc(h): return tuple(int(h[i:i+2],16)/255 for i in (1,3,5))
 def render(name, C):
-    s = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H); c = cairo.Context(s)
+    s = cairo.ImageSurface(cairo.FORMAT_RGB24, W*K, H*K); c = cairo.Context(s); c.scale(K, K); c.set_line_join(cairo.LINE_JOIN_ROUND); c.set_line_cap(cairo.LINE_CAP_ROUND)
     def col(v): c.set_source_rgba(*v) if isinstance(v, tuple) else c.set_source_rgb(*hexc(v))
     def path(g):
         for p in (g.geoms if hasattr(g,'geoms') else [g]):
@@ -119,19 +151,36 @@ def render(name, C):
     for b in blocks: fill(b, C["block"])
     for p in parks: fill(p, C["park"])
     for r in ra_in: fill(r, C["park"]); path(r.buffer(-14)); col(C["tree"]); c.fill()
-    for f, a0, sp, k in farms:
-        fill(f, C["farm"][0 if k<.45 else 1 if k<.75 else 2]); r = math.sqrt(f.area/math.pi); q = f.centroid
-        c.move_to(q.x,q.y); c.arc(q.x,q.y,r,a0,a0+sp); c.close_path(); c.set_source_rgba(*hexc(C["tree"]), .55); c.fill()
-        c.set_line_width(1)
-        for z in (.33,.66): c.arc(q.x,q.y,r*z,0,math.tau); col(C["edge"]); c.stroke()
-    c.set_line_width(1.1)
-    for p, q, big in CT:
-        c.move_to(*p); c.line_to(*q); r,g,b,a = C["ct"]; c.set_source_rgba(r,g,b,a*(1.7 if big else 1)); c.stroke()
+    def line(ls, w, v, dash=None):
+        for g in (ls.geoms if hasattr(ls,'geoms') else [ls]):
+            xy = list(g.coords); c.move_to(*xy[0]); [c.line_to(*q) for q in xy[1:]]
+        c.set_line_width(w); c.set_dash(dash or []); c.set_line_cap(cairo.LINE_CAP_BUTT); col(v); c.stroke(); c.set_dash([]); c.set_line_cap(cairo.LINE_CAP_ROUND)
+    hole = unary_union([p.buffer(70) for p in ra])
+    line(ave.difference(hole), 3, C["park"]); [line(ave.parallel_offset(o, 'left').difference(hole), .9, C["lane"], [9, 11]) for o in (-11, 11)]
+    [line(x.difference(hole), .9, C["lane"], [7, 9]) for x in cross]
+    for f, k, ang, gap in farms:
+        fill(f, C["farm"][0 if k<.45 else 1 if k<.7 else 2]); x0,y0,x1,y1 = f.bounds; mx, my = (x0+x1)/2, (y0+y1)/2; R = max(x1-x0, y1-y0)
+        c.save(); path(f); c.clip(); c.translate(mx,my); c.rotate(math.radians(ang)); c.set_line_width(.7); col(C["row"])
+        for o in range(-int(R), int(R), gap): c.move_to(-R,o); c.line_to(R,o)
+        c.stroke(); c.restore(); path(f); c.set_line_width(.8); col(C["ct"]); c.stroke()
+    for ln, big in CT:
+        c.move_to(*ln[0])
+        for i in range(1, len(ln)-1): m = ((ln[i][0]+ln[i+1][0])/2, (ln[i][1]+ln[i+1][1])/2); c.curve_to(*ln[i], *ln[i], *m)
+        r,g,b,a = C["ct"]; c.set_line_width(1.25 if big else .8); c.set_source_rgba(r,g,b,a*(1.5 if big else .9)); c.stroke()
     for x,y,r in trees: c.arc(x+2,y+2.4,r,0,math.tau); col(C["sh"]); c.fill()
     for x,y,r in trees: c.arc(x,y,r,0,math.tau); col(C["tree"]); c.fill()
     for b, h in blds: fill(translate(b, h*.75, h*.9).union(translate(b, h*.4, h*.45)), C["sh"])
-    for b, h in blds: fill(b, C["bld"]); path(b); col(C["edge"]); c.set_line_width(.8); c.stroke()
-    im = Image.frombuffer("RGB",(W,H),bytes(s.get_data()),"raw","BGRX",0,1)
-    im.save(f"{OUT}/plan-{name}.webp", quality=62, method=6); im.resize((900,H//2),Image.LANCZOS).save(f"{OUT}/plan-{name}-m.webp", quality=60, method=6); return im
+    for b, h in blds: fill(b, C["bld"]); path(b); col(C["edge"]); c.set_line_width(.7); c.stroke()
+    for b, k in bays:
+        i = b.buffer(-1.8, join_style=2)
+        if i.is_empty: continue
+        path(i); col(C["edge"]); c.set_line_width(.45); c.stroke()
+        if k < .45: q = b.representative_point(); c.rectangle(q.x-1.6, q.y-1.2, 3.2, 2.4); col(C["roof"]); c.fill()
+    im = Image.frombuffer("RGB",(W*K,H*K),bytes(s.get_data()),"raw","BGRX",0,1); th = H*K//N
+    for i in range(N):
+        t = im.crop((0, i*th, W*K, (i+1)*th))
+        t.save(f"{OUT}/{name}-{i}.webp", quality=88, method=6, use_sharp_yuv=True)
+        t.resize((1500, round(th*1500/(W*K))), Image.LANCZOS).save(f"{OUT}/{name}-{i}-m.webp", quality=84, method=6, use_sharp_yuv=True)
+    return im
 for n, C in PAL.items(): render(n, C)
-print(len(blocks), "blocks", len(blds), "buildings", len(farms), "farms")
+print(len(blocks), "blocks", len(blds), "buildings", len(farms), "fields")

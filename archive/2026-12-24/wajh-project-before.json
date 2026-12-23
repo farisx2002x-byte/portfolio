@@ -1,0 +1,155 @@
+[
+ {
+  "id": "multipolar-development",
+  "order": 3,
+  "featured": true,
+  "added": "2026-12-23",
+  "title": {
+   "ar": "المخطط الهيكلي لمحافظة الوجه: إقليم من أربع مدن",
+   "en": "Al Wajh structure plan: one region, four cities"
+  },
+  "summary": {
+   "ar": "الوجه وضباء والبداء وأشواق مدن متباعدة بخدمات غير متوازنة. الدراسة تقرأ وضعها الراهن، ثم تقترح إقليماً حضرياً متعدد المراكز يربطها بقطار إقليمي ويعطي كل مدينة دوراً وخريطة استعمالات حتى 2050.",
+   "en": "Al Wajh, Duba, Al Bad' and Ashwaq are far apart and unevenly served. The study reads today's conditions, then proposes a polycentric region linked by regional rail, with a role and a 2050 land-use map for each city."
+  },
+  "categories": [
+   "regional",
+   "planning",
+   "gis"
+  ],
+  "type": "course",
+  "course": "URP355 · استديو التخطيط العمراني · 2026",
+  "year": 2026,
+  "status": "completed",
+  "role": {
+   "ar": "ضمن فريق: تحليل الملاءمة بنظم المعلومات الجغرافية، والمشاركة في صياغة الموجهات التخطيطية",
+   "en": "Within a team: GIS suitability analysis and co-writing the planning directives"
+  },
+  "tools": [
+   "ArcGIS Pro"
+  ],
+  "skills": [
+   "suitability-analysis",
+   "regional-planning",
+   "land-use",
+   "arcgis-pro",
+   "presentations"
+  ],
+  "metrics": [
+   {
+    "value": "4",
+    "label": {
+     "ar": "مدن في إقليم واحد",
+     "en": "cities in one region"
+    }
+   },
+   {
+    "value": "2050",
+    "label": {
+     "ar": "سنة الهدف",
+     "en": "target year"
+    }
+   },
+   {
+    "value": "8",
+    "label": {
+     "ar": "معايير لاختيار المدينة القائدة",
+     "en": "criteria for choosing the lead city"
+    }
+   }
+  ],
+  "cover": "media/projects/multipolar-development/cover.webp",
+  "gallery": [
+   {
+    "src": "media/projects/multipolar-development/boards/board-1.webp",
+    "caption": {
+     "ar": "لوحة 1 من 5 · الوضع الراهن: المقدمة والقضية والمنهجية",
+     "en": "Board 1 of 5 · Existing conditions: issue and method"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/boards/board-2.webp",
+    "caption": {
+     "ar": "لوحة 2 من 5 · الوضع الراهن: السكان والاقتصاد والبيئة واستخدامات الأراضي",
+     "en": "Board 2 of 5 · Existing conditions: population, economy, environment, land use"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/boards/board-3.webp",
+    "caption": {
+     "ar": "لوحة 3 من 5 · الوضع الراهن: العمران والخدمات والنقل والبنية التحتية",
+     "en": "Board 3 of 5 · Existing conditions: urban fabric, services, transport, infrastructure"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/boards/board-4.webp",
+    "caption": {
+     "ar": "لوحة 4 من 5 · الموجه: إقليم حضري متعدد المراكز",
+     "en": "Board 4 of 5 · The directive: a polycentric urban region"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/boards/board-5.webp",
+    "caption": {
+     "ar": "لوحة 5 من 5 · استعمالات الأراضي المقترحة 2050 للمدن الأربع",
+     "en": "Board 5 of 5 · Proposed 2050 land use for the four cities"
+    }
+   }
+  ],
+  "slides": [
+   {
+    "src": "media/projects/multipolar-development/slides/slide-01.webp",
+    "caption": {
+     "ar": "الغلاف",
+     "en": "Cover"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/slide-02.webp",
+    "caption": {
+     "ar": "قضية المشروع",
+     "en": "The planning issue"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/slide-03.webp",
+    "caption": {
+     "ar": "عيوب كل مدينة اليوم",
+     "en": "What each city lacks today"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/slide-04.webp",
+    "caption": {
+     "ar": "نظرية الإقليم الحضري متعدد المراكز",
+     "en": "Polycentric urban region theory"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/slide-05.webp",
+    "caption": {
+     "ar": "المثال المشابه: خليج سان فرانسيسكو",
+     "en": "Precedent: San Francisco Bay"
+    }
+   }
+  ],
+  "files": [],
+  "links": [],
+  "location": {
+   "name": {
+    "ar": "الوجه، تبوك",
+    "en": "Al Wajh, Tabuk"
+   },
+   "lat": 26.24,
+   "lon": 36.46
+  },
+  "team": {
+   "ar": "عمل جماعي",
+   "en": "Team project"
+  },
+  "fullDeck": {
+   "onRequest": true,
+   "pages": 29
+  }
+ }
+]

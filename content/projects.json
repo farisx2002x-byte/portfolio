@@ -571,38 +571,939 @@
   ],
   "slides": [
    {
-    "src": "media/projects/multipolar-development/slides/slide-01.webp",
+    "src": "media/projects/multipolar-development/slides/s-001.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-001-t.webp",
     "caption": {
      "ar": "الغلاف",
-     "en": "Cover"
+     "en": "Slide 1"
     }
    },
    {
-    "src": "media/projects/multipolar-development/slides/slide-02.webp",
+    "src": "media/projects/multipolar-development/slides/s-002.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-002-t.webp",
+    "caption": {
+     "ar": "بسم الله الرحمن الرحيم",
+     "en": "Slide 2"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-004.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-004-t.webp",
+    "caption": {
+     "ar": "محتويات العرض",
+     "en": "Slide 4"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-005.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-005-t.webp",
+    "caption": {
+     "ar": "القسم 01: التعريف بمنطقة الدراسة",
+     "en": "Slide 5"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-006.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-006-t.webp",
+    "caption": {
+     "ar": "التعريف بمنطقة الدراسة",
+     "en": "Slide 6"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-007.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-007-t.webp",
+    "caption": {
+     "ar": "أبرز المرافق في منطقة الدراسة",
+     "en": "Slide 7"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-008.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-008-t.webp",
     "caption": {
      "ar": "قضية المشروع",
-     "en": "The planning issue"
+     "en": "Slide 8"
     }
    },
    {
-    "src": "media/projects/multipolar-development/slides/slide-03.webp",
+    "src": "media/projects/multipolar-development/slides/s-009.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-009-t.webp",
     "caption": {
-     "ar": "عيوب كل مدينة اليوم",
-     "en": "What each city lacks today"
+     "ar": "منهجية الدراسة",
+     "en": "Slide 9"
     }
    },
    {
-    "src": "media/projects/multipolar-development/slides/slide-04.webp",
+    "src": "media/projects/multipolar-development/slides/s-010.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-010-t.webp",
     "caption": {
-     "ar": "نظرية الإقليم الحضري متعدد المراكز",
-     "en": "Polycentric urban region theory"
+     "ar": "القسم 02: أدبيات الدراسة",
+     "en": "Slide 10"
     }
    },
    {
-    "src": "media/projects/multipolar-development/slides/slide-05.webp",
+    "src": "media/projects/multipolar-development/slides/s-011.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-011-t.webp",
     "caption": {
-     "ar": "المثال المشابه: خليج سان فرانسيسكو",
-     "en": "Precedent: San Francisco Bay"
+     "ar": "المخطط العام",
+     "en": "Slide 11"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-012.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-012-t.webp",
+    "caption": {
+     "ar": "أنماط شبكات الشوارع",
+     "en": "Slide 12"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-013.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-013-t.webp",
+    "caption": {
+     "ar": "الاستراتيجية العمرانية",
+     "en": "Slide 13"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-014.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-014-t.webp",
+    "caption": {
+     "ar": "الاستراتيجية العمرانية الوطنية للمملكة",
+     "en": "Slide 14"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-015.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-015-t.webp",
+    "caption": {
+     "ar": "الاستراتيجية العمرانية الوطنية لمنطقة الدراسة",
+     "en": "Slide 15"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-016.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-016-t.webp",
+    "caption": {
+     "ar": "المخطط الإقليمي لمنطقة تبوك",
+     "en": "Slide 16"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-017.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-017-t.webp",
+    "caption": {
+     "ar": "رؤية المملكة 2030",
+     "en": "Slide 17"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-018.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-018-t.webp",
+    "caption": {
+     "ar": "المعنيون بالدراسة",
+     "en": "Slide 18"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-019.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-019-t.webp",
+    "caption": {
+     "ar": "بيانات المشروع حالياً وبحلول 2050",
+     "en": "Slide 19"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-020.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-020-t.webp",
+    "caption": {
+     "ar": "القسم 03: دراسة وتحليل الوضع الراهن",
+     "en": "Slide 20"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-021.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-021-t.webp",
+    "caption": {
+     "ar": "3.1 السكان والاقتصاد",
+     "en": "Slide 21"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-022.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-022-t.webp",
+    "caption": {
+     "ar": "السكان والاقتصاد: الوضع الحالي",
+     "en": "Slide 22"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-023.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-023-t.webp",
+    "caption": {
+     "ar": "السكان والاقتصاد: الوضع المستقبلي",
+     "en": "Slide 23"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-024.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-024-t.webp",
+    "caption": {
+     "ar": "السكان والاقتصاد: مولدات الوظائف",
+     "en": "Slide 24"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-025.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-025-t.webp",
+    "caption": {
+     "ar": "الكثافة السكانية",
+     "en": "Slide 25"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-026.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-026-t.webp",
+    "caption": {
+     "ar": "التحليل الرباعي: السكان والاقتصاد",
+     "en": "Slide 26"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-027.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-027-t.webp",
+    "caption": {
+     "ar": "المشكلات والحلول: السكان والاقتصاد",
+     "en": "Slide 27"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-028.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-028-t.webp",
+    "caption": {
+     "ar": "3.2 الدراسات البيئية",
+     "en": "Slide 28"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-029.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-029-t.webp",
+    "caption": {
+     "ar": "المناخ في المدن الأربع",
+     "en": "Slide 29"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-030.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-030-t.webp",
+    "caption": {
+     "ar": "التضاريس والأودية",
+     "en": "Slide 30"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-031.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-031-t.webp",
+    "caption": {
+     "ar": "أنواع التربة",
+     "en": "Slide 31"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-032.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-032-t.webp",
+    "caption": {
+     "ar": "المياه الجوفية: الوضع الراهن",
+     "en": "Slide 32"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-033.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-033-t.webp",
+    "caption": {
+     "ar": "الآبار والأماكن الأمثل للزراعة",
+     "en": "Slide 33"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-034.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-034-t.webp",
+    "caption": {
+     "ar": "الثروة المعدنية في منطقة الدراسة",
+     "en": "Slide 34"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-035.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-035-t.webp",
+    "caption": {
+     "ar": "خريطة الثروة المعدنية",
+     "en": "Slide 35"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-036.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-036-t.webp",
+    "caption": {
+     "ar": "المحاجر والكسارات",
+     "en": "Slide 36"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-037.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-037-t.webp",
+    "caption": {
+     "ar": "الغطاء النباتي",
+     "en": "Slide 37"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-038.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-038-t.webp",
+    "caption": {
+     "ar": "النباتات المحلية: الأشجار والشجيرات",
+     "en": "Slide 38"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-039.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-039-t.webp",
+    "caption": {
+     "ar": "النباتات المحلية: الساحلية والملحية والأعشاب",
+     "en": "Slide 39"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-040.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-040-t.webp",
+    "caption": {
+     "ar": "التلوث",
+     "en": "Slide 40"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-041.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-041-t.webp",
+    "caption": {
+     "ar": "التحليل الرباعي: الدراسات البيئية",
+     "en": "Slide 41"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-042.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-042-t.webp",
+    "caption": {
+     "ar": "المشكلات والحلول: الدراسات البيئية",
+     "en": "Slide 42"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-043.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-043-t.webp",
+    "caption": {
+     "ar": "3.3 الخصائص العمرانية",
+     "en": "Slide 43"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-044.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-044-t.webp",
+    "caption": {
+     "ar": "استخدامات الأراضي",
+     "en": "Slide 44"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-045.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-045-t.webp",
+    "caption": {
+     "ar": "مراكز المدن الأربع",
+     "en": "Slide 45"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-046.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-046-t.webp",
+    "caption": {
+     "ar": "الواجهات البحرية: الوجه وضباء",
+     "en": "Slide 46"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-047.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-047-t.webp",
+    "caption": {
+     "ar": "النمو العمراني (1985 - 2019)",
+     "en": "Slide 47"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-048.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-048-t.webp",
+    "caption": {
+     "ar": "الأراضي الفضاء",
+     "en": "Slide 48"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-049.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-049-t.webp",
+    "caption": {
+     "ar": "المناطق العشوائية وغير المخططة",
+     "en": "Slide 49"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-050.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-050-t.webp",
+    "caption": {
+     "ar": "الخدمات والمقومات السياحية",
+     "en": "Slide 50"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-051.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-051-t.webp",
+    "caption": {
+     "ar": "التحليل الرباعي: الخصائص العمرانية",
+     "en": "Slide 51"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-052.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-052-t.webp",
+    "caption": {
+     "ar": "المشكلات والحلول: الخصائص العمرانية",
+     "en": "Slide 52"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-053.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-053-t.webp",
+    "caption": {
+     "ar": "3.4 الخدمات",
+     "en": "Slide 53"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-054.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-054-t.webp",
+    "caption": {
+     "ar": "رياض الأطفال",
+     "en": "Slide 54"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-055.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-055-t.webp",
+    "caption": {
+     "ar": "المدارس الابتدائية",
+     "en": "Slide 55"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-056.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-056-t.webp",
+    "caption": {
+     "ar": "المدارس المتوسطة",
+     "en": "Slide 56"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-057.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-057-t.webp",
+    "caption": {
+     "ar": "المدارس الثانوية",
+     "en": "Slide 57"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-058.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-058-t.webp",
+    "caption": {
+     "ar": "الجامعات والكليات والمعاهد",
+     "en": "Slide 58"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-059.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-059-t.webp",
+    "caption": {
+     "ar": "المساجد المحلية والجامعة: صلوات الفريضة",
+     "en": "Slide 59"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-060.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-060-t.webp",
+    "caption": {
+     "ar": "المساجد الجامعة",
+     "en": "Slide 60"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-061.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-061-t.webp",
+    "caption": {
+     "ar": "الحدائق والمساحات الخضراء",
+     "en": "Slide 61"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-062.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-062-t.webp",
+    "caption": {
+     "ar": "المراكز الصحية",
+     "en": "Slide 62"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-063.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-063-t.webp",
+    "caption": {
+     "ar": "مراكز الرعاية الصحية الأولية",
+     "en": "Slide 63"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-064.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-064-t.webp",
+    "caption": {
+     "ar": "المستشفيات",
+     "en": "Slide 64"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-065.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-065-t.webp",
+    "caption": {
+     "ar": "مراكز الشرطة",
+     "en": "Slide 65"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-066.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-066-t.webp",
+    "caption": {
+     "ar": "الدفاع المدني",
+     "en": "Slide 66"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-067.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-067-t.webp",
+    "caption": {
+     "ar": "البريد",
+     "en": "Slide 67"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-068.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-068-t.webp",
+    "caption": {
+     "ar": "الخدمات التجارية",
+     "en": "Slide 68"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-069.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-069-t.webp",
+    "caption": {
+     "ar": "الخدمات التجارية والحكومية",
+     "en": "Slide 69"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-070.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-070-t.webp",
+    "caption": {
+     "ar": "الخدمات الحكومية",
+     "en": "Slide 70"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-071.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-071-t.webp",
+    "caption": {
+     "ar": "مقارنة تغطية الخدمات",
+     "en": "Slide 71"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-072.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-072-t.webp",
+    "caption": {
+     "ar": "الاحتياج من الخدمات حتى 2050",
+     "en": "Slide 72"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-073.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-073-t.webp",
+    "caption": {
+     "ar": "التحليل الرباعي: الخدمات",
+     "en": "Slide 73"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-074.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-074-t.webp",
+    "caption": {
+     "ar": "المشكلات والحلول: الخدمات",
+     "en": "Slide 74"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-075.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-075-t.webp",
+    "caption": {
+     "ar": "3.5 النقل والمرور",
+     "en": "Slide 75"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-076.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-076-t.webp",
+    "caption": {
+     "ar": "تدرج الشوارع",
+     "en": "Slide 76"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-077.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-077-t.webp",
+    "caption": {
+     "ar": "أنواع التقاطعات",
+     "en": "Slide 77"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-078.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-078-t.webp",
+    "caption": {
+     "ar": "مولدات الحركة",
+     "en": "Slide 78"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-079.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-079-t.webp",
+    "caption": {
+     "ar": "الازدحام المروري: متوسط أوقات الذروة",
+     "en": "Slide 79"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-080.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-080-t.webp",
+    "caption": {
+     "ar": "الازدحام المروري: مقارنة المدن",
+     "en": "Slide 80"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-081.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-081-t.webp",
+    "caption": {
+     "ar": "التحليل الرباعي: النقل والمرور",
+     "en": "Slide 81"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-082.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-082-t.webp",
+    "caption": {
+     "ar": "المشكلات والحلول: النقل والمرور",
+     "en": "Slide 82"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-083.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-083-t.webp",
+    "caption": {
+     "ar": "3.6 البنية التحتية",
+     "en": "Slide 83"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-084.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-084-t.webp",
+    "caption": {
+     "ar": "البنية التحتية",
+     "en": "Slide 84"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-085.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-085-t.webp",
+    "caption": {
+     "ar": "المياه والصرف الصحي",
+     "en": "Slide 85"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-086.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-086-t.webp",
+    "caption": {
+     "ar": "الكهرباء والنفايات",
+     "en": "Slide 86"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-087.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-087-t.webp",
+    "caption": {
+     "ar": "التحليل الرباعي: البنية التحتية",
+     "en": "Slide 87"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-088.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-088-t.webp",
+    "caption": {
+     "ar": "المشكلات والحلول: البنية التحتية",
+     "en": "Slide 88"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-089.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-089-t.webp",
+    "caption": {
+     "ar": "3.7 التحليل والمقارنة",
+     "en": "Slide 89"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-090.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-090-t.webp",
+    "caption": {
+     "ar": "التحليل الرباعي للمدن الأربع",
+     "en": "Slide 90"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-091.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-091-t.webp",
+    "caption": {
+     "ar": "المقارنة الشاملة لاستعمالات الأراضي",
+     "en": "Slide 91"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-092.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-092-t.webp",
+    "caption": {
+     "ar": "القيود والفرص العمرانية",
+     "en": "Slide 92"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-093.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-093-t.webp",
+    "caption": {
+     "ar": "أبرز نتائج الوضع الراهن",
+     "en": "Slide 93"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-094.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-094-t.webp",
+    "caption": {
+     "ar": "المشاكل الشاملة للإقليم",
+     "en": "Slide 94"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-095.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-095-t.webp",
+    "caption": {
+     "ar": "القسم 04: الموجه التخطيطي",
+     "en": "Slide 95"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-096.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-096-t.webp",
+    "caption": {
+     "ar": "قضية المشروع: إقليم بلا مخطط يجمعه",
+     "en": "Slide 96"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-097.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-097-t.webp",
+    "caption": {
+     "ar": "مشكلات الإقليم",
+     "en": "Slide 97"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-098.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-098-t.webp",
+    "caption": {
+     "ar": "من المشكلات إلى الحلول",
+     "en": "Slide 98"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-099.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-099-t.webp",
+    "caption": {
+     "ar": "الموجه: إقليم حضري متعدد المراكز",
+     "en": "Slide 99"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-100.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-100-t.webp",
+    "caption": {
+     "ar": "مثال مشابه: إقليم خليج سان فرانسيسكو",
+     "en": "Slide 100"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-101.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-101-t.webp",
+    "caption": {
+     "ar": "مدن المثال: وظيفة كل مدينة",
+     "en": "Slide 101"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-102.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-102-t.webp",
+    "caption": {
+     "ar": "معايير اختيار المدينة المليونية",
+     "en": "Slide 102"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-103.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-103-t.webp",
+    "caption": {
+     "ar": "أدوار المدن وتوزيع سكان 2050",
+     "en": "Slide 103"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-104.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-104-t.webp",
+    "caption": {
+     "ar": "البديل الشعاعي للقطار",
+     "en": "Slide 104"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-105.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-105-t.webp",
+    "caption": {
+     "ar": "احتياجات المدن الأربع حتى 2050",
+     "en": "Slide 105"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-106.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-106-t.webp",
+    "caption": {
+     "ar": "احتياجات الوجه حتى 2050",
+     "en": "Slide 106"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-107.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-107-t.webp",
+    "caption": {
+     "ar": "الوجه ومثالها العالمي: لونغ بيتش",
+     "en": "Slide 107"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-108.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-108-t.webp",
+    "caption": {
+     "ar": "توزيع استعمالات الوجه 2050",
+     "en": "Slide 108"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-109.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-109-t.webp",
+    "caption": {
+     "ar": "احتياجات ضباء حتى 2050",
+     "en": "Slide 109"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-110.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-110-t.webp",
+    "caption": {
+     "ar": "ضباء ومثالها العالمي: أوكلاند",
+     "en": "Slide 110"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-111.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-111-t.webp",
+    "caption": {
+     "ar": "توزيع استعمالات ضباء 2050",
+     "en": "Slide 111"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-112.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-112-t.webp",
+    "caption": {
+     "ar": "احتياجات البداء حتى 2050",
+     "en": "Slide 112"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-113.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-113-t.webp",
+    "caption": {
+     "ar": "البداء ومثالها العالمي: دافيس",
+     "en": "Slide 113"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-114.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-114-t.webp",
+    "caption": {
+     "ar": "توزيع استعمالات البداء 2050",
+     "en": "Slide 114"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-115.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-115-t.webp",
+    "caption": {
+     "ar": "احتياجات أشواق حتى 2050",
+     "en": "Slide 115"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-116.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-116-t.webp",
+    "caption": {
+     "ar": "أشواق ومثالها العالمي: برولي",
+     "en": "Slide 116"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-117.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-117-t.webp",
+    "caption": {
+     "ar": "توزيع استعمالات أشواق 2050",
+     "en": "Slide 117"
+    }
+   },
+   {
+    "src": "media/projects/multipolar-development/slides/s-118.webp",
+    "thumb": "media/projects/multipolar-development/slides/s-118-t.webp",
+    "caption": {
+     "ar": "الختام",
+     "en": "Slide 118"
     }
    }
   ],
@@ -622,7 +1523,7 @@
   },
   "fullDeck": {
    "onRequest": true,
-   "pages": 29
+   "pages": 118
   }
  },
  {

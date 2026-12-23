@@ -1,31 +1,56 @@
 [
  {
-  "id": "gis-maps",
+  "id": "aerial",
   "title": {
-   "ar": "خرائط وتحليل GIS",
-   "en": "GIS maps & analysis"
+   "ar": "تصوير جوي",
+   "en": "Aerial photography"
   },
   "description": {
-   "ar": "خرائط إخراج احترافية وتحليلات مكانية لمشاريع الطلاب والجهات.",
-   "en": "Professional map layouts and spatial analysis."
+   "ar": "تصوير ورفع بالدرون للمواقع والمشاريع.",
+   "en": "Drone imaging and site survey."
   },
-  "includes": [
-   {
-    "ar": "خرائط إخراج",
-    "en": "خرائط إخراج"
-   },
-   {
-    "ar": "تحليل ملاءمة",
-    "en": "تحليل ملاءمة"
-   },
-   {
-    "ar": "تحليل شبكات",
-    "en": "تحليل شبكات"
-   }
-  ],
+  "includes": [],
   "priceFrom": null,
   "currency": "SAR",
-  "icon": "map",
+  "icon": "aerial",
+  "skills": [
+   "drones",
+   "surveying"
+  ]
+ },
+ {
+  "id": "model3d",
+  "title": {
+   "ar": "نمذجة ثلاثية الأبعاد",
+   "en": "3D modelling"
+  },
+  "description": {
+   "ar": "نماذج ومخططات من صور الدرون.",
+   "en": "Models and plans from drone images."
+  },
+  "includes": [],
+  "priceFrom": null,
+  "currency": "SAR",
+  "icon": "model3d",
+  "skills": [
+   "photogrammetry",
+   "drones"
+  ]
+ },
+ {
+  "id": "gis",
+  "title": {
+   "ar": "خرائط GIS",
+   "en": "GIS maps"
+  },
+  "description": {
+   "ar": "خرائط إخراج وتحليلات مكانية.",
+   "en": "Map layouts and spatial analysis."
+  },
+  "includes": [],
+  "priceFrom": null,
+  "currency": "SAR",
+  "icon": "gis",
   "skills": [
    "arcgis-pro",
    "suitability-analysis",
@@ -33,25 +58,53 @@
   ]
  },
  {
-  "id": "presentations",
+  "id": "automation",
   "title": {
-   "ar": "عروض تقديمية",
-   "en": "Presentation design"
+   "ar": "أتمتة وأدوات",
+   "en": "Automation"
   },
   "description": {
-   "ar": "عروض عربية وإنجليزية بهوية مرتبة.",
-   "en": "Arabic and English decks with a clean visual identity."
+   "ar": "سكربتات وبرامج تختصر العمل المتكرر.",
+   "en": "Scripts that remove repetitive work."
   },
-  "includes": [
-   {
-    "ar": "مشاريع تخرج",
-    "en": "مشاريع تخرج"
-   },
-   {
-    "ar": "عروض شركات",
-    "en": "عروض شركات"
-   }
-  ],
+  "includes": [],
+  "priceFrom": null,
+  "currency": "SAR",
+  "icon": "automation",
+  "skills": [
+   "automation",
+   "excel"
+  ]
+ },
+ {
+  "id": "research",
+  "title": {
+   "ar": "أبحاث علمية",
+   "en": "Research"
+  },
+  "description": {
+   "ar": "كتابة وتنسيق وتوثيق الدراسات والتقارير.",
+   "en": "Writing, formatting and referencing studies."
+  },
+  "includes": [],
+  "priceFrom": null,
+  "currency": "SAR",
+  "icon": "research",
+  "skills": [
+   "report-writing"
+  ]
+ },
+ {
+  "id": "slides",
+  "title": {
+   "ar": "عروض تقديمية",
+   "en": "Presentations"
+  },
+  "description": {
+   "ar": "عروض وبوسترات عربية وإنجليزية.",
+   "en": "Arabic and English decks and posters."
+  },
+  "includes": [],
   "priceFrom": null,
   "currency": "SAR",
   "icon": "slides",
@@ -60,181 +113,111 @@
   ]
  },
  {
-  "id": "reports",
+  "id": "events",
   "title": {
-   "ar": "تقارير وبحوث",
-   "en": "Reports & research"
+   "ar": "فعاليات",
+   "en": "Events"
   },
   "description": {
-   "ar": "كتابة وتنسيق تقارير ودراسات أكاديمية وفنية.",
-   "en": "Writing and formatting academic and technical reports."
+   "ar": "مشاركة في تنظيم الفعاليات والمعارض.",
+   "en": "Helping organise events and exhibitions."
   },
-  "includes": [
-   {
-    "ar": "تنسيق",
-    "en": "تنسيق"
-   },
-   {
-    "ar": "توثيق APA",
-    "en": "توثيق APA"
-   }
-  ],
+  "includes": [],
   "priceFrom": null,
   "currency": "SAR",
-  "icon": "report",
+  "icon": "events",
+  "skills": []
+ },
+ {
+  "id": "contest",
+  "title": {
+   "ar": "مسابقات وهاكاثونات",
+   "en": "Competitions"
+  },
+  "description": {
+   "ar": "مشاركة ضمن فرق المسابقات والهاكاثونات.",
+   "en": "Joining competition and hackathon teams."
+  },
+  "includes": [],
+  "priceFrom": null,
+  "currency": "SAR",
+  "icon": "contest",
   "skills": [
-   "report-writing"
+   "urban-design"
   ]
  },
  {
-  "id": "cv-portfolio",
+  "id": "web",
   "title": {
-   "ar": "سيرة ذاتية وبورتفوليو",
+   "ar": "مواقع وحلول رقمية",
+   "en": "Websites & digital"
+  },
+  "description": {
+   "ar": "مواقع وأدوات صغيرة ورموز QR بمساعدة الذكاء الاصطناعي.",
+   "en": "Sites, small tools and QR codes, built with AI."
+  },
+  "includes": [],
+  "priceFrom": null,
+  "currency": "SAR",
+  "icon": "web",
+  "skills": [
+   "ai-tools",
+   "web-mapping"
+  ]
+ },
+ {
+  "id": "cv",
+  "title": {
+   "ar": "سيرة وبورتفوليو",
    "en": "CV & portfolio"
   },
   "description": {
-   "ar": "سيرة ذاتية احترافية وصفحات شخصية.",
-   "en": "Professional CVs and personal portfolio pages."
+   "ar": "سيرة ذاتية احترافية وصفحة شخصية.",
+   "en": "Professional CVs and personal pages."
   },
-  "includes": [
-   {
-    "ar": "CV",
-    "en": "CV"
-   },
-   {
-    "ar": "موقع شخصي",
-    "en": "موقع شخصي"
-   }
-  ],
+  "includes": [],
   "priceFrom": null,
   "currency": "SAR",
-  "icon": "user",
+  "icon": "cv",
   "skills": [
    "presentations",
    "ai-tools"
   ]
  },
  {
-  "id": "automation",
+  "id": "video",
   "title": {
-   "ar": "أتمتة وأدوات",
-   "en": "Automation & tools"
+   "ar": "فيديو ومونتاج",
+   "en": "Video & editing"
   },
   "description": {
-   "ar": "سكربتات وبرامج تختصر العمل المتكرر.",
-   "en": "Scripts and tools that remove repetitive work."
+   "ar": "أفلام تعريفية وترويجية قصيرة.",
+   "en": "Short intro and promo films."
   },
-  "includes": [
-   {
-    "ar": "Python",
-    "en": "Python"
-   },
-   {
-    "ar": "ArcPy",
-    "en": "ArcPy"
-   },
-   {
-    "ar": "Excel",
-    "en": "Excel"
-   }
-  ],
+  "includes": [],
   "priceFrom": null,
   "currency": "SAR",
-  "icon": "code",
-  "skills": [
-   "automation",
-   "excel"
-  ]
- },
- {
-  "id": "drone-survey",
-  "title": {
-   "ar": "رفع بالدرون ونمذجة",
-   "en": "Drone survey & 3D models"
-  },
-  "description": {
-   "ar": "رفع جوي ومعالجة صور لإنتاج نماذج ومخططات.",
-   "en": "Aerial survey and photogrammetric 3D models."
-  },
-  "includes": [
-   {
-    "ar": "Metashape",
-    "en": "Metashape"
-   },
-   {
-    "ar": "DJI",
-    "en": "DJI"
-   }
-  ],
-  "priceFrom": null,
-  "currency": "SAR",
-  "icon": "drone",
-  "skills": [
-   "drones",
-   "photogrammetry"
-  ]
- },
- {
-  "id": "qr",
-  "title": {
-   "ar": "QR وحلول رقمية",
-   "en": "QR & digital solutions"
-  },
-  "description": {
-   "ar": "أكواد QR ذكية ومنتجات رقمية بسيطة.",
-   "en": "Smart QR codes and simple digital products."
-  },
-  "includes": [
-   {
-    "ar": "QR دائم",
-    "en": "QR دائم"
-   },
-   {
-    "ar": "صفحات هبوط",
-    "en": "صفحات هبوط"
-   }
-  ],
-  "priceFrom": null,
-  "currency": "SAR",
-  "icon": "qr",
+  "icon": "video",
   "skills": [
    "ai-tools"
   ]
  },
  {
-  "id": "ai-web",
+  "id": "brand",
   "title": {
-   "ar": "مواقع وأدوات بمساعدة الذكاء الاصطناعي",
-   "en": "Websites & tools built with AI"
+   "ar": "هوية بصرية",
+   "en": "Brand identity"
   },
   "description": {
-   "ar": "موقع تعريفي أو بورتفوليو أو أداة صغيرة تُبنى بسرعة بمساعدة الذكاء الاصطناعي، بتصميم مرتب ومحتوى منظم، مثل هذا الموقع نفسه.",
-   "en": "A landing page, portfolio or small tool built fast with AI assistance, with a clean design and organised content, like this very site."
+   "ar": "شعارات وألوان وتطبيقات الهوية.",
+   "en": "Logos, colours and brand applications."
   },
-  "includes": [
-   {
-    "ar": "موقع شخصي أو بورتفوليو",
-    "en": "Personal site / portfolio"
-   },
-   {
-    "ar": "أداة ويب صغيرة",
-    "en": "Small web tool"
-   },
-   {
-    "ar": "QR وروابط ذكية",
-    "en": "QR & smart links"
-   },
-   {
-    "ar": "نشر على استضافة مجانية",
-    "en": "Free hosting setup"
-   }
-  ],
+  "includes": [],
   "priceFrom": null,
   "currency": "SAR",
-  "icon": "spark",
+  "icon": "brand",
   "skills": [
-   "ai-tools",
-   "web-mapping"
+   "adobe"
   ]
  }
 ]

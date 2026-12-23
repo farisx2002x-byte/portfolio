@@ -2,18 +2,60 @@
  {
   "id": "boards-wajh",
   "title": {
-   "ar": "لوحات المخطط الهيكلي لمحافظة الوجه (فريق)",
-   "en": "Al Wajh structure plan boards (team)"
+   "ar": "لوحات المخطط الهيكلي لمحافظة الوجه: خمس لوحات (فريق)",
+   "en": "Al Wajh structure plan: five boards (team)"
   },
   "kind": "board",
   "size": "",
   "course": "URP355",
   "project": "multipolar-development",
-  "image": "media/posters/boards-wajh.webp",
+  "image": "media/projects/multipolar-development/boards/board-1-s.webp",
   "publishable": true,
   "pdf": "request",
-  "w": 1600,
-  "h": 1433
+  "w": 900,
+  "h": 1636,
+  "pages": [
+   {
+    "image": "media/projects/multipolar-development/boards/board-1-s.webp",
+    "full": "media/projects/multipolar-development/boards/board-1.webp",
+    "title": {
+     "ar": "المقدمة والقضية والمنهجية",
+     "en": "Issue and method"
+    }
+   },
+   {
+    "image": "media/projects/multipolar-development/boards/board-2-s.webp",
+    "full": "media/projects/multipolar-development/boards/board-2.webp",
+    "title": {
+     "ar": "السكان والاقتصاد والبيئة",
+     "en": "Population, economy, environment"
+    }
+   },
+   {
+    "image": "media/projects/multipolar-development/boards/board-3-s.webp",
+    "full": "media/projects/multipolar-development/boards/board-3.webp",
+    "title": {
+     "ar": "العمران والخدمات والنقل",
+     "en": "Urban fabric, services, transport"
+    }
+   },
+   {
+    "image": "media/projects/multipolar-development/boards/board-4-s.webp",
+    "full": "media/projects/multipolar-development/boards/board-4.webp",
+    "title": {
+     "ar": "الموجه: إقليم متعدد المراكز",
+     "en": "The directive: a polycentric region"
+    }
+   },
+   {
+    "image": "media/projects/multipolar-development/boards/board-5-s.webp",
+    "full": "media/projects/multipolar-development/boards/board-5.webp",
+    "title": {
+     "ar": "استعمالات الأراضي المقترحة 2050",
+     "en": "Proposed 2050 land use"
+    }
+   }
+  ]
  },
  {
   "id": "poster-orex-office",
@@ -30,42 +72,6 @@
   "pdf": "request",
   "w": 1400,
   "h": 2545
- },
- {
-  "id": "mural-kau-miaf",
-  "title": {
-   "ar": "جدارية معالم جامعة الملك عبدالعزيز",
-   "en": "KAU landmarks mural"
-  },
-  "kind": "mural",
-  "size": "",
-  "course": "جناح الجامعة · مهرجان المدينة المنورة الدولي للعمارة 2026",
-  "image": "media/posters/mural-kau-miaf.webp",
-  "publishable": true,
-  "note": {
-   "ar": "تصميم الجدارية المحيطة بشاشة جناح الجامعة في المهرجان.",
-   "en": "Wall mural designed around the screen of the university's festival booth."
-  },
-  "w": 2000,
-  "h": 989
- },
- {
-  "id": "poster-spa-join",
-  "title": {
-   "ar": "انضم إلى مجتمع الجمعية السعودية للمخططين العمرانيين",
-   "en": "Join the Saudi Planners Association"
-  },
-  "kind": "poster",
-  "size": "",
-  "course": "الجمعية السعودية للمخططين العمرانيين · 2026",
-  "image": "media/posters/poster-spa-join.webp",
-  "publishable": true,
-  "note": {
-   "ar": "بوستر تسجيل يجمع نموذج العضوية وحسابات الجمعية في رموز QR.",
-   "en": "A sign-up poster linking the membership form and channels through QR codes."
-  },
-  "w": 1700,
-  "h": 3091
  },
  {
   "id": "poster-jamea-studio",

@@ -1,0 +1,38 @@
+[
+ {
+  "id": "mural-kau-miaf",
+  "title": {
+   "ar": "جدارية معالم جامعة الملك عبدالعزيز",
+   "en": "KAU landmarks mural"
+  },
+  "kind": "mural",
+  "size": "",
+  "course": "جناح الجامعة · مهرجان المدينة المنورة الدولي للعمارة 2026",
+  "image": "media/posters/mural-kau-miaf.webp",
+  "publishable": true,
+  "note": {
+   "ar": "تصميم الجدارية المحيطة بشاشة جناح الجامعة في المهرجان.",
+   "en": "Wall mural designed around the screen of the university's festival booth."
+  },
+  "w": 2000,
+  "h": 989
+ },
+ {
+  "id": "poster-spa-join",
+  "title": {
+   "ar": "انضم إلى مجتمع الجمعية السعودية للمخططين العمرانيين",
+   "en": "Join the Saudi Planners Association"
+  },
+  "kind": "poster",
+  "size": "",
+  "course": "الجمعية السعودية للمخططين العمرانيين · 2026",
+  "image": "media/posters/poster-spa-join.webp",
+  "publishable": true,
+  "note": {
+   "ar": "بوستر تسجيل يجمع نموذج العضوية وحسابات الجمعية في رموز QR.",
+   "en": "A sign-up poster linking the membership form and channels through QR codes."
+  },
+  "w": 1700,
+  "h": 3091
+ }
+]

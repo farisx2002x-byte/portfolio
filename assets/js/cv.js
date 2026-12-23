@@ -6,7 +6,7 @@ let c;
 /* النسختان الرسميتان PDF (عربي/إنجليزي): معاينة + عرض + تنزيل. الرابط /cv يفتح هذه الصفحة مباشرة. */
 const PDFS = [
   { k: "ar", file: "files/cv/Faris-AlAsmari-CV-AR.pdf", upd: { ar: "تحديث: 20 ديسمبر 2026", en: "Updated: 20 December 2026" }, img: "media/cv/cv-ar.webp?v=1220", h: { ar: "العربية", en: "Arabic" }, sub: { ar: "Arabic", en: "العربية" } },
-  { k: "en", file: "files/cv/Faris-AlAsmari-CV-EN.pdf", upd: { ar: "تحديث: نوفمبر 2026", en: "Updated: November 2026" }, img: "media/cv/cv-en.webp", h: { ar: "الإنجليزية", en: "English" }, sub: { ar: "English", en: "الإنجليزية" } },
+  { k: "en", file: "files/cv/Faris-AlAsmari-CV-EN.pdf", upd: { ar: "تحديث: 24 ديسمبر 2026", en: "Updated: 24 December 2026" }, img: "media/cv/cv-en.webp?v=1224", h: { ar: "الإنجليزية", en: "English" }, sub: { ar: "English", en: "الإنجليزية" } },
 ];
 const PDF_UI = {
   ar: { kicker: "النسختان الرسميتان", h: "السيرة بصيغة PDF", lead: "نسختان جاهزتان للطباعة على صفحة A4 واحدة لكلٍّ منهما: اعرضها مباشرة أو نزّلها.", view: "عرض", dl: "تنزيل PDF", upd: "تحديث: نوفمبر 2026" },

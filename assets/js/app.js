@@ -10,6 +10,7 @@ import { atlasHtml, initAtlas } from "./atlas.js";
 import { dossierHtml, initDossier } from "./dossier.js";
 import { shelfHtml, initShelf } from "./shelf.js";
 import { tapesHtml, initTapes } from "./tapes.js";
+import { serviceArt } from "./service-art.js";
 import { galleryHtml, initGallery } from "./gallery.js";
 import { initTour } from "./tour.js";
 import { numbersHtml, heroNumsHtml, initCounters, radarHtml, journeyHtml, initJourney, initDotsNav, collapseLists, nowHtml, mixHtml, initMix, initTilt } from "./infographic.js";
@@ -232,17 +233,11 @@ function notes() {
 /* ═════ الخدمات ═════ */
 function services() {
   if (!c.services.length) return "";
-  return `<section class="wrap" id="services">${kicker(t("services_kicker"))}<h2 class="h2 rv">${t("services_h")}</h2><p class="lead">${esc(c.projects.length ? t("services_lead") : "")}</p><div class="services" id="svc-host"></div></section>`;
+  return `<section class="wrap" id="services">${kicker(t("services_kicker"))}<h2 class="h2 rv">${t("services_h")}</h2><p class="lead">${esc(t("services_lead"))}</p><div class="sv-grid" id="svc-host"></div></section>`;
 }
 function renderServicesList() {
   const host = $("#svc-host"); if (!host) return;
-  const ranked = c.projects.length && groups().length ? rankServices() : c.services.map((s) => ({ s, score: null }));
-  const top = Math.max(...ranked.map((r) => r.score || 0), 1); host.innerHTML = ranked.map((r, i) => { const s = r.s; const pct = r.score != null ? Math.round(r.score / top * 100) : null; return `<article class="svc${i === 0 && r.score ? " rec" : ""}${s.id === "ai-web" ? " ai" : ""}" style="--i:${i};--pct:${pct ?? 0}">
-      <span class="svc-n mono">${String(i + 1).padStart(2, "0")}</span>${i === 0 && r.score ? `<span class="tag tag-new rec-tag">${esc(t("recommended"))}</span>` : ""}${s.id === "ai-web" ? `<span class="tag ai-tag">AI</span>` : ""}
-      <div class="ic">${ico(s.icon || "default")}</div><h3>${esc(L(s.title))}</h3>${has(s.description) ? `<p>${esc(L(s.description))}</p>` : ""}
-      ${(s.includes || []).filter(has).length ? `<ul>${s.includes.filter(has).map((x) => `<li>${esc(L(x))}</li>`).join("")}</ul>` : ""}
-      ${pct != null ? `<div class="svc-fit"><div class="fit-bar"><i></i></div><small>${esc(t("fit"))} <b class="mono">${pct}٪</b></small></div>` : ""}
-      <div class="row"><span class="price">${s.priceFrom != null && s.priceFrom !== "" ? `${esc(t("from"))} <b>${esc(s.priceFrom)}</b> ${esc(s.currency || "SAR")}` : esc(t("on_request"))}${has(s.delivery) ? ` · ${esc(L(s.delivery))}` : ""}</span><button class="btn btn-sm svc-go" type="button" data-order="${esc(s.id)}">${esc(t("order"))} <span aria-hidden="true">←</span></button></div></article>`; }).join("");
+  host.innerHTML = c.services.map((s) => `<button type="button" class="sv" data-order="${esc(s.id)}" title="${esc(L(s.description) || "")}">${serviceArt(s.id)}<b>${esc(L(s.title))}</b></button>`).join("");
   $$("[data-order]", host).forEach((b) => b.addEventListener("click", () => { const sel = $("#svc"); if (sel) sel.value = b.dataset.order; updateWa(); $("#contact")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); setTimeout(() => $("#name")?.focus({ preventScroll: true }), 700); }));
 }
 
