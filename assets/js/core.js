@@ -12,7 +12,7 @@ export const UI = {
     nav_model: "النموذج", nav_atlas: "الخريطة", on_map: "اعرضه على الخريطة", cert_list_view: "كل الشهادات كقائمة", lib_kicker: "00 · المكتبة", lib_h: "مكتبة <em>الأعمال</em>.", nav_library: "المكتبة", atlas_kicker: "00 · الأطلس", atlas_h: "خريطة <em>المشاريع</em>.", nav_about: "عني", nav_projects: "المشاريع", nav_skills: "المهارات", nav_certs: "الشهادات",
     nav_exp: "الخبرات", nav_gis: "مختبر GIS", nav_services: "الخدمات", nav_contact: "تواصل", nav_tools: "أدوات", nav_cv: "السيرة الذاتية", nav_print: "اطبع البورتفوليو", print_hint: "نسخة مختصرة A4 من كل شيء", nav_notes: "الدفتر",
     theme: "تبديل الوضع الداكن والفاتح", lang: "EN", skip: "تخطّ إلى المحتوى",
-    hero_kicker: "نموذج ملاءمة · Weighted Overlay", ask: "ماذا تبحث عنه؟", custom: "أحدد الأوزان بنفسي",
+    hero_kicker: "نموذج ملاءمة · Weighted Overlay", ask: "ماذا تبحث عنه؟", ask_lead: "اختر ما يهمك، فتترتب مشاريعي أمامك من الأقرب لطلبك.", how_h: "كيف يصير الترتيب؟", custom: "أحدد الأوزان بنفسي",
     available: "متاح لمشاريع جديدة", unavailable: "مشغول حالياً",
     model_kicker: "01 · الطبقات والأوزان", model_h: "رتّب أعمالي <em>حسب ما تحتاجه</em>.",
     model_lead: "كل مهارة معيار بوزن، وكل مشروع موقع مرشّح. حرّك الأوزان فيتغيّر الترتيب — كما في تحليل الملاءمة الحقيقي.",
@@ -27,7 +27,7 @@ export const UI = {
     now_kicker: "02 · الآن", drive_kicker: "03 · ما يحرّكني", drive_h: "شغف <em>بسيط</em> وطموح واضح.", drive_lead: "بلا مبالغة: لماذا اخترت التخطيط، كيف أتعلم، وكيف أفيد.", drive_why: "لماذا التخطيط؟", drive_learn: "كيف أتعلم", drive_give: "كيف أفيد", drive_next: "الخطوات التالية", now_h: "أعمل الآن <em>مع</em>", now_lead: "ثلاث جهات أعمل معها بالتوازي مع الدراسة، والعدّاد يحسب المدة من بداية كل عقد إلى اليوم.", about_kicker: "02 · المحلل", about_h: "مخطط يفكر بالخرائط <em>ويكتب الكود</em>.", languages: "اللغات", highlights: "أرقام",
     skills_kicker: "03 · المعايير", skills_h: "المهارات، <em>والدليل خلفها</em>.", skills_lead: "كل مهارة معيار في النموذج. اضغط الدليل لترى المشاريع والشهادات التي تثبتها.",
     core: "أساسي", primary: "التخصص الأساسي", primary_chip: "التخطيط · تخصصي الأساسي", addition: "إضافة مكمّلة", support: "مساند", tools_h: "الأدوات", evidence_projects: "مشروع", evidence_certs: "شهادة", evidence_exp: "خبرة", level: "المستوى",
-    certs_kicker: "05 · التحقق", certs_h: "الشهادات <em>كمصادر تحقق</em>.", cert_cat: { honors: "تكريم", volunteer: "تطوع", gis: "GIS", planning: "تخطيط", software: "برمجيات", language: "لغة", professional: "مهني", other: "أخرى" },
+    certs_kicker: "05 · التحقق", certs_h: "الشهادات والتكريم.", cert_cat: { honors: "تكريم", volunteer: "تطوع", gis: "GIS", planning: "تخطيط", software: "برمجيات", language: "لغة", professional: "مهني", other: "أخرى" },
     verify: "تحقق", pdf: "PDF", covers: "تغطي", credential: "المعرّف", cert_nofile: "الملف غير منشور حماية للبيانات الشخصية", req_title: "طلب إذن التحميل", req_p: "الملفات لا تُحمَّل مباشرة من الموقع. اكتب بياناتك وسبب الطلب، وبعد الموافقة أرسل لك الملف على بريدك أو واتسابك.", req_file: "الملف المطلوب", req_why: "سبب الطلب", req_why_ph: "مثال: أدرس حالة مشابهة وأرغب في الاطلاع على المنهجية", req_send: "أرسل الطلب", req_sent: "وصل طلبك، وسأرد عليك بعد المراجعة.", req_mail: "سيُفتح بريدك لإرسال الطلب.", gate_tag: "بإذن", req_need: "اكتب اسمك ووسيلة تواصل.", guide_h: "كيف تستخدم هذه الصفحة؟", guide_1: "اختر ما تبحث عنه من الأزرار في الأعلى، أو حرّك المنزلقات بنفسك.", guide_2: "الموقع يعيد ترتيب المشاريع فوراً حسب الأقرب لطلبك، ويعطي كل مشروع درجة من 100.", guide_3: "افتح أي مشروع لتتصفح ملخصه صفحة صفحة، ثم اطلب العرض الكامل إن أردت.", guide_plain: "ببساطة: هذا الموقع يرتّب أعمالي حسب حاجتك، بالطريقة نفسها التي يرتّب بها المخططون المواقع المناسبة لمشروع ما.", posters_kicker: "04 · اللوحات", posters_h: "البوسترات <em>واللوحات</em>.", posters_lead: "لوحات المشاريع والبوسترات بحجمها الأصلي؛ ما لا يُنشر منها يُعرض ملخصه.", poster_kinds: { poster: "بوستر", board: "لوحة", hand: "لوحات يدوية" }, poster_withheld: "لا يُنشر", view_project: "المشروع", request_full: "اطلب العرض الكامل", full_on_request: "العرض الكامل عند الطلب", full_pages: "صفحة", summary_pdf: "ملخص المشروع (PDF)", team_note: "عمل جماعي: يُعرض دوري فقط، ولا تُنشر صور الزملاء أو أسماؤهم.", no_summary_yet: "قيد العمل: لا ملخص منشور بعد.", level_unset: "المستوى غير محدد بعد",
     exp_kicker: "06 · خط الرحلة", exp_h: "محطات <em>الرحلة</em>.", exp_lead: "كل محطة تاريخ: دراسة أو عمل أو تطوع أو تكريم. مرّر على محطة لتقرأها، والتفاصيل الكاملة تحتها.", exp_details: "التفاصيل الكاملة", exp_types: { training: "تدريب", job: "وظيفة", volunteer: "تطوع", freelance: "عمل حر" }, present: "حتى الآن", expected: "التخرج المتوقع", education: "التعليم", experience: "الخبرات والتدريب",
     gis_kicker: "07 · مختبر GIS", gis_h: "طبقات حية، <em>لا صور ثابتة</em>.", gis_lead: "خرائط ويب تفاعلية لطبقات المشاريع، مع مفتاح تلقائي ونافذة بيانات وشريط مقارنة.",
@@ -52,7 +52,7 @@ export const UI = {
     nav_model: "Model", nav_atlas: "Map", on_map: "Show on the map", cert_list_view: "All certificates as a list", lib_kicker: "00 · Library", lib_h: "The <em>library</em>.", nav_library: "Library", atlas_kicker: "00 · Atlas", atlas_h: "The project <em>atlas</em>.", nav_about: "About", nav_projects: "Projects", nav_skills: "Skills", nav_certs: "Certificates",
     nav_exp: "Experience", nav_gis: "GIS Lab", nav_services: "Services", nav_contact: "Contact", nav_tools: "Tools", nav_cv: "CV", nav_print: "Print portfolio", print_hint: "Condensed A4 edition of everything", nav_notes: "Notes",
     theme: "Toggle dark / light mode", lang: "ع", skip: "Skip to content",
-    hero_kicker: "Suitability model · Weighted Overlay", ask: "What are you looking for?", custom: "Set my own weights",
+    hero_kicker: "Suitability model · Weighted Overlay", ask: "What are you looking for?", ask_lead: "Pick what matters to you and my projects re-rank, closest match first.", how_h: "How the ranking works", custom: "Set my own weights",
     available: "Available for new projects", unavailable: "Currently busy",
     model_kicker: "01 · Layers & weights", model_h: "Rank my work <em>by what you need</em>.",
     model_lead: "Every skill is a weighted criterion; every project a candidate site. Move the weights and the ranking changes — as in a real suitability analysis.",
@@ -67,7 +67,7 @@ export const UI = {
     now_kicker: "02 · Now", drive_kicker: "03 · What drives me", drive_h: "A simple <em>passion</em>, a clear ambition.", drive_lead: "No exaggeration: why planning, how I learn, and how I give back.", drive_why: "Why planning?", drive_learn: "How I learn", drive_give: "How I give back", drive_next: "Next steps", now_h: "Currently working <em>with</em>", now_lead: "Three organisations I work with alongside my studies; the counter measures each from its start to today.", about_kicker: "02 · The analyst", about_h: "A planner who thinks in maps <em>and writes code</em>.", languages: "Languages", highlights: "Numbers",
     skills_kicker: "03 · Criteria", skills_h: "Skills, <em>and the evidence behind them</em>.", skills_lead: "Every skill is a criterion in the model. Open the evidence to see the projects and certificates that back it.",
     core: "core", primary: "Primary field", primary_chip: "Planning · my primary field", addition: "Complementary", support: "support", tools_h: "Tools", evidence_projects: "project(s)", evidence_certs: "certificate(s)", evidence_exp: "experience", level: "level",
-    certs_kicker: "05 · Verification", certs_h: "Certificates <em>as verification sources</em>.", cert_cat: { honors: "Honours", volunteer: "Volunteering", gis: "GIS", planning: "Planning", software: "Software", language: "Language", professional: "Professional", other: "Other" },
+    certs_kicker: "05 · Verification", certs_h: "Certificates and honours.", cert_cat: { honors: "Honours", volunteer: "Volunteering", gis: "GIS", planning: "Planning", software: "Software", language: "Language", professional: "Professional", other: "Other" },
     verify: "Verify", pdf: "PDF", covers: "Covers", credential: "Credential", cert_nofile: "File not published to protect personal data", req_title: "Request download permission", req_p: "Files are not downloaded directly. Leave your details and the reason, and I will send the file by email or WhatsApp after approval.", req_file: "Requested file", req_why: "Reason", req_why_ph: "e.g. I am studying a similar case and would like to see the method", req_send: "Send request", req_sent: "Request received — I will reply after review.", req_mail: "Your mail app will open to send the request.", gate_tag: "on request", req_need: "Please add your name and a contact.", guide_h: "How to use this page", guide_1: "Pick what you are looking for from the buttons above, or move the sliders yourself.", guide_2: "The site instantly re-orders my projects by fit and scores each one out of 100.", guide_3: "Open any project to flip through its summary, then request the full deck if you need it.", guide_plain: "In short: this site ranks my work by your need — the same way planners rank suitable sites for a project.", posters_kicker: "04 · Boards", posters_h: "Posters <em>and boards</em>.", posters_lead: "Project boards and posters at original size; withheld ones show their summary instead.", poster_kinds: { poster: "Poster", board: "Board", hand: "Hand-drawn" }, poster_withheld: "Withheld", view_project: "Project", request_full: "Request the full deck", full_on_request: "Full deck on request", full_pages: "pages", summary_pdf: "Project summary (PDF)", team_note: "Team project: only my role is shown; no teammates’ photos or names are published.", no_summary_yet: "In progress: no summary published yet.", level_unset: "Level not set yet",
     exp_kicker: "06 · The journey line", exp_h: "Stations of <em>the journey</em>.", exp_lead: "Every station is a date: study, work, volunteering or an honour. Hover a station to read it; full details below.", exp_details: "Full details", exp_types: { training: "Training", job: "Job", volunteer: "Volunteer", freelance: "Freelance" }, present: "present", expected: "Expected graduation", education: "Education", experience: "Experience & training",
     gis_kicker: "07 · GIS Lab", gis_h: "Live layers, <em>not static images</em>.", gis_lead: "Interactive web maps of project layers, with an automatic legend, feature popups and a swipe comparison.",
@@ -114,7 +114,7 @@ export const base = () => { const p = location.pathname; return p.includes("/pro
 
 /* ── الوضع الداكن/الفاتح ── */
 export function initTheme() {
-  try { const s = localStorage.getItem("fa-theme"); if (s) root.dataset.theme = s; } catch {}
+  try { const s = localStorage.getItem("fa-theme"); root.dataset.theme = s || root.dataset.theme || "light"; } catch { root.dataset.theme ||= "light"; }
   $$("[data-theme-btn]").forEach((b) => b.addEventListener("click", () => {
     const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
     root.dataset.theme = dark ? "light" : "dark"; try { localStorage.setItem("fa-theme", root.dataset.theme); } catch {}
@@ -217,12 +217,7 @@ export function renderFooter() {
   const c = state.content, f = $("#footer-host"); if (!f) return;
   const name = L(c.profile.name) || "—";
   const upd = c.meta?.lastSync ? new Date(c.meta.lastSync) : null;
-  f.innerHTML = `<div class="wrap"><div class="fblock">
-    <div><small>${t("owner").toUpperCase()}</small><b>${esc(name)}</b></div>
-    <div><small>${t("last_update").toUpperCase()}</small><b class="updated" title="${esc(c.meta?.build || "")}">${upd ? upd.toISOString().slice(0, 10) : "—"}</b></div>
-    <div><small>${t("rev").toUpperCase()}</small><b>© ${new Date().getFullYear()}</b></div>
-    <div><small>PRINT</small><b><a href="${base()}print.html" title="${esc(t("print_hint"))}">🖨 ${esc(t("nav_print"))}</a></b></div>
-    <div><small>NAV</small><b><a href="#top">↑ ${esc(t("nav"))}</a></b></div></div>${changelogHtml(c)}</div>`;
+  f.innerHTML = `<div class="wrap foot"><div class="foot-row"><b>${esc(name)}</b><nav><a href="${base()}index.html#model">${esc(t("nav_projects"))}</a><a href="${base()}cv.html">${esc(t("nav_cv"))}</a><a href="${base()}print.html" title="${esc(t("print_hint"))}">${esc(t("nav_print"))}</a><a href="#top">${esc(t("nav"))}</a></nav><small class="updated" title="${esc(c.meta?.build || "")}">${upd ? `${esc(t("last_update"))} <span class="mono">${upd.toISOString().slice(0, 10)}</span>` : `© ${new Date().getFullYear()}`}</small></div>${changelogHtml(c)}</div>`;
 }
 /* سجل التحديثات في التذييل: آخر ثلاث إضافات، حتى يرى الزائر أن الموقع حيّ */
 function changelogHtml(c) {
@@ -277,7 +272,7 @@ export function initRasterBg() {
 
 /* ── QR و vCard ── */
 export async function drawQR(canvas, text) {
-  if (!window.QRCode) { await new Promise((res, rej) => { const s = el("script", { src: "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" }); s.onload = res; s.onerror = rej; document.head.appendChild(s); }).catch(() => null); }
+  if (!window.QRCode) { await new Promise((res, rej) => { const s = el("script", { src: base() + "assets/vendor/qrcode.min.js" }); s.onload = res; s.onerror = rej; document.head.appendChild(s); }).catch(() => null); }
   if (!window.QRCode) return false;
   const tmp = el("div"); new window.QRCode(tmp, { text, width: 240, height: 240, correctLevel: window.QRCode.CorrectLevel.M });
   const img = tmp.querySelector("canvas") || tmp.querySelector("img");
@@ -314,7 +309,7 @@ export async function boot(activeNav) {
   const c = await loadContent();
   if (!window.__printKey) { window.__printKey = true; addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === "p" && !document.body.classList.contains("print-page") && !$(".cv")) { e.preventDefault(); location.href = `${base()}print.html?auto`; } }); }
   initLang(c.site.defaultLang || "ar");
-  initTheme(); initAnalytics(); import("./fx.js").then((m) => m.initContourGround());
+  initTheme(); initAnalytics();
   renderNav(activeNav); renderFooter(); renderFab();
   document.addEventListener("langchange", () => { renderNav(activeNav); renderFooter(); });
   document.body.classList.remove("preload");

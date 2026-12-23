@@ -26,7 +26,7 @@ function pdfBlock() {
 
 function render() {
   const p = c.profile, ct = p.contact || {}, G = state.graph;
-  const contactLines = [ct.email, ct.whatsapp ? `+${String(ct.whatsapp).replace(/\D/g, "")}` : "", has(p.location) ? L(p.location) : "", ct.linkedin ? ct.linkedin.replace(/^https?:\/\//, "") : ""].filter(Boolean);
+  const contactLines = [ct.email, has(p.location) ? L(p.location) : "", ct.linkedin ? ct.linkedin.replace(/^https?:\/\//, "") : ""].filter(Boolean);
   const feat = c.projects.filter((x) => x.featured).concat(c.projects.filter((x) => !x.featured)).slice(0, 6);
   $("#app").innerHTML = `<div class="wrap"><div class="cv-actions no-print" style="margin-top:20px"><button class="btn btn-primary btn-sm" type="button" onclick="print()">${esc(t("cv_print"))}</button>${has(p.cvFile) ? (p.cvFile === "request" || c.site.downloadsRequireApproval ? gateBtn(t("cv_download"), "CV") : `<a class="btn btn-ghost btn-sm" href="${esc(p.cvFile)}" download>${esc(t("cv_download"))}</a>`) : ""}<a class="btn btn-ghost btn-sm" href="#pdf">PDF ↓</a><a class="btn btn-ghost btn-sm" href="index.html">← ${esc(L(p.name))}</a></div>
     <div class="cv" id="cv"><div class="cv-head"><div><h1>${esc(L(p.name))}</h1>${has(p.title) ? `<div class="t">${esc(L(p.title))}</div>` : ""}</div><div class="c">${contactLines.map(esc).join("<br>")}<canvas id="cvqr" width="72" height="72" style="width:72px;height:72px;margin-top:8px;margin-inline-start:auto;background:#fff;padding:3px;border-radius:6px"></canvas></div></div>

@@ -5,9 +5,8 @@
 import { state, $, $$, esc, reduce } from "./core.js";
 
 const STEPS = [
-  { id: "top", sel: "#hero", ar: ["البداية", "هذا الموقع ليس قائمة مشاريع؛ هو نموذج ملاءمة: تقول ما تبحث عنه، فيرتّب أعمالي حسب الأقرب لطلبك — بالطريقة نفسها التي يرتّب بها المخططون المواقع."], en: ["Start", "This is not a project list; it is a suitability model: say what you need and my work re-ranks itself, the way planners rank sites."],
-    demo: () => { const b = $("[data-preset]"); if (b) b.click(); } },
-  { id: "now", sel: "#now", ar: ["الآن", "عملان مستمران إلى جانب الدراسة: حافل للنقل وحلول المعلومات الجوية. الشريط يبدأ من بداية كل عقد والعدّاد يحسب المدة حتى اليوم."], en: ["Now", "Two ongoing roles alongside my studies: Hafil and Air Information Solutions. Each bar starts at the contract start and the counter runs to today."] },
+  { id: "top", sel: "#hero", ar: ["البداية", "المدينة تنبني مع التمرير بنفس مراحل شغلي: رفع، ثم تحليل، ثم تخطيط، ثم بناء."], en: ["Start", "The city builds itself as you scroll, in the order I work: survey, analyse, plan, build."] },
+  { id: "now", sel: "#now", ar: ["الآن", "ثلاث جهات أعمل معها إلى جانب الدراسة: حافل للنقل وحلول المعلومات الجوية وORE X. الشريط يبدأ من بداية كل عقد والعدّاد يحسب المدة حتى اليوم."], en: ["Now", "Three ongoing roles alongside my studies: Hafil, Air Information Solutions and ORE X. Each bar starts at the contract start and the counter runs to today."] },
   { id: "model", sel: "#model", ar: ["النموذج", "خمس طبقات (معايير) بأوزان من 0 إلى 5؛ كل مربع مشروع، والطبقة السفلية تجمعها مرجّحة لتعطي الدرجة من 100. جرّب تحريك وزن."], en: ["The model", "Five weighted layers; every square is a project and the bottom layer sums them into a score out of 100."],
     demo: () => { const b = $$(".ll")[1]; if (b) b.click(); } },
   { id: "atlas", sel: "#atlas", ar: ["الخريطة", "كل مشروع في موقعه: المملكة ← المنطقة ومشاريعها ← المدينة وأحياؤها. اضغط الدبوس مرتين يفتح المشروع، واختر تصنيفاً تطلع رموزه من الدبابيس."], en: ["The atlas", "Every project in place: Kingdom → province and its projects → city and districts. Tap a pin twice to open it; pick a category and its motifs rise from the pins."],

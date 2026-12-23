@@ -59,7 +59,7 @@ export function initCounters(root = document) {
 export function radarHtml(groups, graph) {
   const gs = groups.filter((g) => (g.items || []).length); if (gs.length < 3) return "";
   const vals = gs.map((g) => (g.items || []).reduce((a, sk) => { const n = graph.skills.get(sk.id); return a + (n ? n.projects.length + n.certificates.length + n.experience.length : 0); }, 0));
-  const max = Math.max(1, ...vals); const R = 112, cx = 230, cy = 160, n = gs.length;
+  const max = Math.max(1, ...vals); const R = 112, cx = 300, cy = 160, n = gs.length;
   const pt = (i, r) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + Math.cos(a) * r, cy + Math.sin(a) * r]; };
   const ring = (f) => gs.map((_, i) => pt(i, R * f).map((v) => v.toFixed(1)).join(",")).join(" ");
   const rr = (v) => R * (0.12 + 0.88 * v / max);
@@ -87,9 +87,9 @@ export function journeyItems(c) {
 }
 export function journeyHtml(c) {
   const items = journeyItems(c); if (items.length < 3) return "";
-  const n = items.length, W = 1240, H = 300, pad = 120, yMid = 150;
+  const n = items.length, W = 1240, H = 372, pad = 120, yMid = 188;
   const xs = items.map((_, i) => pad + (W - 2 * pad) * i / (n - 1));
-  const ys = items.map((_, i) => yMid + Math.sin(i * 1.1) * 30);
+  const ys = items.map((_, i) => yMid + Math.sin(i * 1.1) * 22);
   const rtl = state.lang === "ar"; const X = (x) => rtl ? W - x : x;
   const seg = (i) => { const x0 = X(xs[i - 1]), x1 = X(xs[i]); const cxm = (x0 + x1) / 2; return `M${x0.toFixed(1)} ${ys[i - 1].toFixed(1)} C${cxm.toFixed(1)} ${ys[i - 1].toFixed(1)} ${cxm.toFixed(1)} ${ys[i].toFixed(1)} ${x1.toFixed(1)} ${ys[i].toFixed(1)}`; };
   let d = `M${X(xs[0]).toFixed(1)} ${ys[0].toFixed(1)}`; for (let i = 1; i < n; i++) d += seg(i).replace(/^M[^C]+/, " ");
@@ -100,7 +100,7 @@ export function journeyHtml(c) {
       ${years.map((yr) => `<g class="jy"><line x1="${X(xs[yr.i]).toFixed(1)}" y1="22" x2="${X(xs[yr.i]).toFixed(1)}" y2="${H - 22}"/><text x="${X(xs[yr.i]).toFixed(1)}" y="16" text-anchor="middle" class="mono">${yr.y}</text></g>`).join("")}
       <path class="jl-bg" d="${d}"/><path class="jl-glow" d="${d}" filter="url(#jglow)"/>
       ${items.slice(1).map((it, k) => `<path class="jseg" d="${seg(k + 1)}" pathLength="1" style="--c:${COL[it.kind] || COL.work};--i:${k}"${it.future ? ' stroke-dasharray=".06 .04"' : ""}/>`).join("")}
-      ${items.map((it, i) => { const x = X(xs[i]), y = ys[i]; const up = i % 2 === 0; const ty = up ? y - 52 : y + 62; const col = COL[it.kind] || COL.work; const lab = short(it.title, 24); const w = Math.max(60, lab.length * 6.6 + 18); return `<g class="st st-${it.kind}${it.future ? " st-future" : ""}" data-j="${i}" tabindex="0" role="button" style="--i:${i};--c:${col}"><line class="st-tick" x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${x.toFixed(1)}" y2="${(up ? y - 36 : y + 36).toFixed(1)}"/><circle class="st-halo" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="16"/><circle class="st-ring" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9"/><circle class="st-dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5"/><rect class="st-pill" x="${(x - w / 2).toFixed(1)}" y="${(ty - 13).toFixed(1)}" width="${w.toFixed(1)}" height="20" rx="10"/><text class="st-t" x="${x.toFixed(1)}" y="${(ty + 1).toFixed(1)}" text-anchor="middle">${esc(lab)}</text><text class="st-y mono" x="${x.toFixed(1)}" y="${(up ? y - 38 : y + 50).toFixed(1)}" text-anchor="middle">${esc(fmtDate(it.d))}</text></g>`; }).join("")}
+      ${items.map((it, i) => { const x = X(xs[i]), y = ys[i]; const up = i % 2 === 0, far = i % 4 > 1; const ty = up ? (far ? 52 : 104) : (far ? 328 : 276); const col = COL[it.kind] || COL.work; const lab = short(it.title, 34); const w = Math.max(60, lab.length * 6.7 + 26); return `<g class="st st-${it.kind}${it.future ? " st-future" : ""}" data-j="${i}" tabindex="0" role="button" style="--i:${i};--c:${col}"><line class="st-tick" x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${x.toFixed(1)}" y2="${ty}"/><circle class="st-halo" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="16"/><circle class="st-ring" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9"/><circle class="st-dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5"/><rect class="st-pill" x="${(x - w / 2).toFixed(1)}" y="${ty - 14}" width="${w.toFixed(1)}" height="28" rx="14"/><text class="st-t" x="${x.toFixed(1)}" y="${ty + 4}" text-anchor="middle">${esc(lab)}</text><text class="st-y mono" x="${x.toFixed(1)}" y="${(up ? y + 30 : y - 20).toFixed(1)}" text-anchor="middle">${esc(fmtDate(it.d))}</text></g>`; }).join("")}
       <g class="train"><rect x="-16" y="-7" width="32" height="14" rx="5"/><rect x="-11" y="-4" width="6" height="5" rx="1.5" class="win"/><rect x="-3" y="-4" width="6" height="5" rx="1.5" class="win"/><rect x="5" y="-4" width="6" height="5" rx="1.5" class="win"/><circle cx="-13" cy="0" r="2" class="lt"/><animateMotion dur="${Math.max(10, n * 1.6)}s" repeatCount="indefinite" rotate="auto"><mpath href="#jpath"/></animateMotion></g>
       <path id="jpath" d="${d}" fill="none" stroke="none"/></svg>
     <div class="journey-legend">${["work", "study", "volunteer", "honor", "course"].map((k) => `<span class="jk jk-${k}"><i></i>${esc(s(k))}</span>`).join("")}<span class="jk jk-future"><i></i>${esc(s("future"))}</span></div>

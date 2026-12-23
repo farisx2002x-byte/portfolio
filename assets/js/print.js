@@ -20,8 +20,8 @@ const chunk = (arr, size) => { const out = []; for (let i = 0; i < arr.length; i
 
 function headerHtml() {
   const p = c.profile, ct = p.contact || {};
-  const lines = [has(p.location) ? L(p.location) : "", ct.email, ct.whatsapp ? `<span class="mono">+${String(ct.whatsapp).replace(/\D/g, "")}</span>` : "", ct.linkedin ? `<span class="mono">${esc(ct.linkedin.replace(/^https?:\/\/(www\.)?/, ""))}</span>` : "", `<span class="mono">${esc(siteUrl().replace(/^https?:\/\//, ""))}</span>`].filter(Boolean);
-  const cur = c.experience.filter((e) => !e.end || e.end === "present");
+  const lines = [has(p.location) ? L(p.location) : "", ct.email, ct.linkedin ? `<span class="mono">${esc(ct.linkedin.replace(/^https?:\/\/(www\.)?/, ""))}</span>` : "", `<span class="mono">${esc(siteUrl().replace(/^https?:\/\//, ""))}</span>`].filter(Boolean);
+  const cur = c.experience.filter((e) => (!e.end || e.end === "present") && e.type !== "volunteer" && e.id !== "volunteering");
   const nums = [[c.projects.length, u.projects_n], [c.posters.filter((x) => x.publishable !== false).length, u.posters_n], [c.videos.filter((v) => !v.demo).length, u.videos_n], [c.certificates.length, u.certs_n], [new Set(cur.map((e) => L(e.orgShort) || L(e.org))).size, u.orgs_n]].filter((x) => x[0]);
   return `<header class="phead"><div><div class="kick">${esc(u.kicker)} · ${esc(u.title)}</div><h1>${esc(L(p.name))}</h1>${has(p.title) ? `<div class="t">${esc(L(p.title))}</div>` : ""}${has(p.tagline) ? `<div class="tag">${esc(L(p.tagline))}</div>` : ""}</div>
     <div class="c"><canvas id="pqr" width="96" height="96"></canvas>${lines.map((x) => x.startsWith("<span") ? x : esc(x)).join("<br>")}</div></header>

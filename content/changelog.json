@@ -1,5 +1,16 @@
 [
  {
+  "date": "2026-12-23",
+  "ar": "إخراج جديد كامل: افتتاحية ثلاثية الأبعاد تنبني فيها مدينة مع التمرير",
+  "en": "A full redesign, opening with a 3D city that builds itself as you scroll",
+  "short": {
+   "ar": "المدينة ثلاثية الأبعاد",
+   "en": "The 3D city"
+  },
+  "href": "#hero",
+  "ids": []
+ },
+ {
   "date": "2026-12-07",
   "ar": "أُضيف مشروع ممر الملك عبدالعزيز بأبحر: محاكاة SUMO للممر بين دوار الجمل ودوار الرضاعة، 22 شريحة وعرض تفاعلي بالمحاكاة الحية.",
   "en": "Added the King Abdulaziz corridor (Obhur) project: SUMO microsimulation between the Camel and Al-Radaa roundabouts, 22 slides plus an interactive live-simulation deck.",

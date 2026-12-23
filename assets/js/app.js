@@ -14,34 +14,11 @@ import { initTour } from "./tour.js";
 import { numbersHtml, heroNumsHtml, initCounters, radarHtml, journeyHtml, initJourney, initDotsNav, collapseLists, nowHtml, mixHtml, initMix, initTilt } from "./infographic.js";
 import { initPolish } from "./polish.js";
 import { liveHtml, initLive } from "./live.js";
-import { heroScene, bindHeroScene, ticker, stackHtml, fillStack, bindStack, flip, countUp, compassRose, initCursorFx, cycler, initProgress, staggerCards, introSplash } from "./fx.js";
+import { cityHeroHtml, initCityHero } from "./city-hero.js";
+import { stackHtml, fillStack, bindStack, flip, countUp, compassRose, initCursorFx, initProgress } from "./fx.js";
 
 let c, app, rankedCache = [], catFilter = "all", showAll = false;
 
-/* ═════ البطل ═════ */
-function hero() {
-  const p = c.profile, name = L(p.name) || "—", parts = name.split(" ");
-  const first = parts.slice(0, Math.ceil(parts.length / 2)).join(" "), rest = parts.slice(Math.ceil(parts.length / 2)).join(" ");
-  const presets = c.site.presets || [];
-  const edu = c.education[0];
-  const words = [L(p.title), ...groups().map((g) => L(g.title))].filter(Boolean);
-  const tick = [...c.skills.tools.map((x) => x.name), ...groups().flatMap((g) => (g.items || []).slice(0, 3).map((x) => L(x.name)))];
-  return `<section class="hero wrap" id="hero">
-    <div class="strip"><span>${esc(t("hero_kicker"))}</span><i></i><span class="mono">21.4858° N · 39.1925° E</span></div>
-    <div class="hero-grid"><div class="hero-copy">
-    <div class="hero-top">${p.availability ? `<span class="pill ${p.availability.open ? "on" : ""}"><span class="pulse"></span>${esc(has(p.availability.note) ? L(p.availability.note) : t(p.availability.open ? "available" : "unavailable"))}</span>` : ""}<span class="pill prime-pill">${STAR}${esc(t("primary_chip"))}</span>${words.length ? `<span class="pill"><span class="disc" id="disc"><span>${esc(words[0])}</span></span></span>` : ""}</div>
-    <h1><span class="l">${esc(first)}</span>${rest ? `<span class="l">${esc(rest)}</span>` : ""}</h1>
-    ${has(p.tagline) ? `<p class="tagline">${esc(L(p.tagline))}</p>` : ""}
-    ${c.projects.length ? `<div class="ask"><p class="ask-q" id="askq">${esc(t("ask"))}</p><div class="presets" role="group" aria-labelledby="askq">
-      ${presets.map((pr, i) => `<button class="preset rv" type="button" data-preset="${esc(pr.id)}" aria-pressed="false" style="--i:${i}"><span class="sw" aria-hidden="true">${sw(pr.weights)}</span><b>${esc(L(pr.label))}</b></button>`).join("")}
-      <button class="preset rv" type="button" data-preset="custom" aria-pressed="false" style="--i:${presets.length}"><span class="sw" aria-hidden="true"><i style="background:var(--h1)"></i><i style="background:var(--h2)"></i><i style="background:var(--h3)"></i><i style="background:var(--h4)"></i></span><b>${esc(t("custom"))}</b></button></div></div>` : ""}
-    ${heroNumsHtml(c)}
-    ${liveHtml(c)}
-    <div class="hero-meta">${has(p.title) ? `<div><b>${esc(L(p.title))}</b>${edu ? esc(L(edu.institution)) : ""}</div>` : ""}${c.skills.tools.length ? `<div><b>${esc(c.skills.tools.slice(0, 3).map((x) => x.name).join(" · "))}</b>${esc(t("tools_h"))}</div>` : ""}${has(p.location) ? `<div><b>${esc(L(p.location))}</b>${esc(t("based_in"))}</div>` : ""}</div>
-    </div>${heroScene(p, c.meta)}</div>
-    ${ticker(tick)}
-  </section>`;
-}
 function sw(w) { const vals = Object.values(w || {}).slice(0, 4); while (vals.length < 4) vals.push(2); return vals.map((v) => `<i style="background:var(--h${Math.min(4, Math.round((v / 5) * 4))})"></i>`).join(""); }
 
 /* ═════ أعمل الآن مع ═════ */
@@ -62,8 +39,14 @@ function drive() {
 function model() {
   if (!c.projects.length || !groups().length) return "";
   const gs = groups();
-  return `<section class="wrap" id="model">${kicker(t("model_kicker"))}<h2 class="h2 rv">${t("model_h")}</h2><p class="lead">${esc(t("model_lead"))}</p>
-    <details class="guide rv"><summary><b>${esc(t("guide_h"))}</b></summary><ol><li>${esc(t("guide_1"))}</li><li>${esc(t("guide_2"))}</li><li>${esc(t("guide_3"))}</li></ol><p class="note">${esc(t("guide_plain"))}</p></details>
+  const presets = c.site.presets || [];
+  return `<section class="wrap" id="model"><h2 class="h2">${esc(t("ask"))}</h2><p class="lead">${esc(t("ask_lead"))}</p>
+    <div class="presets" role="group">
+      ${presets.map((pr) => `<button class="preset" type="button" data-preset="${esc(pr.id)}" aria-pressed="false"><span class="sw" aria-hidden="true">${sw(pr.weights)}</span><b>${esc(L(pr.label))}</b></button>`).join("")}
+      <button class="preset" type="button" data-preset="custom" aria-pressed="false"><span class="sw" aria-hidden="true"><i style="background:var(--h1)"></i><i style="background:var(--h2)"></i><i style="background:var(--h3)"></i><i style="background:var(--h4)"></i></span><b>${esc(t("custom"))}</b></button></div>
+    ${heroNumsHtml(c)}
+    <div class="ranked" id="ranked"></div>
+    <div class="how" id="how"><h3 class="sub-h">${esc(t("how_h"))}</h3><p class="lead">${esc(t("model_lead"))}</p>
     <div class="model-grid">
       <div class="card weights"><h3>${esc(t("weights_h"))}</h3><p class="sub">${esc(t("weights_sub"))}</p>
         ${gs.map((g) => `<div class="wrow"><label for="w-${esc(g.id)}">${starLabel(g.id, esc(L(g.title)), { caption: false })}</label><span class="wv" id="wv-${esc(g.id)}">${weights[g.id]}</span><input type="range" min="0" max="5" step="1" id="w-${esc(g.id)}" data-w="${esc(g.id)}" value="${weights[g.id]}"><small>${esc((g.items || []).map((s) => L(s.name)).slice(0, 4).join(" · "))}${(g.items || []).length > 4 ? " …" : ""}</small></div>`).join("")}
@@ -72,8 +55,7 @@ function model() {
         <div class="overlay"><div class="raster-head"><div><h3>${esc(t("overlay_h"))}</h3><p class="sub" style="margin:0">${esc(t("overlay_sub"))}</p></div><span class="mono" id="stack-dims"></span></div>
         ${stackHtml(gs)}
         <div class="legend"><span>${esc(t("legend_low"))}</span>${[0, 1, 2, 3, 4].map((k) => `<i style="background:var(--h${k})"></i>`).join("")}<span>${esc(t("legend_high"))}</span><span class="eq">${esc(t("eq"))}</span></div></div>
-      </div></div>
-      <div class="ranked" id="ranked"></div></section>`;
+      </div></div></div>${liveHtml(c)}</section>`;
 }
 function renderRaster() {
   if (!$("#stack")) return; const gs = groups(); const ranked = rankedCache.filter(okCat).slice(0, 25);
@@ -84,7 +66,7 @@ const okCat = (r) => catFilter === "all" || (r.p.categories || []).includes(catF
 function renderRanked() {
   const host = $("#ranked"); if (!host) return;
   const cats = [...new Set(c.projects.flatMap((p) => p.categories || []))];
-  const all = rankedCache.filter(okCat); const LIMIT = 6; const list = showAll ? all : all.slice(0, LIMIT);
+  const all = rankedCache.filter(okCat); const LIMIT = 7; const list = showAll ? all : all.slice(0, LIMIT);
   const build = () => host.innerHTML = `<div class="rank-head"><h3 id="projects">${esc(t("ranked_h"))}</h3><div class="filters" role="group"><button class="chip" aria-pressed="${catFilter === "all"}" data-cat="all">${esc(t("all"))}</button>${cats.map((k) => `<button class="chip" aria-pressed="${catFilter === k}" data-cat="${esc(k)}">${k === PRIMARY ? STAR : ""}${esc(t("cat." + k) === "cat." + k ? k : t("cat." + k))}</button>`).join("")}</div></div>
     ${list.length ? list.map((r, i) => pcard(r, i)).join("") : `<div class="empty">${esc(t("no_projects"))}</div>`}
     ${all.length > LIMIT ? `<div class="ranked-more"><button class="btn btn-ghost btn-sm" type="button" id="more">${esc(showAll ? t("show_less") : t("show_more"))} (${all.length})</button></div>` : ""}`;
@@ -114,9 +96,9 @@ function bindModel() {
   $$("[data-preset]").forEach((b) => b.addEventListener("pointermove", (e) => { const r = b.getBoundingClientRect(); b.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100) + "%"); b.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100) + "%"); }));
   $$("[data-preset]").forEach((b) => b.addEventListener("click", () => {
     const id = b.dataset.preset;
-    if (id === "custom") { $("#model")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); $$("[data-preset]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); setTimeout(() => $("input[data-w]")?.focus({ preventScroll: true }), 600); return; }
+    if (id === "custom") { $("#how")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); $$("[data-preset]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); setTimeout(() => $("input[data-w]")?.focus({ preventScroll: true }), 600); return; }
     const pr = (c.site.presets || []).find((x) => x.id === id); if (!pr) return;
-    pulseHero(pr.theme || id, b); applyTheme(pr.theme || id, { intro: false }); setWeights(pr.weights, id); setTimeout(() => $("#model")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" }), reduce ? 0 : 1100);
+    pulseHero(pr.theme || id, b); applyTheme(pr.theme || id, { intro: false }); setWeights(pr.weights, id); setTimeout(() => $("#projects")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" }), 0);
   }));
   onWeights((w, presetId) => {
     $$("input[data-w]").forEach((inp) => { inp.value = w[inp.dataset.w]; $("#wv-" + inp.dataset.w).textContent = w[inp.dataset.w]; });
@@ -313,19 +295,16 @@ function bindContact() {
 }
 
 /* ═════ التجميع ═════ */
-const SECTIONS = { hero, now, model, about, drive, atlas, tapes: () => tapesHtml(c.videos), projects: () => "", library, posters, skills, certificates, experience, education: () => "", gis, stats, datasets, notes, services, testimonials, contact };
+const SECTIONS = { hero: () => cityHeroHtml(c), now, model, about, drive, atlas, tapes: () => tapesHtml(c.videos), projects: () => "", library, posters, skills, certificates, experience, education: () => "", gis, stats, datasets, notes, services, testimonials, contact };
 function render() {
   const order = (c.site.sections || Object.keys(SECTIONS)).filter((s) => SECTIONS[s]);
   for (const k of Object.keys(SECTIONS)) if (!order.includes(k)) {} // أقسام غير مذكورة لا تُعرض
   app.innerHTML = order.map((k) => SECTIONS[k]()).join("");
-  // خلفية كنتورية هادئة تتنفس خلف الصفحة كلها (تحويل واحد فقط، بلا فلاتر)
-  if (!$(".contour-bg")) { const bg = document.createElement("div"); bg.className = "contour-bg"; bg.setAttribute("aria-hidden", "true"); bg.innerHTML = `<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="currentColor" stroke-width="1">${Array.from({ length: 9 }, (_, i) => `<path d="M-100 ${120 + i * 95}C300 ${60 + i * 95} 500 ${220 + i * 95} 900 ${110 + i * 95}S1400 ${180 + i * 95} 1700 ${90 + i * 95}" opacity="${(.25 - i * .02).toFixed(2)}"/>`).join("")}</g></svg>`; document.body.prepend(bg); }
   // ترقيم الأقسام الظاهرة فقط بالتسلسل (الأقسام الفارغة تختفي فلا تترك فجوات)
   let n = 0; $$("#app > section > .kicker").forEach((k) => { if (/^\d\d\s*·/.test(k.textContent)) k.textContent = k.textContent.replace(/^\d\d/, String(++n).padStart(2, "0")); });
   // ربط التفاعلات
-  bindModel(); if ($("#model")) recompute(); initAtlas(c.projects); initDossier(c.certificates, (id) => certModal(id)); initShelf(c.projects); initTour(); document.addEventListener("atlas:pick", (e) => $$(".pcard").forEach((x) => x.classList.toggle("rank-1", x.dataset.p === e.detail)), { once: false }); renderCerts(); renderServicesList(); bindContact(); initGis(); initReveal(); bindRequests(); initProgress(); staggerCards();
-  bindHeroScene(); initCursorFx(app); initCounters(app); initJourney(c); initDotsNav(); initMix(app); initTapes(c.videos); initPolish(c); initLive(c); initTilt(".pcard, .drive-tile, .card.now, .num, .svc", app); collapseLists(".sgroup ul", 5);
-  const disc = $("#disc"); if (disc) cycler(disc, [L(c.profile.title), ...groups().map((g) => L(g.title))].filter(Boolean));
+  bindModel(); if ($("#model")) recompute(); initAtlas(c.projects); initDossier(c.certificates, (id) => certModal(id)); initShelf(c.projects); initTour(); document.addEventListener("atlas:pick", (e) => $$(".pcard").forEach((x) => x.classList.toggle("rank-1", x.dataset.p === e.detail)), { once: false }); renderCerts(); renderServicesList(); bindContact(); initGis(); initReveal(); bindRequests(); initProgress();
+  initCityHero(); initCursorFx(app); initCounters(app); initJourney(c); initDotsNav(); initMix(app); initTapes(c.videos); initPolish(c); initLive(c); initTilt(".pcard, .drive-tile, .card.now, .num, .svc", app); collapseLists(".sgroup ul", 5);
   if ("IntersectionObserver" in window) { const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); so.unobserve(e.target); } }), { threshold: .4 }); $$(".strip, .kicker").forEach((e) => so.observe(e)); } else $$(".strip, .kicker").forEach((e) => e.classList.add("in"));
   app.addEventListener("click", (e) => { const om = e.target.closest("[data-onmap]"); if (om) { e.preventDefault(); e.stopPropagation(); document.dispatchEvent(new CustomEvent("atlas:open", { detail: om.dataset.onmap })); return; } const ev = e.target.closest("[data-ev]"); if (ev) { e.preventDefault(); evidenceModal(ev.dataset.ev); } const md = e.target.closest("[data-md]"); if (md) mdModal(md.dataset.md); });
   // حدث عند فتح الشهادة من الرابط #cert-id
@@ -335,8 +314,7 @@ function render() {
 }
 
 (async () => {
-  const ar0 = (document.documentElement.lang || "ar") !== "en"; introSplash(ar0 ? "فارس الأسمري" : "Faris Al-Asmari", ar0 ? "نموذج الملاءمة · تخطيط و GIS" : "SUITABILITY MODEL · PLANNING & GIS");
-  c = await boot("home"); app = $("#app"); initWeights(); render();
+    c = await boot("home"); app = $("#app"); initWeights(); render();
   document.addEventListener("langchange", () => { render(); });
   addEventListener("resize", () => { clearTimeout(render.t); render.t = setTimeout(renderRaster, 200); });
 })();
