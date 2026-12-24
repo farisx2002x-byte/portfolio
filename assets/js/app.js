@@ -251,7 +251,6 @@ function testimonials() {
 /* ═════ التواصل ═════ */
 function contact() {
   const p = c.profile, ct = p.contact || {}; const fs = c.site.formspreeId;
-  const socials = [["linkedin", "LinkedIn"], ["x", "X"], ["github", "GitHub"], ["behance", "Behance"]].filter(([k]) => has(ct[k]));
   return `<section class="wrap" id="contact">${compassRose()}${kicker(t("contact_kicker"))}<p class="closing rv">${t("contact_h")}</p>
     <div class="contact"><form class="card" id="form" novalidate ${fs ? `action="https://formspree.io/f/${esc(fs)}" method="POST"` : ""}>
       <div class="f"><label for="name">${esc(t("name"))}</label><input id="name" name="name" placeholder="${esc(t("name_ph"))}" autocomplete="name" required></div>
@@ -261,7 +260,6 @@ function contact() {
       <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none">
       <div class="f full"><button class="btn btn-primary" type="submit">${esc(t("send"))}</button></div>${fs ? "" : `<p class="note f full">${esc(t("form_demo"))}</p>`}</form>
     <div class="side">${has(ct.whatsapp) ? `<div class="card wa"><h3>${esc(t("wa_h"))}</h3><p>${esc(t("wa_p"))}</p><a class="btn btn-accent" id="wa-btn" href="#" target="_blank" rel="noopener">${esc(t("wa_btn"))}</a></div>` : ""}
-      ${socials.length || has(ct.email) ? `<div class="socials">${has(ct.email) ? `<a href="mailto:${esc(ct.email)}">✉ ${esc(ct.email)}</a>` : ""}${socials.map(([k, n]) => `<a href="${esc(ct[k])}" target="_blank" rel="noopener">${n}</a>`).join("")}</div>` : ""}
       ${has(c.site.bookingUrl) ? `<a class="btn btn-ghost" href="${esc(c.site.bookingUrl)}" target="_blank" rel="noopener">${esc(t("booking"))}</a>` : ""}
       <div class="card"><div class="kicker" style="margin-bottom:10px">${esc(t("vcard"))}</div><div class="qr-row"><canvas id="qr-cv" width="96" height="96" aria-label="${esc(t("qr_cv"))}"></canvas><div class="share-row" style="margin:0"><button class="btn btn-ghost btn-sm" type="button" id="vcard-btn">${esc(t("vcard"))}</button><a class="btn btn-ghost btn-sm" href="cv.html">${esc(t("nav_cv"))}</a></div></div></div>
       ${has(p.location) ? `<div class="card"><div class="kicker">${esc(t("based_in"))}</div><div style="margin-top:6px;font-weight:600">${esc(L(p.location))}</div><div style="color:var(--muted);font-size:14px">${esc(t("remote"))}</div></div>` : ""}</div></div></section>`;

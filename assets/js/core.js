@@ -220,19 +220,36 @@ export function renderNav(active = "") {
 export function renderFooter() {
   const c = state.content, f = $("#footer-host"); if (!f) return;
   const name = L(c.profile.name) || "—";
-  const upd = c.meta?.lastSync ? new Date(c.meta.lastSync) : null;
-  f.innerHTML = `<div class="wrap foot"><div class="foot-row"><b>${esc(name)}</b><nav><a href="${base()}index.html#model">${esc(t("nav_projects"))}</a><a href="${base()}cv.html">${esc(t("nav_cv"))}</a><a href="${base()}print.html" title="${esc(t("print_hint"))}">${esc(t("nav_print"))}</a><a href="#top">${esc(t("nav"))}</a></nav><small class="updated" title="${esc(c.meta?.build || "")}">${upd ? `${esc(t("last_update"))} <span class="mono">${upd.toISOString().slice(0, 10)}</span>` : `© ${new Date().getFullYear()}`}</small></div>${changelogHtml(c)}</div>`;
+  const days = [c.meta?.lastSync, ...(c.changelog || []).map((x) => x.date)].filter(Boolean).map((x) => +new Date(x)).filter((x) => x); const upd = days.length ? new Date(Math.max(...days)) : null;
+  f.innerHTML = `<div class="wrap foot">${linksRow()}<div class="foot-row"><b>${esc(name)}</b><nav><a href="${base()}index.html#model">${esc(t("nav_projects"))}</a><a href="${base()}cv.html">${esc(t("nav_cv"))}</a><a href="${base()}print.html" title="${esc(t("print_hint"))}">${esc(t("nav_print"))}</a><a href="#top">${esc(t("nav"))}</a></nav><small class="updated" title="${esc(c.meta?.build || "")}">${upd ? `${esc(t("last_update"))} <span class="mono">${upd.toISOString().slice(0, 10)}</span>` : `© ${new Date().getFullYear()}`}</small></div>${changelogHtml(c)}</div>`;
 }
 /* سجل التحديثات في التذييل: آخر ثلاث إضافات، حتى يرى الزائر أن الموقع حي */
 function changelogHtml(c) {
   const items = (c.changelog || []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 3); if (!items.length) return "";
   return `<details class="changelog"><summary><span class="live"><i></i>${esc(state.lang === "ar" ? "سجل التحديثات" : "Changelog")}</span><span class="mono">${esc(items[0].date)}</span></summary><ol>${items.map((x) => `<li><span class="mono">${esc(x.date)}</span><a href="${esc(x.href || "#top")}">${esc(L(x))}</a></li>`).join("")}</ol></details>`;
 }
+/* قنوات التواصل: مصدر واحد لصف الأيقونات أسفل كل صفحة وللزر العائم */
+const LINK_ICON = {
+  phone: `<path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z"/>`,
+  whatsapp: `<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3c-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3z"/>`,
+  email: `<path d="M4 5h16a2 2 0 0 1 2 1.6l-10 6.2L2 6.6A2 2 0 0 1 4 5zm-2 4v8a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9l-9.500 5.900a1 1 0 0 1-1 0z"/>`,
+  linkedin: `<path d="M4 9h3.500v11H4zM5.750 3.500a2 2 0 1 1 0 4.100 2 2 0 0 1 0-4.100zM10 9h3.350v1.550c.6-1 1.800-1.800 3.500-1.800 3 0 4.150 1.900 4.150 4.900V20h-3.500v-5.700c0-1.500-.4-2.600-1.850-2.600-1.500 0-2.150 1.100-2.150 2.600V20H10z"/>`,
+  x: `<path d="M3 3.500h5.200l4.300 6 5.200-6H20l-6.500 7.500L21 20.500h-5.200l-4.700-6.500-5.600 6.500H3.200L10.100 12.500zm3.100 1.600 10.500 13.800h1.700L7.800 5.100z"/>`,
+};
+export function contactLinks() {
+  const k = state.content.profile.contact || {}, ar = state.lang === "ar", dg = (v) => String(v).replace(/\D/g, "");
+  return [["phone", ar ? "اتصال" : "Call", has(k.phone) && `tel:+${dg(k.phone)}`], ["whatsapp", ar ? "واتساب" : "WhatsApp", has(k.whatsapp) && `https://wa.me/${dg(k.whatsapp)}`], ["email", ar ? "البريد" : "Email", has(k.email) && `mailto:${k.email}`], ["linkedin", ar ? "لينكدإن" : "LinkedIn", has(k.linkedin) && k.linkedin], ["x", ar ? "تويتر (X)" : "X (Twitter)", has(k.x) && k.x]].filter((r) => r[2]).map(([id, label, href]) => ({ id, label, href, icon: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${LINK_ICON[id]}</svg>` }));
+}
+const linkAttrs = (r) => `href="${esc(r.href)}"${/^http/.test(r.href) ? ' target="_blank" rel="noopener"' : ""}`;
+const linksRow = () => { const l = contactLinks(); return l.length ? `<div class="reach"><h2>${state.lang === "ar" ? "تواصل معي" : "Get in touch"}</h2><div class="reach-row">${l.map((r) => `<a class="rc rc-${r.id}" ${linkAttrs(r)}><i>${r.icon}</i><span>${esc(r.label)}</span></a>`).join("")}</div></div>` : ""; };
 export function renderFab() {
-  const c = state.content; const wa = c.profile.contact?.whatsapp; if (!wa) return;
-  const a = el("a", { class: "fab", href: `https://wa.me/${wa.replace(/\D/g, "")}`, target: "_blank", rel: "noopener", "aria-label": "WhatsApp" }, `<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3c-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3z"/></svg>`);
-  $(".fab")?.remove(); document.body.appendChild(a);
-  if (!window.__fabScroll) { window.__fabScroll = true; let last = scrollY, t = 0; addEventListener("scroll", () => { const f = $(".fab"); if (!f) return; const y = scrollY; if (y > last + 6 && y > 300) f.classList.add("fab-hide"); else if (y < last - 6) f.classList.remove("fab-hide"); last = y; clearTimeout(t); t = setTimeout(() => f.classList.remove("fab-hide"), 900); }, { passive: true }); }
+  const l = contactLinks(); $(".fab")?.remove(); if (!l.length) return; const ar = state.lang === "ar", name = ar ? "قنوات التواصل" : "Contact options";
+  const a = el("div", { class: "fab" }, `<div class="fab-list" id="fab-list">${l.map((r, i) => `<a class="rc-${r.id}" style="--i:${l.length - i}" ${linkAttrs(r)} aria-label="${esc(r.label)}">${r.icon}<span>${esc(r.label)}</span></a>`).join("")}</div><button type="button" class="fab-main" aria-expanded="false" aria-controls="fab-list" aria-label="${name}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${LINK_ICON.whatsapp}</svg><b aria-hidden="true">✕</b></button>`);
+  const set = (o) => { a.classList.toggle("open", o); $(".fab-main", a).setAttribute("aria-expanded", String(o)); };
+  $(".fab-main", a).addEventListener("click", () => set(!a.classList.contains("open"))); a.addEventListener("keydown", (e) => { if (e.key === "Escape") { set(false); $(".fab-main", a).focus(); } });
+  if (!window.__fabOut) { window.__fabOut = true; document.addEventListener("pointerdown", (e) => { const f = $(".fab.open"); if (f && !f.contains(e.target)) { f.classList.remove("open"); $(".fab-main", f).setAttribute("aria-expanded", "false"); } }); }
+  document.body.appendChild(a);
+  if (!window.__fabScroll) { window.__fabScroll = true; let last = scrollY, t = 0; addEventListener("scroll", () => { const f = $(".fab"); if (!f) return; const y = scrollY; if (y > last + 6 && y > 300 && !f.classList.contains("open")) f.classList.add("fab-hide"); else if (y < last - 6) f.classList.remove("fab-hide"); last = y; clearTimeout(t); t = setTimeout(() => f.classList.remove("fab-hide"), 900); }, { passive: true }); }
 }
 
 /* ── توست ومودال ── */
