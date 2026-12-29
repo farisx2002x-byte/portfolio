@@ -369,6 +369,10 @@
    "icon": "media/tools/canva.webp"
   },
   {
+   "name": "ArtCraft",
+   "icon": "media/tools/artcraft.webp"
+  },
+  {
    "name": "Premiere Pro",
    "icon": "media/tools/premiere.webp"
   },
@@ -417,6 +421,14 @@
    "icon": "media/tools/elevenlabs.svg"
   },
   {
+   "name": "Speko",
+   "icon": "media/tools/speko.svg"
+  },
+  {
+   "name": "vidIQ",
+   "icon": "media/tools/vidiq.webp"
+  },
+  {
    "name": "OpenStreetMap",
    "icon": "media/tools/osm.svg"
   },
@@ -425,8 +437,16 @@
    "icon": "media/tools/google-maps.svg"
   },
   {
+   "name": "TomTom",
+   "icon": "media/tools/tomtom.svg"
+  },
+  {
    "name": "GeoPandas",
    "icon": "media/tools/geopandas.svg"
+  },
+  {
+   "name": "Visual Studio Code",
+   "icon": "media/tools/vscode.svg"
   },
   {
    "name": "GitHub",
