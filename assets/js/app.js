@@ -11,13 +11,14 @@ import { dossierHtml, initDossier } from "./dossier.js";
 import { shelfHtml, initShelf } from "./shelf.js";
 import { tapesHtml, initTapes } from "./tapes.js";
 import { serviceArt } from "./service-art.js";
+import { compareHtml, initCompare } from "./compare.js";
 import { galleryHtml, initGallery } from "./gallery.js";
 import { initTour } from "./tour.js";
 import { numbersHtml, heroNumsHtml, initCounters, radarHtml, journeyHtml, initJourney, initDotsNav, collapseLists, nowHtml, mixHtml, initMix, initTilt } from "./infographic.js";
 import { initPolish } from "./polish.js";
 import { liveHtml, initLive } from "./live.js";
 import { cityHeroHtml, initCityHero } from "./city-hero.js";
-import { stackHtml, fillStack, bindStack, flip, countUp, compassRose, initCursorFx, initProgress } from "./fx.js";
+import { flip, compassRose, initCursorFx, initProgress } from "./fx.js";
 
 let c, app, rankedCache = [], catFilter = "all", showAll = false;
 
@@ -45,24 +46,10 @@ function model() {
   return `<section class="wrap" id="model"><h2 class="h2">${esc(t("ask"))}</h2><p class="lead">${esc(t("ask_lead"))}</p>
     <div class="presets" role="group">
       ${presets.map((pr) => `<button class="preset" type="button" data-preset="${esc(pr.id)}" aria-pressed="false"><span class="sw" aria-hidden="true">${sw(pr.weights)}</span><b>${esc(L(pr.label))}</b></button>`).join("")}
-      <button class="preset" type="button" data-preset="custom" aria-pressed="false"><span class="sw" aria-hidden="true"><i style="background:var(--h1)"></i><i style="background:var(--h2)"></i><i style="background:var(--h3)"></i><i style="background:var(--h4)"></i></span><b>${esc(t("custom"))}</b></button></div>
+      <button class="preset" type="button" data-preset="equal" aria-pressed="false"><span class="sw" aria-hidden="true"><i style="background:var(--h1)"></i><i style="background:var(--h2)"></i><i style="background:var(--h3)"></i><i style="background:var(--h4)"></i></span><b>${esc(t("custom"))}</b></button></div>
     ${heroNumsHtml(c)}
     <div class="ranked" id="ranked"></div>
-    <div class="how" id="how"><h3 class="sub-h">${esc(t("how_h"))}</h3><p class="lead">${esc(t("model_lead"))}</p>
-    <div class="model-grid">
-      <div class="card weights"><h3>${esc(t("weights_h"))}</h3><p class="sub">${esc(t("weights_sub"))}</p>
-        ${gs.map((g) => `<div class="wrow"><label for="w-${esc(g.id)}">${starLabel(g.id, esc(L(g.title)), { caption: false })}</label><span class="wv" id="wv-${esc(g.id)}">${weights[g.id]}</span><input type="range" min="0" max="5" step="1" id="w-${esc(g.id)}" data-w="${esc(g.id)}" value="${weights[g.id]}"><small>${esc((g.items || []).map((s) => L(s.name)).slice(0, 4).join(" · "))}${(g.items || []).length > 4 ? " …" : ""}</small></div>`).join("")}
-        <div class="weights-foot"><button class="btn btn-ghost btn-sm" type="button" id="w-reset">${esc(t("reset"))}</button></div></div>
-      <div class="overlay-wrap">
-        <div class="overlay"><div class="raster-head"><div><h3>${esc(t("overlay_h"))}</h3><p class="sub" style="margin:0">${esc(t("overlay_sub"))}</p></div><span class="mono" id="stack-dims"></span></div>
-        ${stackHtml(gs)}
-        <div class="legend"><span>${esc(t("legend_low"))}</span>${[0, 1, 2, 3, 4].map((k) => `<i style="background:var(--h${k})"></i>`).join("")}<span>${esc(t("legend_high"))}</span><span class="eq">${esc(t("eq"))}</span></div></div>
-      </div></div></div>${liveHtml(c)}</section>`;
-}
-function renderRaster() {
-  if (!$("#stack")) return; const gs = groups(); const ranked = rankedCache.filter(okCat).slice(0, 25);
-  fillStack(ranked, gs, weights, (id) => { $$(".pc").forEach((x) => x.classList.toggle("hl", !!id && x.dataset.p === id)); $$(".pcard").forEach((x) => x.classList.toggle("rank-1", !!id && x.dataset.p === id)); });
-  const d = $("#stack-dims"); if (d) d.textContent = `${gs.length} × ${ranked.length}`; const o = $("#out-tn"); if (o) o.textContent = t("total");
+    ${compareHtml(c)}${liveHtml(c)}</section>`;
 }
 const okCat = (r) => catFilter === "all" || (r.p.categories || []).includes(catFilter);
 function renderRanked() {
@@ -74,42 +61,34 @@ function renderRanked() {
     ${all.length > LIMIT ? `<div class="ranked-more"><button class="btn btn-ghost btn-sm" type="button" id="more">${esc(showAll ? t("show_less") : t("show_more"))} (${all.length})</button></div>` : ""}
     ${wip.length ? `<div class="wip-list"><h4>${esc(t("wip_h"))}</h4><ul>${wip.map((r) => `<li><a href="${projectHref(r.p)}"><b>${esc(L(r.p.title))}</b><span>${esc(t("cat." + (r.p.categories || [])[0]))}${r.p.year ? ` · ${r.p.year}` : ""}</span></a></li>`).join("")}</ul></div>` : ""}`;
   flip(host, ".pcard", build);
-  $$(".pcard .score", host).forEach((e) => countUp(e, +e.dataset.to));
   initCursorFx(host);
-  $$("[data-cat]", host).forEach((b) => b.addEventListener("click", () => { catFilter = b.dataset.cat; renderRanked(); renderRaster(); }));
+  $$("[data-cat]", host).forEach((b) => b.addEventListener("click", () => { catFilter = b.dataset.cat; renderRanked(); }));
   $("#more", host)?.addEventListener("click", () => { showAll = !showAll; renderRanked(); });
 }
 function pcard(r, i) {
   const p = r.p; const cat = (p.categories || []).map((k) => (k === PRIMARY ? STAR : "") + esc(t("cat." + k) === "cat." + k ? k : t("cat." + k))).join(" · ");
-  const totalW = r.parts.reduce((a, b) => a + b.w, 0) || 1;
-  const why = r.top.map((x) => `<span>${esc(L(x.group.title))}<b>+${Math.round((x.contrib / totalW) * 100)}</b></span>`).join("");
   const th = THEMES[(p.categories || [])[0]] || THEMES.planning;
   return `<a class="pcard rv in" href="${projectHref(p)}" data-p="${esc(p.id)}" data-tacc style="--i:${i};--pc:${th.c}">
     <div class="thumb ${has(p.cover) ? "" : "none"}" style="view-transition-name:cv-${esc(p.id)}">${has(p.cover) ? `<img src="${esc(p.cover)}" alt="${esc(L(p.title))}" loading="lazy" decoding="async">` : wipPh(p)}</div>
-    <div class="body"><div class="row1"><span class="score k${r.k}" data-to="${r.score}" data-v="0">0<small>/100</small></span><span class="cat">${cat}${p.year ? ` · ${p.year}` : ""}${isNew(p.added) ? ` <span class="tag tag-new">${esc(t("new"))}</span>` : ""}</span></div>
+    <div class="body"><div class="row1"><span class="cat">${cat}${p.year ? ` · ${p.year}` : ""}${isNew(p.added) ? ` <span class="tag tag-new">${esc(t("new"))}</span>` : ""}</span></div>
       <h4>${esc(L(p.title))}</h4>${has(p.summary) ? `<p>${esc(L(p.summary))}</p>` : ""}
-      <div class="bar"><i style="transform:scaleX(${r.score / 100})"></i></div>
-      ${why ? `<div class="why" aria-label="${esc(t("why"))}">${why}</div>` : ""}${p.location && typeof p.location.lat === "number" ? `<button class="onmap" type="button" data-onmap="${esc(p.id)}" title="${esc(t("on_map"))}">${ico("map", 14)}<span>${esc(L(p.location.name))}</span></button>` : ""}</div></a>`;
+      ${p.location && typeof p.location.lat === "number" ? `<button class="onmap" type="button" data-onmap="${esc(p.id)}" title="${esc(t("on_map"))}">${ico("map", 14)}<span>${esc(L(p.location.name))}</span></button>` : ""}</div></a>`;
 }
 function bindModel() {
   if (!$("#model")) return;
-  $$("input[data-w]").forEach((inp) => inp.addEventListener("input", () => { $("#wv-" + inp.dataset.w).textContent = inp.value; setWeights({ [inp.dataset.w]: +inp.value }, "custom"); }));
-  $("#w-reset")?.addEventListener("click", () => equalWeights());
-  bindStack(groups());
   $$("[data-preset]").forEach((b) => b.addEventListener("pointermove", (e) => { const r = b.getBoundingClientRect(); b.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100) + "%"); b.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100) + "%"); }));
   $$("[data-preset]").forEach((b) => b.addEventListener("click", () => {
     const id = b.dataset.preset;
-    if (id === "custom") { $("#how")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); $$("[data-preset]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); setTimeout(() => $("input[data-w]")?.focus({ preventScroll: true }), 600); return; }
+    if (id === "equal") { equalWeights(); setTimeout(() => $("#projects")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" }), 0); return; }
     const pr = (c.site.presets || []).find((x) => x.id === id); if (!pr) return;
     pulseHero(pr.theme || id, b); applyTheme(pr.theme || id, { intro: false }); setWeights(pr.weights, id); setTimeout(() => $("#projects")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" }), 0);
   }));
   onWeights((w, presetId) => {
-    $$("input[data-w]").forEach((inp) => { inp.value = w[inp.dataset.w]; $("#wv-" + inp.dataset.w).textContent = w[inp.dataset.w]; });
     $$("[data-preset]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.preset === presetId)));
     recompute();
   });
 }
-function recompute() { rankedCache = rankProjects(); renderRaster(); renderRanked(); renderServicesList(); }
+function recompute() { rankedCache = rankProjects(); renderRanked(); renderServicesList(); }
 
 /* ═════ عني ═════ */
 function about() {
@@ -291,7 +270,7 @@ function render() {
   let n = 0; $$("#app > section > .kicker").forEach((k) => { if (/^\d\d\s*·/.test(k.textContent)) k.textContent = k.textContent.replace(/^\d\d/, String(++n).padStart(2, "0")); });
   // ربط التفاعلات
   bindModel(); if ($("#model")) recompute(); initAtlas(c.works); initDossier(c.certificates, (id) => certModal(id)); initShelf(c.projects); initTour(); document.addEventListener("atlas:pick", (e) => $$(".pcard").forEach((x) => x.classList.toggle("rank-1", x.dataset.p === e.detail)), { once: false }); renderCerts(); renderServicesList(); bindContact(); initGis(); initReveal(); bindRequests(); initProgress();
-  initCityHero(); initCursorFx(app); initCounters(app); initJourney(c); initDotsNav(); initMix(app); initTapes(c.videos); initGallery(c.posters); initPolish(c); initLive(c); initTilt(".pcard, .drive-tile, .card.now, .num, .svc", app); collapseLists(".sgroup ul", 5);
+  initCityHero(); initCursorFx(app); initCounters(app); initJourney(c); initDotsNav(); initMix(app); initCompare(); initTapes(c.videos); initGallery(c.posters); initPolish(c); initLive(c); initTilt(".pcard, .drive-tile, .card.now, .num, .svc", app); collapseLists(".sgroup ul", 5);
   if ("IntersectionObserver" in window) { const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); so.unobserve(e.target); } }), { threshold: .4 }); $$(".strip, .kicker").forEach((e) => so.observe(e)); } else $$(".strip, .kicker").forEach((e) => e.classList.add("in"));
   app.addEventListener("click", (e) => { const om = e.target.closest("[data-onmap]"); if (om) { e.preventDefault(); e.stopPropagation(); document.dispatchEvent(new CustomEvent("atlas:open", { detail: om.dataset.onmap })); return; } const ev = e.target.closest("[data-ev]"); if (ev) { e.preventDefault(); evidenceModal(ev.dataset.ev); } const md = e.target.closest("[data-md]"); if (md) mdModal(md.dataset.md); });
   // حدث عند فتح الشهادة من الرابط #cert-id
@@ -303,5 +282,4 @@ function render() {
 (async () => {
     c = await boot("home"); app = $("#app"); initWeights(); render();
   document.addEventListener("langchange", () => { render(); });
-  addEventListener("resize", () => { clearTimeout(render.t); render.t = setTimeout(renderRaster, 200); });
 })();

@@ -1,5 +1,16 @@
 [
  {
+  "date": "2026-12-29",
+  "ar": "إخراج جديد للمكتبة وغرفة الفيديو، ومقارنة قبل وبعد لدوار الجمل",
+  "en": "New library and video room, and a before-and-after view of the Camel Roundabout",
+  "short": {
+   "ar": "المكتبة وغرفة الفيديو",
+   "en": "Library and video room"
+  },
+  "href": "#library-sec",
+  "ids": []
+ },
+ {
   "date": "2026-12-24",
   "ar": "لوحات الوجه الخمس وعرض المشروع كاملا، ورسومات متحركة للخدمات، وخلفية بدقة أعلى",
   "en": "All five Al Wajh boards and the full deck, illustrated services, and a sharper background plan",

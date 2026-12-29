@@ -20,7 +20,7 @@ const dayOfYear = () => Math.floor((Date.now() - new Date(new Date().getFullYear
 
 export function liveHtml(c) {
   const latest = (c.changelog || []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)))[0];
-  const upd = c.meta?.lastSync ? daysAgo(c.meta.lastSync) : null;
+  const upd = latest?.date ? daysAgo(latest.date) : c.meta?.lastSync ? daysAgo(c.meta.lastSync) : null;
   const v = visit(); const back = v.n > 1 && v.prev ? daysAgo(new Date(v.prev).toISOString()) : null;
   const feat = (c.projects || []).filter((p) => p.featured); const spot = pick(feat.length ? feat : c.projects || [], dayOfYear());
   const chips = [];
