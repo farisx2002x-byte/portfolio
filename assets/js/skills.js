@@ -25,11 +25,10 @@ const SCENE = {
   give: `<path class="gd" d="M0 158h320v42H0z"/><rect class="t3" x="70" y="18" width="180" height="104" rx="8"/><rect class="pap" x="77" y="25" width="166" height="90" rx="4"/><path class="t1" d="M88 36h62v68H88z"/><path class="c1" d="M94 42h22v18H94zM122 42h22v30h-22z"/><path class="t2" d="M94 66h22v32H94zM122 78h22v20h-22z"/>${[[160, 72, 0], [180, 58, 300], [200, 44, 600], [220, 36, 900]].map(([x, y, d], i) => `<rect class="${["c1", "c2", "c1", "c3"][i]} v-grow" style="--d:${d}ms" x="${x}" y="${y}" width="13" height="${104 - y}"/>`).join("")}<path class="trunk" d="M120 122l-8 36M200 122l8 36"/><g>${person(278, 128, "c3", 1.35)}<path class="stick v-point" d="M268 142l-26-22"/></g>${[[40, 176, "c1"], [92, 182, "c2"], [144, 178, "t2"], [196, 183, "c3"], [250, 178, "c1"]].map(([x, y, k], i) => `<g class="v-nod" style="--d:${i * 260}ms">${person(x, y, k, 1.25)}</g>`).join("")}<g class="v-ask"><path class="pap" d="M56 128h38a7 7 0 0 1 7 7v12a7 7 0 0 1-7 7H76l-8 9v-9H56a7 7 0 0 1-7-7v-12a7 7 0 0 1 7-7z"/><circle class="t2" cx="64" cy="141" r="2.500"/><circle class="t2" cx="75" cy="141" r="2.500"/><circle class="t2" cx="86" cy="141" r="2.500"/></g>`,
 };
 export function driveHtml(c) {
-  const d = c.profile.drive; if (!d || !has(d.why)) return ""; const next = (d.next || []).filter((x) => has(x));
+  const d = c.profile.drive; if (!d || !has(d.why)) return "";
   const item = (k) => `<article class="dv"><svg class="art dv-art" viewBox="0 0 320 200" aria-hidden="true" focusable="false">${SCENE[k]}</svg><h3>${esc(t("drive_" + k))}</h3><p>${esc(L(d[k]))}</p></article>`;
   return `<section class="wrap" id="drive"><h2 class="h2 rv">${t("drive_h")}</h2><p class="lead">${esc(t("drive_lead"))}</p>
-    <div class="dv-grid" id="dv-grid">${["why", "learn", "give"].map(item).join("")}</div>
-    ${next.length ? `<div class="dv-next"><h3>${esc(t("drive_next"))}</h3><ol>${next.map((x) => `<li>${esc(L(x))}</li>`).join("")}</ol></div>` : ""}</section>`;
+    <div class="dv-grid" id="dv-grid">${["why", "learn", "give"].map(item).join("")}</div></section>`;
 }
 export function initDrive() { const g = $("#dv-grid"); if (g) new IntersectionObserver((e) => g.classList.toggle("dv-on", e[0].isIntersecting), { rootMargin: "60px" }).observe(g); }
 

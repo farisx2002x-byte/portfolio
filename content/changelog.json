@@ -1,13 +1,13 @@
 [
  {
   "date": "2026-12-29",
-  "ar": "إخراج جديد للمكتبة وغرفة الفيديو وقسم المهارات والأدوات، ومقارنة بين صورة الدرون وخريطة الارتفاع لحي الحرازات",
-  "en": "New library, video room, skills and tools sections, and a drone photo to height map comparison of Al-Harazat",
+  "ar": "دخولية جديدة تبدأ بمخطط ملون وتتحول إلى مدينة، وقسم نبذة عني وطموحي، وإخراج جديد للمكتبة وغرفة الفيديو والمهارات والأدوات",
+  "en": "New opening that grows from a land-use plan into a city, new About and Ambition sections, and a redesigned library, video room, skills and tools",
   "short": {
-   "ar": "المكتبة وغرفة الفيديو",
-   "en": "Library and video room"
+   "ar": "الدخولية ونبذة عني",
+   "en": "New opening and About"
   },
-  "href": "#library-sec",
+  "href": "#about",
   "ids": []
  },
  {

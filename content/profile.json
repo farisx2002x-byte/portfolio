@@ -8,7 +8,7 @@
   "en": "Faris Abdullah Hassan Al-Asmari"
  },
  "title": {
-  "ar": "مخطط حضري وإقليمي · GIS وتخطيط النقل",
+  "ar": "التخطيط الحضري والإقليمي · GIS وتخطيط النقل",
   "en": "Urban & Regional Planner · GIS & Transport"
  },
  "headline": {
@@ -124,5 +124,13 @@
     "en": "Representing King Abdulaziz University and its values to students and guests"
    }
   ]
+ },
+ "lead": {
+  "ar": "طالب تخطيط حضري وإقليمي في جامعة الملك عبدالعزيز. أعمل إلى جانب الدراسة في التصوير الجوي بالدرون والجيوماتكس وتخطيط النقل، وأطور أدوات GIS تسهل هذا العمل.",
+  "en": "Urban and regional planning student at King Abdulaziz University. Alongside my studies I work in drone aerial survey, geomatics and transport planning, and build GIS tools that make that work easier."
+ },
+ "ambition": {
+  "ar": "أن أخطط شوارع مريحة للمشاة وأحياء خدماتها قريبة من الناس، وأن أطور أدوات تجعل قرار التخطيط أسهل وأوضح.",
+  "en": "To plan streets that are comfortable to walk and districts with services close to people, and to build tools that make planning decisions easier and clearer."
  }
 }

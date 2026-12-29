@@ -20,6 +20,7 @@ const STEPS = [
     demo: () => { const f = $(".folder"); if (f) f.click(); } },
   { id: "journey", sel: "#experience-section", ar: ["المسيرة", "الدراسة والعمل والتطوع والتكريم بالترتيب الزمني."], en: ["The journey line", "Stations in date order — study, work, volunteering, honours — all drawn from the site's own data."],
     demo: () => { const st = $$(".journey .st"); const g = st[Math.max(0, st.length - 3)]; if (g) g.dispatchEvent(new Event("pointerenter")); } },
+  { id: "about", sel: "#about", ar: ["نبذة عني", "من أنا، وأعمالي على مخطط واحد كل قطعة فيه مشروع، وطموحي."], en: ["About me", "Who I am, my work as one parcel map where every plot is a project, and my ambition."] },
   { id: "skills", sel: "#skills", ar: ["المهارات", "اختر مجالا أو مهارة لترى مشاريعها، وتحتها كل البرامج التي أستخدمها."], en: ["Skills", "Pick a field or skill to see its projects, with every tool I use below."] },
   { id: "contact", sel: "#contact", ar: ["تواصل", "للتواصل عبر الواتساب أو البريد. شكرا لوقتكم."], en: ["Contact", "WhatsApp and email; any file request comes to me for approval. Thank you."] },
 ];
