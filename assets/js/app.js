@@ -11,10 +11,11 @@ import { dossierHtml, initDossier } from "./dossier.js";
 import { shelfHtml, initShelf } from "./shelf.js";
 import { tapesHtml, initTapes } from "./tapes.js";
 import { serviceArt } from "./service-art.js";
+import { skillsHtml, initSkills, driveHtml, initDrive } from "./skills.js";
 import { compareHtml, initCompare } from "./compare.js";
 import { galleryHtml, initGallery } from "./gallery.js";
 import { initTour } from "./tour.js";
-import { numbersHtml, heroNumsHtml, initCounters, radarHtml, journeyHtml, initJourney, initDotsNav, collapseLists, nowHtml, mixHtml, initMix, initTilt } from "./infographic.js";
+import { numbersHtml, heroNumsHtml, initCounters, journeyHtml, initJourney, initDotsNav, nowHtml, mixHtml, initMix, initTilt } from "./infographic.js";
 import { initPolish } from "./polish.js";
 import { liveHtml, initLive } from "./live.js";
 import { cityHeroHtml, initCityHero } from "./city-hero.js";
@@ -26,17 +27,8 @@ function sw(w) { const vals = Object.values(w || {}).slice(0, 4); while (vals.le
 
 /* ═════ أعمل الآن مع ═════ */
 function now() { const h = nowHtml(c); if (!h) return ""; return `<section class="wrap" id="now">${kicker(t("now_kicker"))}<h2 class="h2 rv">${t("now_h")}</h2><p class="lead">${esc(t("now_lead"))}</p>${h}</section>`; }
-/* ═════ ما الذي يحركني: شغف وطموح بكلمات قليلة ═════ */
-function drive() {
-  const d = c.profile.drive; if (!d || !has(d.why)) return "";
-  const ic = { why: "M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 7v3M12 13h.01", learn: "M4 19V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14M4 19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2M8 7h8M8 11h6", give: "M12 3v12M7 10l5 5 5-5M4 19h16" };
-  const tile = (k, title) => `<article class="card drive-tile rv" style="--i:${k === "why" ? 0 : k === "learn" ? 1 : 2}"><span class="drive-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${ic[k]}"/></svg></span><h3>${esc(title)}</h3><p>${esc(L(d[k]))}</p></article>`;
-  const next = (d.next || []).filter((x) => has(x));
-  return `<section class="wrap" id="drive">${kicker(t("drive_kicker"))}<h2 class="h2 rv">${t("drive_h")}</h2><p class="lead">${esc(t("drive_lead"))}</p>
-    <div class="drive-grid">${tile("why", t("drive_why"))}${tile("learn", t("drive_learn"))}${tile("give", t("drive_give"))}</div>
-    ${next.length ? `<div class="drive-next rv"><div class="dn-head"><span class="kicker" style="margin:0">${esc(t("drive_next"))}</span></div><ol class="dn-list">${next.map((x, i) => `<li style="--i:${i}"><i class="mono">0${i + 1}</i><span>${esc(L(x))}</span></li>`).join("")}</ol></div>` : ""}
-  </section>`;
-}
+/* ═════ اهتمامي بالتخطيط ═════ */
+const drive = () => driveHtml(c);
 
 /* ═════ النموذج ═════ */
 function model() {
@@ -102,18 +94,8 @@ function about() {
     ${c.education.length ? `<div class="card rv"><div class="kicker" style="margin-bottom:10px">${esc(t("education"))}</div>${c.education.map((e) => `<div><b>${esc(L(e.degree))}</b><div style="color:var(--muted);font-size:14px">${esc(L(e.institution))}${e.start || e.end ? ` · <span class="mono">${e.start ? esc(e.start) + (e.end ? "–" + esc(e.end) : "") : `${esc(t("expected"))} ${esc(e.end)}`}</span>` : ""}</div></div>`).join("")}</div>` : ""}</div></div></section>`;
 }
 
-/* ═════ المهارات = المعايير + الدليل ═════ */
-function skills() {
-  const gs = groups(); if (!gs.length) return "";
-  const G = state.graph;
-  return `<section class="wrap" id="skills">${kicker(t("skills_kicker"))}<h2 class="h2 rv">${t("skills_h")}</h2><p class="lead">${esc(t("skills_lead"))}</p>
-    ${radarHtml(gs, G)}
-    <div class="skill-groups">${gs.map((g) => `<div class="card sgroup rv"><div class="tier">${g.id === PRIMARY ? `${STAR}${esc(t("primary"))}` : esc(t("addition"))} · ${esc(g.id.toUpperCase())}</div><h3>${starLabel(g.id, esc(L(g.title)), { caption: false })}</h3><ul>
-      ${(g.items || []).map((s) => { const n = G.skills.get(s.id); const ev = [[n.projects.length, "evidence_projects"], [n.certificates.length, "evidence_certs"], [n.experience.length, "evidence_exp"]].filter(([k]) => k);
-        return `<li class="sk"><span class="name">${esc(L(s.name))}</span>${s.level ? `<span class="lv" aria-label="${esc(t("level"))} ${s.level}/5">${[1, 2, 3, 4, 5].map((i) => `<i class="${i <= s.level ? "on" : ""}"></i>`).join("")}</span>` : ""}
-        ${ev.length ? `<span class="ev"><button type="button" data-ev="${esc(s.id)}">${ev.map(([k, key]) => `<b>${k}</b> ${esc(t(key))}`).join(" · ")}</button></span>` : ""}</li>`; }).join("")}</ul></div>`).join("")}</div>
-    ${c.skills.tools.length ? `<h3 class="sub-h" style="margin-top:28px;font-size:18px">${esc(t("tools_h"))}</h3><div class="tools-row rv">${c.skills.tools.map((x) => `<span class="tool">${esc(x.name)}${x.level ? `<span class="lv">${[1, 2, 3, 4, 5].map((i) => `<i class="${i <= x.level ? "on" : ""}"></i>`).join("")}</span>` : ""}</span>`).join("")}</div>` : ""}</section>`;
-}
+/* ═════ المهارات والأدوات ═════ */
+const skills = () => skillsHtml(c, groups());
 /* ═════ الشهادات ═════ */
 let certCat = "all";
 function certificates() {
@@ -270,7 +252,7 @@ function render() {
   let n = 0; $$("#app > section > .kicker").forEach((k) => { if (/^\d\d\s*·/.test(k.textContent)) k.textContent = k.textContent.replace(/^\d\d/, String(++n).padStart(2, "0")); });
   // ربط التفاعلات
   bindModel(); if ($("#model")) recompute(); initAtlas(c.works); initDossier(c.certificates, (id) => certModal(id)); initShelf(c.projects); initTour(); document.addEventListener("atlas:pick", (e) => $$(".pcard").forEach((x) => x.classList.toggle("rank-1", x.dataset.p === e.detail)), { once: false }); renderCerts(); renderServicesList(); bindContact(); initGis(); initReveal(); bindRequests(); initProgress();
-  initCityHero(); initCursorFx(app); initCounters(app); initJourney(c); initDotsNav(); initMix(app); initCompare(); initTapes(c.videos); initGallery(c.posters); initPolish(c); initLive(c); initTilt(".pcard, .drive-tile, .card.now, .num, .svc", app); collapseLists(".sgroup ul", 5);
+  initCityHero(); initCursorFx(app); initCounters(app); initJourney(c); initDotsNav(); initMix(app); initCompare(); initSkills(c, groups()); initDrive(); initTapes(c.videos); initGallery(c.posters); initPolish(c); initLive(c); initTilt(".pcard, .drive-tile, .card.now, .num, .svc", app); 
   if ("IntersectionObserver" in window) { const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); so.unobserve(e.target); } }), { threshold: .4 }); $$(".strip, .kicker").forEach((e) => so.observe(e)); } else $$(".strip, .kicker").forEach((e) => e.classList.add("in"));
   app.addEventListener("click", (e) => { const om = e.target.closest("[data-onmap]"); if (om) { e.preventDefault(); e.stopPropagation(); document.dispatchEvent(new CustomEvent("atlas:open", { detail: om.dataset.onmap })); return; } const ev = e.target.closest("[data-ev]"); if (ev) { e.preventDefault(); evidenceModal(ev.dataset.ev); } const md = e.target.closest("[data-md]"); if (md) mdModal(md.dataset.md); });
   // حدث عند فتح الشهادة من الرابط #cert-id

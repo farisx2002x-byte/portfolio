@@ -9,7 +9,7 @@ const STEPS = [
   { id: "now", sel: "#now", ar: ["الآن", "ثلاث جهات أعمل معها إلى جانب الدراسة: حافل للنقل وحلول المعلومات الجوية وORE X. وتظهر مدة العمل في كل جهة حتى اليوم."], en: ["Now", "Three ongoing roles alongside my studies: Hafil, Air Information Solutions and ORE X. Each bar starts at the contract start and the counter runs to today."] },
   { id: "model", sel: "#model", ar: ["ماذا تبحث عنه؟", "اختر المجال الذي يهمك، وتظهر المشاريع الأقرب له أولا."], en: ["What are you looking for?", "Pick a field and the closest projects come first."] },
   { id: "projects", sel: "#projects", ar: ["المشاريع", "افتح أي مشروع لتصفح شرائحه، والملف الكامل يرسل بعد الموافقة."], en: ["Projects", "Open any project to flip through its slides; full decks on request."] },
-  { id: "compare", sel: "#compare", ar: ["قبل وبعد", "حرك الخط لترى حركة الدوار قبل الحل وبعده."], en: ["Before and after", "Drag the line to see the roundabout before and after the fix."] },
+  { id: "compare", sel: "#compare", ar: ["من الصورة إلى الخريطة", "حرك الخط بين صورة الدرون لحي الحرازات وخريطة ارتفاع المباني."], en: ["From photo to map", "Drag the line between the drone photo of Al-Harazat and the height map."] },
   { id: "atlas", sel: "#atlas", ar: ["الخريطة", "كل مبنى يمثل مشروعا، وارتفاعه حسب عدد صفحات العرض. اضغط أي مبنى للانتقال إلى موقعه."], en: ["The atlas", "The Kingdom as a model; every building is one work, as tall as its deck. Tap one to fly there."],
     demo: () => { const p = $('.prov[data-prov="makkah"]'); if (p) { p.dispatchEvent(new MouseEvent("click", { bubbles: true })); } } },
   { id: "library", sel: "#library-sec", ar: ["المكتبة", "كل كتاب عرض تقديمي كامل. حرك الكتب واضغط أي واحد لتصفحه."], en: ["The library", "Every book is a full presentation. Move through them and open one."],
@@ -20,7 +20,7 @@ const STEPS = [
     demo: () => { const f = $(".folder"); if (f) f.click(); } },
   { id: "journey", sel: "#experience-section", ar: ["المسيرة", "الدراسة والعمل والتطوع والتكريم بالترتيب الزمني."], en: ["The journey line", "Stations in date order — study, work, volunteering, honours — all drawn from the site's own data."],
     demo: () => { const st = $$(".journey .st"); const g = st[Math.max(0, st.length - 3)]; if (g) g.dispatchEvent(new Event("pointerenter")); } },
-  { id: "skills", sel: "#skills", ar: ["المهارات", "اضغط أي مهارة لعرض المشاريع والشهادات المرتبطة بها."], en: ["Skills", "Every skill linked to its evidence: the projects and certificates behind it."] },
+  { id: "skills", sel: "#skills", ar: ["المهارات", "اختر مجالا أو مهارة لترى مشاريعها، وتحتها كل البرامج التي أستخدمها."], en: ["Skills", "Pick a field or skill to see its projects, with every tool I use below."] },
   { id: "contact", sel: "#contact", ar: ["تواصل", "للتواصل عبر الواتساب أو البريد. شكرا لوقتكم."], en: ["Contact", "WhatsApp and email; any file request comes to me for approval. Thank you."] },
 ];
 const UI = { ar: { tour: "جولة", of: "من", next: "التالي", prev: "السابق", end: "إنهاء", auto: "تلقائي", hint: "← → للتنقل · Esc للخروج" }, en: { tour: "Tour", of: "of", next: "Next", prev: "Back", end: "End", auto: "Auto", hint: "← → to move · Esc to exit" } };

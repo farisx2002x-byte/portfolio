@@ -13,6 +13,8 @@ const HTML = readdirSync(ROOT).filter((f) => f.endsWith(".html") && f !== "edit.
 rmSync(OUT, { recursive: true, force: true }); mkdirSync(OUT, { recursive: true });
 for (const n of [...COPY, ...HTML]) { const src = join(ROOT, n); if (existsSync(src)) cpSync(src, join(OUT, n), { recursive: true }); }
 
+// ملفات داخلية تحتاجها سكربتات المزامنة فقط، ولا تصل للزوار
+rmSync(join(OUT, "content/drive-map.json"), { force: true });
 let js = 0, css = 0, html = 0;
 const walk = (d) => { if (d.endsWith("/vendor")) return; for (const f of readdirSync(d)) { const p = join(d, f); const st = statSync(p); if (st.isDirectory()) { walk(p); continue; }
   const ext = extname(f);

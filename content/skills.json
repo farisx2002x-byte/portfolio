@@ -294,59 +294,163 @@
  "tools": [
   {
    "name": "ArcGIS Pro",
-   "level": null
+   "icon": "media/tools/arcgis-pro.webp"
   },
   {
-   "name": "ArcGIS Online"
+   "name": "ArcGIS Online",
+   "icon": "media/tools/arcgis-online.svg"
   },
   {
    "name": "ArcPy / Python",
-   "level": null
+   "icon": "media/tools/python.svg"
   },
   {
-   "name": "SUMO"
+   "name": "Google Earth",
+   "icon": "media/tools/google-earth.svg"
   },
   {
-   "name": "PTV Vissim"
+   "name": "PTV Vissim",
+   "icon": "media/tools/vissim.webp"
   },
   {
-   "name": "AutoCAD",
-   "level": null
-  },
-  {
-   "name": "Revit",
-   "level": null
-  },
-  {
-   "name": "SketchUp"
-  },
-  {
-   "name": "Lumion",
-   "level": null
+   "name": "SUMO",
+   "icon": "media/tools/sumo.webp"
   },
   {
    "name": "Agisoft Metashape",
-   "level": null
+   "icon": "media/tools/metashape.webp"
   },
   {
    "name": "DJI Pilot",
-   "level": null
+   "icon": "media/tools/dji.svg"
   },
   {
-   "name": "Excel",
-   "level": null
+   "name": "Insta360 Studio",
+   "icon": "media/tools/insta360.webp"
   },
   {
-   "name": "SPSS",
-   "level": null
+   "name": "AutoCAD",
+   "icon": "media/tools/autocad.webp"
+  },
+  {
+   "name": "Revit",
+   "icon": "media/tools/revit.svg"
+  },
+  {
+   "name": "SketchUp",
+   "icon": "media/tools/sketchup.svg"
+  },
+  {
+   "name": "Lumion",
+   "icon": "media/tools/lumion.svg"
+  },
+  {
+   "name": "D5 Render",
+   "icon": "media/tools/d5.webp"
+  },
+  {
+   "name": "Blender",
+   "icon": "media/tools/blender.svg"
   },
   {
    "name": "Photoshop",
-   "level": null
+   "icon": "media/tools/photoshop.webp"
+  },
+  {
+   "name": "Illustrator",
+   "icon": "media/tools/illustrator.webp"
+  },
+  {
+   "name": "Figma",
+   "icon": "media/tools/figma.webp"
   },
   {
    "name": "Canva",
-   "level": null
+   "icon": "media/tools/canva.webp"
+  },
+  {
+   "name": "Premiere Pro",
+   "icon": "media/tools/premiere.webp"
+  },
+  {
+   "name": "After Effects",
+   "icon": "media/tools/after-effects.svg"
+  },
+  {
+   "name": "Excel",
+   "icon": "media/tools/excel.webp"
+  },
+  {
+   "name": "Word",
+   "icon": "media/tools/word.webp"
+  },
+  {
+   "name": "PowerPoint",
+   "icon": "media/tools/powerpoint.webp"
+  },
+  {
+   "name": "SPSS",
+   "icon": "media/tools/spss.svg"
+  },
+  {
+   "name": "Claude",
+   "icon": "media/tools/claude.webp"
+  },
+  {
+   "name": "Claude Code",
+   "icon": "media/tools/claude-code.svg"
+  },
+  {
+   "name": "ChatGPT",
+   "icon": "media/tools/chatgpt.svg"
+  },
+  {
+   "name": "Gemini",
+   "icon": "media/tools/gemini.webp"
+  },
+  {
+   "name": "Higgsfield",
+   "icon": "media/tools/higgsfield.svg"
+  },
+  {
+   "name": "ElevenLabs",
+   "icon": "media/tools/elevenlabs.svg"
+  },
+  {
+   "name": "OpenStreetMap",
+   "icon": "media/tools/osm.svg"
+  },
+  {
+   "name": "Google Maps",
+   "icon": "media/tools/google-maps.svg"
+  },
+  {
+   "name": "GeoPandas",
+   "icon": "media/tools/geopandas.svg"
+  },
+  {
+   "name": "GitHub",
+   "icon": "media/tools/github.svg"
+  },
+  {
+   "name": "Vercel",
+   "icon": "media/tools/vercel.svg"
+  },
+  {
+   "name": "HTML",
+   "icon": "media/tools/html.svg"
+  },
+  {
+   "name": "JavaScript",
+   "icon": "media/tools/javascript.svg"
+  },
+  {
+   "name": "Google Drive",
+   "icon": "media/tools/google-drive.svg"
+  },
+  {
+   "name": "Google Sheets",
+   "icon": "media/tools/google-sheets.svg"
   }
  ]
 }

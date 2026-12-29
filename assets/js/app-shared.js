@@ -18,7 +18,7 @@ export const svgPh = () => `<span class="ph" aria-hidden="true">${Array.from({ l
 export function evidenceModal(skillId) {
   const G = state.graph, s = G.skills.get(skillId); if (!s) return;
   const sec = (title, items, render) => items.length ? `<h4 style="margin:18px 0 8px;font-size:15px;color:var(--accent)">${esc(title)}</h4><div class="filelist">${items.map(render).join("")}</div>` : "";
-  openModal(`<div class="mbody"><div class="kicker">${esc(L(s.groupTitle))}</div><h3 style="margin:8px 0 4px;font-size:24px">${esc(L(s.name))}</h3><p class="note">${esc(t("level"))} ${s.level || 3}/5</p>
+  openModal(`<div class="mbody"><div class="kicker">${esc(L(s.groupTitle))}</div><h3 style="margin:8px 0 4px;font-size:24px">${esc(L(s.name))}</h3>${s.level ? `<p class="note">${esc(t("level"))} ${s.level}/5</p>` : ""}
     ${sec(t("projects"), s.projects.map((id) => G.projects[id]).filter(Boolean), (p) => `<a href="${projectHref(p)}">${ico("map", 18)}<span>${esc(L(p.title))}</span></a>`)}
     ${sec(t("nav_certs"), s.certificates.map((id) => G.certificates[id]).filter(Boolean), (x) => `<a href="#certificates" data-cert="${esc(x.id)}">${ico("file", 18)}<span>${esc(L(x.title))}${has(x.issuer) ? ` · ${esc(L(x.issuer))}` : ""}</span></a>`)}
     ${sec(t("experience"), s.experience.map((id) => G.experience[id]).filter(Boolean), (x) => `<a href="#experience">${ico("user", 18)}<span>${esc(L(x.role))}${has(x.org) ? ` · ${esc(L(x.org))}` : ""}</span></a>`)}
