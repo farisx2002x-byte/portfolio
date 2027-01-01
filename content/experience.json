@@ -1,38 +1,5 @@
 [
  {
-  "id": "hafil-parttime",
-  "role": {
-   "ar": "مساعد تخطيط ونظم معلومات جغرافية (دوام جزئي)",
-   "en": "Planning & GIS Assistant (part-time)"
-  },
-  "org": {
-   "ar": "شركة حافل للنقل · مجموعة محمد يوسف ناغي · إدارة هندسة المرافق",
-   "en": "Hafil Transport · Mohamed Yousuf Naghi Group · Facilities Engineering"
-  },
-  "type": "job",
-  "start": "2026-08",
-  "end": "present",
-  "location": {
-   "ar": "جدة",
-   "en": "Jeddah"
-  },
-  "skills": [
-   "arcgis-pro",
-   "site-selection"
-  ],
-  "summary": {
-   "ar": "تحليل مكاني لمستودعات النقل المدرسي (19 مستودعا تخدم 4,097 مدرسة)، ودراسة المواقع وتخطيط مرافق النقل، وعرض النتائج على الفريق.",
-   "en": "GIS analysis of 19 school-transport depots serving 4,097 schools, site studies and transport-facility planning, presenting results to the team."
-  },
-  "logo": "media/orgs/hafil.png",
-  "orgShort": {
-   "ar": "شركة حافل للنقل",
-   "en": "Hafil Transport"
-  },
-  "since": "2026-06",
-  "url": "https://www.hafil.com.sa/ar"
- },
- {
   "id": "orex",
   "role": {
    "ar": "مصور جوي وفني جيوماتكس — مشاريع الاستكشاف التعديني",
@@ -101,33 +68,40 @@
   "url": "https://www.aisuav.com.sa"
  },
  {
-  "id": "hafil-coop",
+  "id": "hafil",
   "role": {
-   "ar": "متدرب تعاوني: تخطيط حضري ونظم معلومات جغرافية",
-   "en": "Cooperative trainee: urban planning & GIS"
+   "ar": "مساعد تخطيط ونظم معلومات جغرافية",
+   "en": "Planning & GIS Assistant"
   },
   "org": {
    "ar": "شركة حافل للنقل · مجموعة محمد يوسف ناغي · إدارة هندسة المرافق",
    "en": "Hafil Transport · Mohamed Yousuf Naghi Group · Facilities Engineering"
   },
-  "type": "training",
+  "type": "job",
   "start": "2026-06",
-  "end": "2026-08",
+  "end": "2026-12",
   "location": {
    "ar": "جدة",
    "en": "Jeddah"
   },
   "skills": [
+   "arcgis-pro",
+   "site-selection",
    "network-analysis",
    "terrain-analysis",
    "web-mapping",
-   "site-selection",
    "report-writing"
   ],
   "summary": {
-   "ar": "تدريب تعاوني في إدارة هندسة المرافق، انتهى بتقرير التدريب وعرضه، ثم الاستمرار بدوام جزئي.",
-   "en": "Co-op training with Facilities Engineering, concluded with the training report and presentation, then retained part-time."
-  }
+   "ar": "ستة أشهر من 20 يونيو إلى 20 ديسمبر 2026، في التخطيط ونظم المعلومات الجغرافية لمرافق النقل.",
+   "en": "Six months, 20 June to 20 December 2026, in planning and GIS for transport facilities."
+  },
+  "logo": "media/orgs/hafil.png",
+  "orgShort": {
+   "ar": "شركة حافل للنقل",
+   "en": "Hafil Transport"
+  },
+  "url": "https://www.hafil.com.sa/ar"
  },
  {
   "id": "volunteering",

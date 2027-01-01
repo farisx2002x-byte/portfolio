@@ -5,8 +5,8 @@ import { gateBtn, bindRequests } from "./app-shared.js";
 let c;
 /* النسختان الرسميتان PDF (عربي/إنجليزي): معاينة + عرض + تنزيل. الرابط /cv يفتح هذه الصفحة مباشرة. */
 const PDFS = [
-  { k: "ar", file: "files/cv/Faris-AlAsmari-CV-AR.pdf", upd: { ar: "تحديث: 20 ديسمبر 2026", en: "Updated: 20 December 2026" }, img: "media/cv/cv-ar.webp?v=1220", h: { ar: "العربية", en: "Arabic" }, sub: { ar: "Arabic", en: "العربية" } },
-  { k: "en", file: "files/cv/Faris-AlAsmari-CV-EN.pdf", upd: { ar: "تحديث: 24 ديسمبر 2026", en: "Updated: 24 December 2026" }, img: "media/cv/cv-en.webp?v=1224", h: { ar: "الإنجليزية", en: "English" }, sub: { ar: "English", en: "الإنجليزية" } },
+  { k: "ar", file: "files/cv/Faris-AlAsmari-CV-AR.pdf", upd: { ar: "تحديث: 1 يناير 2027", en: "Updated: 1 January 2027" }, img: "media/cv/cv-ar.webp?v=270101", h: { ar: "العربية", en: "Arabic" }, sub: { ar: "Arabic", en: "العربية" } },
+  { k: "en", file: "files/cv/Faris-AlAsmari-CV-EN.pdf", upd: { ar: "تحديث: 1 يناير 2027", en: "Updated: 1 January 2027" }, img: "media/cv/cv-en.webp?v=270101", h: { ar: "الإنجليزية", en: "English" }, sub: { ar: "English", en: "الإنجليزية" } },
 ];
 const PDF_UI = {
   ar: { kicker: "النسختان الرسميتان", h: "السيرة بصيغة PDF", lead: "نسختان جاهزتان للطباعة، كل نسخة صفحة A4 واحدة. يمكنك عرضها أو تنزيلها.", view: "عرض", dl: "تنزيل PDF", upd: "تحديث: نوفمبر 2026" },
