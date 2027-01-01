@@ -241,3 +241,9 @@ body::before, body::after { display: none !important; }
 @media (max-width: 1180px) { .nav-links { display: none; } .nav-tools { margin-inline-start: auto; } .nav .menu-btn { display: grid; } }
 .nav-sheet { align-content: safe center; overflow-y: auto; padding-block: 70px 24px; }
 .sheet-links a { background: none !important; border: 0 !important; border-radius: 0 !important; border-bottom: 1px solid var(--line) !important; padding: 12px 4px !important; font-size: 19px; }
+
+/* شركة انتهى العقد معها */
+.card.now.done .live { background: color-mix(in srgb, var(--fg) 9%, transparent); color: var(--muted); }
+.card.now.done .live i { background: currentColor; box-shadow: none; animation: none; }
+.card.now.done .now-bar .head { inset-inline-end: auto; inset-inline-start: calc(var(--p1, 1) * 100% - 14px); animation: none; }
+@media (max-width: 1099px) { .now-grid { row-gap: 44px; } }

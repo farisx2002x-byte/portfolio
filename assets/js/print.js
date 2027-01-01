@@ -4,11 +4,11 @@ import { loadContent, initLang, state, t, L, has, esc, $, $$, fmtDate, drawQR, s
 
 const UI = {
   ar: { title: "البورتفوليو المختصر", kicker: "نسخة للطباعة", print: "اطبع / احفظ PDF", back: "العودة إلى الموقع", lang: "English", hint: "مقاس A4 جاهز للطباعة", pages: "صفحة", toc: "محتويات هذه النسخة", ready: "نزل النسخة الجاهزة PDF",
-    now: "أعمل الآن مع", exp: "الخبرات", edu: "التعليم", projects: "المشاريع", allp: "كل المشاريع", posters: "البوسترات واللوحات", videos: "الأعمال المرئية", skills: "المهارات", tools: "الأدوات", certs: "الشهادات والتكريمات", langs: "اللغات", services: "الخدمات", contact: "تواصل",
-    projects_n: "مشروعا", posters_n: "بوسترا ولوحة", videos_n: "عملا مرئيا", certs_n: "شهادة وتكريما", orgs_n: "جهات أعمل معها", team: "عمل جماعي", individual: "فردي", ongoing: "مستمر", present: "حتى الآن", site: "الموقع الكامل", printed: "طبعت في", of: "من", web: "النسخة التفاعلية مع كل الشرائح والفيديوهات والخرائط على", full: "الكاملة", from: "من", level: "المستوى" },
+    now: "الشركات التي عملت معها", exp: "الخبرات", edu: "التعليم", projects: "المشاريع", allp: "كل المشاريع", posters: "البوسترات واللوحات", videos: "الأعمال المرئية", skills: "المهارات", tools: "الأدوات", certs: "الشهادات والتكريمات", langs: "اللغات", services: "الخدمات", contact: "تواصل",
+    projects_n: "مشروعا", posters_n: "بوسترا ولوحة", videos_n: "عملا مرئيا", certs_n: "شهادة وتكريما", orgs_n: "شركات عملت معها", team: "عمل جماعي", individual: "فردي", ongoing: "مستمر", present: "حتى الآن", site: "الموقع الكامل", printed: "طبعت في", of: "من", web: "النسخة التفاعلية مع كل الشرائح والفيديوهات والخرائط على", full: "الكاملة", from: "من", level: "المستوى" },
   en: { title: "Condensed portfolio", kicker: "Print edition", print: "Print / Save PDF", back: "Back to the site", lang: "العربية", hint: "Prints on A4 · colours and images included", pages: "pages", toc: "In this edition", ready: "Download the ready PDF",
-    now: "Currently working with", exp: "Experience", edu: "Education", projects: "Projects", allp: "All projects", posters: "Posters & boards", videos: "Video works", skills: "Skills", tools: "Tools", certs: "Certificates & honours", langs: "Languages", services: "Services", contact: "Contact",
-    projects_n: "projects", posters_n: "posters & boards", videos_n: "video works", certs_n: "certificates & honours", orgs_n: "organisations", team: "team work", individual: "individual", ongoing: "ongoing", present: "present", site: "Full site", printed: "Printed", of: "of", web: "The interactive version with every slide, video and map lives at", full: "full", from: "from", level: "level" },
+    now: "Companies I have worked with", exp: "Experience", edu: "Education", projects: "Projects", allp: "All projects", posters: "Posters & boards", videos: "Video works", skills: "Skills", tools: "Tools", certs: "Certificates & honours", langs: "Languages", services: "Services", contact: "Contact",
+    projects_n: "projects", posters_n: "posters & boards", videos_n: "video works", certs_n: "certificates & honours", orgs_n: "companies", team: "team work", individual: "individual", ongoing: "ongoing", present: "present", site: "Full site", printed: "Printed", of: "of", web: "The interactive version with every slide, video and map lives at", full: "full", from: "from", level: "level" },
 };
 let c, u;
 const dots = (n) => `<span class="dots" aria-label="${n}/5">${[1, 2, 3, 4, 5].map((i) => `<i class="${i <= n ? "on" : ""}"></i>`).join("")}</span>`;
@@ -21,7 +21,7 @@ const chunk = (arr, size) => { const out = []; for (let i = 0; i < arr.length; i
 function headerHtml() {
   const p = c.profile, ct = p.contact || {};
   const lines = [has(p.location) ? L(p.location) : "", ct.email, ct.linkedin ? `<span class="mono">${esc(ct.linkedin.replace(/^https?:\/\/(www\.)?/, ""))}</span>` : "", `<span class="mono">${esc(siteUrl().replace(/^https?:\/\//, ""))}</span>`].filter(Boolean);
-  const cur = c.experience.filter((e) => (!e.end || e.end === "present") && e.type !== "volunteer" && e.id !== "volunteering");
+  const cur = c.experience.filter((e) => e.type !== "volunteer" && e.id !== "volunteering");
   const nums = [[c.projects.length, u.projects_n], [c.posters.filter((x) => x.publishable !== false).length, u.posters_n], [c.videos.filter((v) => !v.demo).length, u.videos_n], [c.certificates.length, u.certs_n], [new Set(cur.map((e) => L(e.orgShort) || L(e.org))).size, u.orgs_n]].filter((x) => x[0]);
   return `<header class="phead"><div><div class="kick">${esc(u.kicker)} · ${esc(u.title)}</div><h1>${esc(L(p.name))}</h1>${has(p.title) ? `<div class="t">${esc(L(p.title))}</div>` : ""}${has(p.tagline) ? `<div class="tag">${esc(L(p.tagline))}</div>` : ""}</div>
     <div class="c"><canvas id="pqr" width="96" height="96"></canvas>${lines.map((x) => x.startsWith("<span") ? x : esc(x)).join("<br>")}</div></header>
@@ -29,9 +29,9 @@ function headerHtml() {
     ${has(p.bio) ? `<p class="pbio">${esc(L(p.bio))}</p>` : ""}`;
 }
 function nowHtml() {
-  const cur = c.experience.filter((e) => (!e.end || e.end === "present") && e.type !== "volunteer" && e.id !== "volunteering");
+  const cur = c.experience.filter((e) => e.type !== "volunteer" && e.id !== "volunteering").sort((a, b) => (b.end === "present") - (a.end === "present"));
   if (!cur.length) return "";
-  return h2("01", u.now) + `<div class="pnow">${cur.map((e) => `<div>${e.logo ? `<img src="${esc(e.logo)}" alt="">` : ""}<b>${esc(L(e.orgShort) || L(e.org))}</b><span>${esc(L(e.role))}</span><small>${esc(u.from)} ${esc(fmtDate(e.since || e.start))}</small></div>`).join("")}</div>`;
+  return h2("01", u.now) + `<div class="pnow">${cur.map((e) => `<div>${e.logo ? `<img src="${esc(e.logo)}" alt="">` : ""}<b>${esc(L(e.orgShort) || L(e.org))}</b><span>${esc(L(e.role))}</span><small>${e.end && e.end !== "present" ? (state.lang === "ar" ? `من ${esc(fmtDate(e.start))} إلى ${esc(fmtDate(e.end))}` : `${esc(fmtDate(e.start))} – ${esc(fmtDate(e.end))}`) : `${esc(u.from)} ${esc(fmtDate(e.since || e.start))} · ${esc(u.ongoing)}`}</small></div>`).join("")}</div>`;
 }
 function expHtml() {
   return h2("02", u.exp) + c.experience.map((e) => `<div class="pitem"><b>${esc(L(e.role))}</b><span class="d">${esc(fmtDate(e.start))} – ${e.end && e.end !== "present" ? esc(fmtDate(e.end)) : esc(u.present)}</span>${has(e.org) ? `<span class="o">${esc(L(e.org))}${has(e.location) ? ` · ${esc(L(e.location))}` : ""}</span>` : ""}${has(e.summary) ? `<p>${esc(L(e.summary))}</p>` : ""}</div>`).join("");

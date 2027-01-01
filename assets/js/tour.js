@@ -6,7 +6,7 @@ import { state, $, $$, esc, reduce } from "./core.js";
 
 const STEPS = [
   { id: "top", sel: "#hero", ar: ["البداية", "انزل في الصفحة وستظهر مراحل العمل: رفع الموقع، ثم التحليل، ثم التخطيط، ثم البناء."], en: ["Start", "The city builds itself as you scroll, in the order I work: survey, analyse, plan, build."] },
-  { id: "now", sel: "#now", ar: ["الآن", "جهتان أعمل معهما إلى جانب الدراسة: حلول المعلومات الجوية وORE X. وتظهر مدة العمل في كل جهة حتى اليوم."], en: ["Now", "Two ongoing roles alongside my studies: Air Information Solutions and ORE X. Each bar starts at the contract start and the counter runs to today."] },
+  { id: "now", sel: "#now", ar: ["الخبرة العملية", "الشركات التي عملت معها: ORE X وحلول المعلومات الجوية ما زلت أعمل معهما، وحافل انتهى عقدي معها في ديسمبر 2026. وتظهر مدة العمل في كل شركة."], en: ["Work experience", "Companies I have worked with: ORE X and Air Information Solutions are ongoing, and my Hafil contract ended in December 2026. Each bar shows the period."] },
   { id: "model", sel: "#model", ar: ["ماذا تبحث عنه؟", "اختر المجال الذي يهمك، وتظهر المشاريع الأقرب له أولا."], en: ["What are you looking for?", "Pick a field and the closest projects come first."] },
   { id: "projects", sel: "#projects", ar: ["المشاريع", "افتح أي مشروع لتصفح شرائحه، والملف الكامل يرسل بعد الموافقة."], en: ["Projects", "Open any project to flip through its slides; full decks on request."] },
   { id: "compare", sel: "#compare", ar: ["من الصورة إلى الخريطة", "حرك الخط بين صورة الدرون لحي الحرازات وخريطة ارتفاع المباني."], en: ["From photo to map", "Drag the line between the drone photo of Al-Harazat and the height map."] },

@@ -1381,7 +1381,7 @@ body.menu-open .topbar { z-index: 100; }
 .card.now h3 { margin: 2px 0 0; font-size: 19px; } .now-role { color: var(--muted); font-size: 14px; }
 .now-bar { position: relative; height: 10px; border-radius: 99px; background: color-mix(in srgb, var(--fg) 8%, transparent); margin: 12px 0 18px; }
 .now-bar .fill { position: absolute; top: 0; bottom: 0; inset-inline-start: calc(var(--p0, 0) * 100%); width: 0; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--c4)); transition: width 1.6s cubic-bezier(.3,.8,.2,1) .3s; }
-.rv.in .now-bar .fill { width: calc((1 - var(--p0, 0)) * 100%); }
+.rv.in .now-bar .fill { width: calc((var(--p1, 1) - var(--p0, 0)) * 100%); }
 .now-bar .head { position: absolute; top: 50%; inset-inline-end: -2px; width: 16px; height: 16px; border-radius: 50%; background: var(--c4); border: 3px solid var(--bg); translate: 0 -50%; box-shadow: 0 0 0 0 color-mix(in srgb, var(--c4) 60%, transparent); animation: hintPulse 2s ease-out infinite; }
 .now-bar .tick { position: absolute; top: -4px; inset-inline-start: calc(var(--p) * 100%); width: 1px; height: 18px; background: var(--line-2); } .now-bar .tick small { position: absolute; top: 20px; inset-inline-start: 0; translate: -50% 0; font-size: 10px; color: var(--dim); }
 .now-dur { font-size: 13.5px; color: var(--muted); } .now-dur b { font-size: 20px; color: var(--accent); }
@@ -1849,7 +1849,7 @@ a.lv-chip:hover { transform: translateY(-1px); border-color: var(--accent); colo
 .changelog li .mono { font-size: 11px; color: var(--dim); }
 .changelog li a { color: var(--fg); text-decoration: none; } .changelog li a:hover { color: var(--accent); }
 
-@media (min-width: 1100px) { .now-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .card.now h3 { font-size: 17px; } }
+@media (min-width: 1100px) { .now-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .card.now h3 { font-size: 17px; } }
 .changelog li a { white-space: normal; line-height: 1.5; }
 @media (max-width: 720px) { .changelog { margin-bottom: 64px; } .changelog li { grid-template-columns: 1fr; gap: 2px; } }
 
