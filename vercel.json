@@ -68,5 +68,11 @@
       "source": "/print",
       "destination": "/print.html"
     }
+  ],
+  "crons": [
+    {
+      "path": "/api/ping",
+      "schedule": "17 3 * * *"
+    }
   ]
 }
